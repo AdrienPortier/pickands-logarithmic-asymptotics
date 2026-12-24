@@ -42,7 +42,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
@@ -88,13 +89,13 @@
 \maketitle
 
 \begin{abstract}
-The Pickands constants $\cH_\alpha$, $0<\alpha\le2$, give the leading coefficient in the tail of the maximum of a stationary Gaussian process whose correlation behaves like $1-|t|^\alpha$ near the origin. Their exact value is known only for $\alpha=1$ and $\alpha=2$. We determine how they behave as $\alpha\uparrow2$. With $\varepsilon\triangleq2-\alpha$, we prove that
+The Pickands constants $\cH_\alpha$, $0<\alpha\le2$, govern the asymptotic tail of the supremum of a stationary Gaussian process whose correlation behaves like $1-|t|^\alpha$ near the origin. Their exact values are known only for $\alpha=1$ and $\alpha=2$. Writing $\varepsilon\triangleq2-\alpha$, we establish their exact leading asymptotic behavior as $\alpha\uparrow2$:
 \[
 \cH_{2-\varepsilon} = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
 \]
-Hence $\alpha \mapsto \cH_\alpha$ has no finite left derivative at $2$, and $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha<2$ sufficiently close to $2$. The formula $\cH_\alpha = 1/\Gamma(1/\alpha)$, conjectured from the two exact values and disproved by Harper for small $\alpha$, therefore also fails near $2$.
+In particular, $\alpha \mapsto \cH_\alpha$ has no finite left derivative at $\alpha=2$, and $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha<2$ sufficiently close to $2$. The conjectured formula $\cH_\alpha = 1/\Gamma(1/\alpha)$, matching the two exact values and disproved by Harper for small $\alpha$, therefore also fails near $2$.
 
-The discrete constants $\cH_\alpha^\delta$, defined on a grid of mesh $\delta$, satisfy the same expansion around their value $\cH_2^\delta$, uniformly over $\delta\in[0,1]$, with $\varepsilon\log(1/\varepsilon)$ replaced by $2\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$. The correction is only $O_\delta(\varepsilon)$ for a fixed mesh, and the change takes place at $\delta\asymp\sqrt{\varepsilon}$. We obtain the analogous expansions, with explicit coefficients, for the constants $\cH_\alpha(T)$ on a finite interval and for the two-sided and one-sided Piterbarg constants. The proofs combine the expectation formula of Dieker and Yakir with a decomposition of the spectrum of fractional Brownian motion into four independent bands.
+For the discrete constants $\cH_\alpha^\delta$ defined on a lattice of mesh $\delta$, we prove the analogous expansion around $\cH_2^\delta$, uniformly over $\delta\in[0,1]$, with $\varepsilon\log(1/\varepsilon)$ replaced by $2\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$. Hence the perturbation is at most $O_\delta(\varepsilon)$ for any fixed mesh $\delta>0$, and the crossover to the continuous logarithmic regime occurs at the critical scale $\delta\asymp\sqrt{\varepsilon}$. We also obtain the corresponding expansions, with explicit leading coefficients, for the finite-horizon constants $\cH_\alpha(T)$, fixed-window suprema, and the two-sided and one-sided Piterbarg constants. The proofs combine the limit-free expectation formula of Dieker and Yakir with a decomposition of the spectrum of fractional Brownian motion into four independent frequency bands.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, fractional Brownian motion, extremes of Gaussian processes, spectral decomposition.
@@ -103,91 +104,99 @@ The discrete constants $\cH_\alpha^\delta$, defined on a grid of mesh $\delta$, 
 
 \section{Introduction}
 
-\subsection{The Pickands constants}\label{subsec:definitions}
+\subsection{The Pickands and Piterbarg constants}\label{subsec:definitions}
 
-Let $(G(t))_{t \ge 0}$ be a centered stationary Gaussian process with unit variance and correlation $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ as $t \to 0$, for some $\alpha \in (0, 2]$. Pickands \cite{Pickands1969a, Pickands1969b} proved that, if $r(t)<1$ for $0<t\le T$,
+Let $(G(t))_{t \ge 0}$ be a centered stationary Gaussian process with unit variance and correlation function $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ as $t \to 0$, for some index $\alpha \in (0, 2]$. Pickands \cite{Pickands1969a, Pickands1969b} proved that whenever $r(t) < 1$ for all $t \in (0, T]$,
 \begin{equation}\label{eq:tail}
 \PP\!\left(\sup_{t \in [0, T]} G(t) > u\right) \sim \cH_\alpha\, T\, u^{2/\alpha}\,\bar{\Phi}(u) \qquad \text{as } u \to \infty,
 \end{equation}
-where $\phi$, $\Phi$ and $\bar{\Phi} \triangleq 1 - \Phi$ are the density, the distribution function and the survival function of the standard normal distribution (see also \cite{Piterbarg1996}). The constant $\cH_\alpha$ depends on $\alpha$ only.
+where $\phi$, $\Phi$, and $\bar{\Phi} \triangleq 1 - \Phi$ denote the density, distribution function, and survival function of the standard normal distribution (see also \cite{Piterbarg1996}). The constant $\cH_\alpha$ depends on the process solely through the local correlation index $\alpha$.
 
-To define it, let $B_\alpha = (B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with Hurst index $H = \alpha/2 \in (0, 1]$ \cite{MandelbrotVanNess1968}, namely a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance function
+To define the family of Pickands and Piterbarg constants, let $B_\alpha = (B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with Hurst index $H = \alpha/2 \in (0, 1]$ \cite{MandelbrotVanNess1968}, namely a centered continuous Gaussian process satisfying $B_\alpha(0) = 0$ and
 \begin{equation}\label{eq:fbm-cov}
 \Cov\bigl(B_\alpha(s), B_\alpha(t)\bigr) = \frac{1}{2}\bigl(|s|^\alpha + |t|^\alpha - |t - s|^\alpha\bigr), \qquad s, t \in \R,
 \end{equation}
-so that $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha$. For $c > 0$, define the drifted Gaussian process
+so that $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha$. For each drift parameter $c > 0$, define the drifted Gaussian process
 \begin{equation}\label{eq:X-def}
 X_{\alpha, c}(t) \triangleq \sqrt{2}\,B_\alpha(t) - c|t|^\alpha, \qquad t \in \R,
 \end{equation}
-and abbreviate $X_\alpha(t) \triangleq X_{\alpha, 1}(t)$. One has $\EE[e^{X_\alpha(t)}] = 1$ for every $t \in \R$.
+and abbreviate $X_\alpha(t) \triangleq X_{\alpha, 1}(t)$, noting that $\EE[e^{X_\alpha(t)}] = 1$ for every $t \in \R$.
 
-For $T > 0$, the \emph{finite-horizon Pickands constant} is
+\begin{definition}[Pickands and Piterbarg constants]\label{def:constants}
+Let $\alpha \in (0, 2]$ and let $X_{\alpha, c}$ be given by \eqref{eq:X-def}.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For $T > 0$, the \emph{finite-horizon Pickands constant} is
 \begin{equation}\label{eq:H-T-def}
 \cH_\alpha(T) \triangleq \EE\!\left[\sup_{t \in [0, T]} \exp\bigl(\sqrt{2}\,B_\alpha(t) - t^\alpha\bigr)\right].
 \end{equation}
-The \emph{continuous Pickands constant} is defined by the subadditive limit
+\item The \emph{continuous Pickands constant} is the subadditive limit
 \begin{equation}\label{eq:H-def}
 \cH_\alpha \triangleq \lim_{T \to \infty} \frac{1}{T}\,\cH_\alpha(T) \in (0, \infty).
 \end{equation}
-For a lattice mesh $\delta > 0$, setting $\delta\Z \triangleq \{k\delta : k \in \Z\}$, the \emph{discrete Pickands constant} is
+\item For a lattice mesh $\delta > 0$, writing $\delta\Z \triangleq \{k\delta : k \in \Z\}$, the \emph{discrete Pickands constant} is
 \begin{equation}\label{eq:H-delta-def}
 \cH_\alpha^\delta \triangleq \lim_{T \to \infty} \frac{1}{T}\,\EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} \exp\bigl(\sqrt{2}\,B_\alpha(t) - t^\alpha\bigr)\right] \in (0, \infty),
 \end{equation}
-with the convention $0\Z \triangleq \R$ and $\cH_\alpha^0 \triangleq \cH_\alpha$. Finally, for a Gaussian process whose variance has a unique maximum, at an interior or a boundary point, and decreases around it with the same exponent $\alpha$ as the correlation, the tail involves the \emph{two-sided and one-sided Piterbarg constants} \cite{Piterbarg1996}: for $b > 0$,
+extended to $\delta = 0$ by the conventions $0\Z \triangleq \R$ and $\cH_\alpha^0 \triangleq \cH_\alpha$.
+\item For $b > 0$, the \emph{two-sided and one-sided Piterbarg constants} \cite{Piterbarg1996} are
 \begin{equation}\label{eq:Piterbarg-def}
 \cP_\alpha^{b,\R} \triangleq \EE\!\left[\sup_{t \in \R} \exp\bigl(\sqrt{2}\,B_\alpha(t) - (1 + b)|t|^\alpha\bigr)\right], \qquad
 \cP_\alpha^b \triangleq \EE\!\left[\sup_{t \ge 0} \exp\bigl(\sqrt{2}\,B_\alpha(t) - (1 + b)t^\alpha\bigr)\right].
 \end{equation}
+\end{enumerate}
+\end{definition}
+
+While $\cH_\alpha$ governs stationary extremes on intervals via \eqref{eq:tail} (and $\cH_\alpha^\delta$ its discrete-time analogue on a lattice of mesh $\delta$), the Piterbarg constants $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$ arise for non-stationary Gaussian processes whose variance attains a unique maximum (at an interior or a boundary point, respectively) and decays around that maximum with the same exponent $\alpha$ as the correlation \cite{Piterbarg1996}.
 
 \begin{remark}[Normalization]
 The normalization $\sqrt{2}\,B_\alpha(t) - |t|^\alpha$ in \eqref{eq:H-T-def}--\eqref{eq:Piterbarg-def} matches Pickands \cite{Pickands1969a, Pickands1969b}, Piterbarg \cite{Piterbarg1996}, Dieker and Yakir \cite{DiekerYakir2014}, D\k{e}bicki, Engelke, and Hashorva \cite{DebickiEngelkeHashorva2017}, and Bisewski and Jasnovidov \cite{BisewskiJasnovidov2025}, under which $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$. Some authors instead define $\widetilde{\cH}_\alpha \triangleq \lim_{T \to \infty} T^{-1} \EE[\sup_{t \in [0, T]} \exp(B_\alpha(t) - \frac{1}{2}t^\alpha)]$. By the $(\alpha/2)$-self-similarity of $B_\alpha$, the time rescaling $s = 2^{-1/\alpha} t$ yields $B_\alpha(t) - \frac{1}{2}|t|^\alpha \stackrel{d}{=} \sqrt{2}\,B_\alpha(s) - |s|^\alpha$, whence $\widetilde{\cH}_\alpha = 2^{-1/\alpha}\cH_\alpha$ (giving $\widetilde{\cH}_1 = 1/2$ and $\widetilde{\cH}_2 = 1/\sqrt{2\pi}$). All results below transfer to $\widetilde{\cH}_\alpha$ after multiplication by $2^{-1/\alpha}$, and the leading coefficient as $\alpha \uparrow 2$ is multiplied by $2^{-1/2}$ (since $2^{-1/(2-\varepsilon)} = 2^{-1/2} + O(\varepsilon)$).
 \end{remark}
 
-\subsection{Why the value matters}\label{subsec:motivation}
+\subsection{Motivation and the smooth boundary \texorpdfstring{$\alpha \uparrow 2$}{alpha -> 2}}\label{subsec:motivation}
 
-The constant multiplies the probability in \eqref{eq:tail}, so a relative error on $\cH_\alpha$ is, to first order, the same relative error on the probability. The same holds wherever this type of tail is used, for instance for the overflow of a queue or the ruin of a risk process fed by a Gaussian input \cite{HuslerPiterbarg1999, DebickiMandjes2011}, and for the critical values of tests for a change point \cite{Bai2022}. D\k{e}bicki and Mandjes list the evaluation of $\cH_\alpha$ among the open problems of Gaussian queueing theory \cite{DebickiMandjes2011}.
+Because $\cH_\alpha$ enters \eqref{eq:tail} as a multiplicative prefactor, any relative error in $\cH_\alpha$ translates to first order into the same relative error in the exceedance probability. The same sensitivity carries over to applications built on Gaussian extreme-value asymptotics, including buffer-overflow probabilities in Gaussian fluid queues, ruin probabilities for risk processes fed by Gaussian inputs \cite{HuslerPiterbarg1999, DebickiMandjes2011}, and asymptotic critical values in change-point detection \cite{Bai2022}. Indeed, D\k{e}bicki and Mandjes \cite{DebickiMandjes2011} list the evaluation of $\cH_\alpha$ among the central open problems of Gaussian queueing theory.
 
-The end $\alpha=2$ corresponds to processes that are almost differentiable. There $\cH_2=1/\sqrt\pi$ is explicit, and one would like to use it as an approximation when $\alpha$ is close to $2$. The results below give the size of the error. It is larger than any multiple of $2-\alpha$. At $\alpha=1.95$, for example, the simulated value is about $5\,\%$ above $\cH_2$ (Table~\ref{tab:values}). They also show which mesh a grid approximation needs. When $\delta$ is much larger than $\sqrt{2-\alpha}$, the grid loses part of the leading correction.
+The endpoint $\alpha = 2$ corresponds to Gaussian processes with locally quadratic correlation, whose sample paths approach mean-square differentiability. Since the limiting constant $\cH_2 = 1/\sqrt{\pi}$ is explicit, it is a natural approximation when $\alpha$ is close to $2$. The theorems below quantify the error $\cH_\alpha - \cH_2$ and reveal an unexpected singularity: as $\alpha \uparrow 2$, the deviation scales as $(2 - \alpha)\log(1/(2 - \alpha))$, growing strictly faster than any linear multiple of $2 - \alpha$. Even at $\alpha = 1.95$, published simulations already place $\cH_\alpha$ roughly $5\,\%$ above $\cH_2$ (Table~\ref{tab:values}). Equally important for numerical computation, our uniform discrete-to-continuous expansion identifies the critical mesh scale $\delta \asymp \sqrt{2 - \alpha}$: any lattice substantially coarser than $\sqrt{2 - \alpha}$ suppresses part of the leading logarithmic correction and fails to resolve the continuous behavior near $\alpha = 2$.
 
-\subsection{What is known about the values}\label{subsec:values}
+\subsection{Known values, bounds, and the gamma conjecture}\label{subsec:values}
 
-Three kinds of information are available.
+Existing information on the Pickands constants falls into three categories: closed-form evaluations at the two classical indices $\alpha \in \{1, 2\}$, analytical bounds and local expansions, and Monte Carlo simulations.
 
 \smallskip
-\noindent\emph{Exact values.} There are only two.
+\noindent\emph{Exact values.} Closed-form evaluations are available only at $\alpha = 1$ and $\alpha = 2$:
 \begin{itemize}[leftmargin=2em]
-\item For $\alpha = 1$, $B_1$ is a standard Brownian motion and $\cH_1 = 1$ \cite{Pickands1969a, Piterbarg1996}. For $\delta > 0$, $\cH_1^\delta$ is an explicit series in $\Phi(-\sqrt{\delta k/2})$ \cite{BisewskiJasnovidov2025}.
-\item For $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, and $X_{2, c}(t) = \sqrt{2}\,Z_0 t - c t^2$ is a random parabola. Then $\cH_2 = 1/\sqrt{\pi}$ \cite{Piterbarg1996}, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025}, $\cH_2(T) = 1 + T/\sqrt{\pi}$, $\cP_2^{b,\R} = \sqrt{(1+b)/b}$ and $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$. Proposition~\ref{prop:DY}(iii) contains the computations.
+\item At $\alpha = 1$, $B_1$ is a standard Brownian motion and $\cH_1 = 1$ \cite{Pickands1969a, Piterbarg1996}; for $\delta > 0$, $\cH_1^\delta$ admits an explicit series expansion in terms of $\Phi(-\sqrt{\delta k/2})$ \cite{BisewskiJasnovidov2025}.
+\item At $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, so $X_{2, c}(t) = \sqrt{2}\,Z_0 t - c t^2$ reduces to a random parabola. Direct integration yields $\cH_2 = 1/\sqrt{\pi}$ \cite{Piterbarg1996}, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025}, $\cH_2(T) = 1 + T/\sqrt{\pi}$, $\cP_2^{b,\R} = \sqrt{(1+b)/b}$, and $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$, as verified in Proposition~\ref{prop:DY}(iii).
 \end{itemize}
 
-\noindent\emph{Proved bounds and expansions.} The function $\alpha \mapsto \cH_\alpha$ is continuous on $(0,2]$ \cite{Debicki2006}. Upper bounds are due to Shao \cite{Shao1996}, to D\k{e}bicki and Kisowski \cite{DebickiKisowski2008}, whose bound equals $1/\sqrt{\pi}$ at $\alpha=2$, and to Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a}. An explicit lower bound for all $\alpha$ is due to Michna \cite{Michna2017}. The companion paper \cite{PortierBounds2026} gives two-sided bounds with certified numerical values. Near $\alpha=1$, a perturbative computation of Delorme, Rosso, and Wiese \cite{DelormeRossoWiese2017} gives $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha - 1)^2)$, where $\gamma_{\mathrm{E}}$ is the Euler--Mascheroni constant. The derivatives at $\alpha=1$ of $\cH_\alpha(T)$ and $\cP_\alpha^b$ were then obtained rigorously in \cite{BisewskiDebickiRolski2022a}, with the same slope $-\gamma_{\mathrm{E}}$ in the limit $T\to\infty$.
+\noindent\emph{Analytical bounds and local expansions.} Continuity of $\alpha \mapsto \cH_\alpha$ on $(0, 2]$ was established by D\k{e}bicki \cite{Debicki2006}. Upper bounds are due to Shao \cite{Shao1996}, to D\k{e}bicki and Kisowski \cite{DebickiKisowski2008} (whose bound is sharp at $\alpha = 2$), and to Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a}, while an explicit lower bound valid for all $\alpha \in (0, 2]$ was obtained by Michna \cite{Michna2017}; the companion paper \cite{PortierBounds2026} derives explicit non-asymptotic two-sided bounds with certified numerical evaluations. Near $\alpha = 1$, a perturbative calculation of Delorme, Rosso, and Wiese \cite{DelormeRossoWiese2017} yields $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha - 1)^2)$, where $\gamma_{\mathrm{E}}$ is the Euler--Mascheroni constant, and Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a} rigorously computed the derivatives at $\alpha = 1$ of $\cH_\alpha(T)$ and $\cP_\alpha^b$, recovering the same slope $-\gamma_{\mathrm{E}}$ as $T \to \infty$.
 
 \smallskip
-\noindent\emph{Simulated values.} Dieker and Yakir \cite{DiekerYakir2014} wrote $\cH_\alpha$ as an expectation without a limit and used it to estimate $\cH_\alpha$ for $0.7\le\alpha<2$. For $\alpha<1$ they consider their error bounds unusable, and they do not trust the simulation for smaller $\alpha$. Choi \cite{Choi2015} gave a second set of estimates. Table~\ref{tab:values} lists both, and Figure~\ref{fig:values} shows the first with the exact values. The two sets differ by about $5\,\%$ at $\alpha=0.8$, and by $1\,\%$ at $\alpha=1.9$ and $\alpha=1.998$. We know of no reliable estimate for $\alpha<0.7$. These values are given for orientation and are used in no proof.
+\noindent\emph{Monte Carlo estimates.} Dieker and Yakir \cite{DiekerYakir2014} expressed $\cH_\alpha$ as a limit-free expectation and used this representation to simulate $\cH_\alpha$ across $0.7 \le \alpha < 2$, noting that their error bounds become ineffective for $\alpha < 1$ and advising caution below $0.7$. A second set of numerical estimates was reported by Choi \cite{Choi2015}. Table~\ref{tab:values} compiles both sets of estimates, and Figure~\ref{fig:values} plots the Dieker--Yakir estimates alongside the two exact values. The two numerical series disagree by roughly $5\,\%$ at $\alpha = 0.8$ and by about $1\,\%$ at $\alpha = 1.9$ and $\alpha = 1.998$, and no reliable simulation appears to be available for $\alpha < 0.7$. These numerical values are included purely for orientation and are not used in any proof.
 
 \begin{table}[!ht]
 \centering\small
-\caption{Published values of $\cH_\alpha$. DY is the estimate of \cite[Table~A.1]{DiekerYakir2014} for a grid of mesh $2^{-18}$ on an interval of length $T=128$, with the lower and upper bounds that they estimate from their error analysis. Choi is the estimate of \cite[Table~1]{Choi2015}. At $\alpha=1$ the exact value is $1$.}
+\caption{Published numerical estimates of $\cH_\alpha$. DY denotes the estimate of \cite[Table~A.1]{DiekerYakir2014} on a grid of mesh $2^{-18}$ and interval length $T = 128$, together with the interval bounds from their error analysis; Choi denotes the estimate of \cite[Table~1]{Choi2015}. At $\alpha = 1$ the exact value is $\cH_1 = 1$.}
 \label{tab:values}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}rrcr@{\hspace{1.6em}}rrcr@{}}
 \toprule
 $\alpha$ & DY & DY bounds & Choi & $\alpha$ & DY & DY bounds & Choi \\
 \midrule
-$0.7$ & $1.1888$ & -- & -- & $1.4$ & $0.8121$ & $[0.8067,0.8285]$ & $0.8149$ \\
-$0.75$ & $1.1544$ & -- & -- & $1.45$ & $0.7923$ & $[0.7874,0.8073]$ & -- \\
-$0.8$ & $1.1184$ & -- & $1.0638$ & $1.5$ & $0.7727$ & $[0.7682,0.7864]$ & $0.7758$ \\
-$0.85$ & $1.0856$ & -- & -- & $1.55$ & $0.7531$ & $[0.7491,0.7655]$ & -- \\
-$0.9$ & $1.0539$ & -- & $1.0263$ & $1.6$ & $0.7342$ & $[0.7306,0.7453]$ & $0.7395$ \\
-$0.95$ & $1.0236$ & -- & -- & $1.65$ & $0.7156$ & $[0.7123,0.7255]$ & -- \\
+$0.7$ & $1.1888$ & --- & --- & $1.4$ & $0.8121$ & $[0.8067,0.8285]$ & $0.8149$ \\
+$0.75$ & $1.1544$ & --- & --- & $1.45$ & $0.7923$ & $[0.7874,0.8073]$ & --- \\
+$0.8$ & $1.1184$ & --- & $1.0638$ & $1.5$ & $0.7727$ & $[0.7682,0.7864]$ & $0.7758$ \\
+$0.85$ & $1.0856$ & --- & --- & $1.55$ & $0.7531$ & $[0.7491,0.7655]$ & --- \\
+$0.9$ & $1.0539$ & --- & $1.0263$ & $1.6$ & $0.7342$ & $[0.7306,0.7453]$ & $0.7395$ \\
+$0.95$ & $1.0236$ & --- & --- & $1.65$ & $0.7156$ & $[0.7123,0.7255]$ & --- \\
 $1$ & $0.9947$ & $[0.9837,1.0250]$ & $0.9834$ & $1.7$ & $0.6970$ & $[0.6941,0.7058]$ & $0.7023$ \\
-$1.05$ & $0.9674$ & $[0.9582,0.9956]$ & -- & $1.75$ & $0.6782$ & $[0.6757,0.6859]$ & -- \\
+$1.05$ & $0.9674$ & $[0.9582,0.9956]$ & --- & $1.75$ & $0.6782$ & $[0.6757,0.6859]$ & --- \\
 $1.1$ & $0.9424$ & $[0.9339,0.9687]$ & $0.9391$ & $1.8$ & $0.6585$ & $[0.6563,0.6651]$ & $0.6647$ \\
-$1.15$ & $0.9191$ & $[0.9111,0.9436]$ & -- & $1.85$ & $0.6384$ & $[0.6366,0.6440]$ & -- \\
+$1.15$ & $0.9191$ & $[0.9111,0.9436]$ & --- & $1.85$ & $0.6384$ & $[0.6366,0.6440]$ & --- \\
 $1.2$ & $0.8963$ & $[0.8889,0.9190]$ & $0.8962$ & $1.9$ & $0.6176$ & $[0.6161,0.6223]$ & $0.6241$ \\
-$1.25$ & $0.8743$ & $[0.8674,0.8953]$ & -- & $1.95$ & $0.5944$ & $[0.5932,0.5981]$ & -- \\
+$1.25$ & $0.8743$ & $[0.8674,0.8953]$ & --- & $1.95$ & $0.5944$ & $[0.5932,0.5981]$ & --- \\
 $1.3$ & $0.8533$ & $[0.8469,0.8727]$ & $0.8536$ & $1.998$ & $0.5663$ & $[0.5654,0.5692]$ & $0.5718$ \\
-$1.35$ & $0.8323$ & $[0.8264,0.8501]$ & -- & $2$ & \multicolumn{3}{l}{exact value $1/\sqrt{\pi}\approx0.5642$} \\
+$1.35$ & $0.8323$ & $[0.8264,0.8501]$ & --- & $2$ & \multicolumn{3}{l}{exact value $1/\sqrt{\pi}\approx0.5642$} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -195,19 +204,21 @@ $1.35$ & $0.8323$ & $[0.8264,0.8501]$ & -- & $2$ & \multicolumn{3}{l}{exact valu
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/known-values-near-2.pdf}
-\caption{(a) The two exact values of $\cH_\alpha$ and the simulated values of \cite{DiekerYakir2014}, against the former conjecture $1/\Gamma(1/\alpha)$. (b) The same points near $\alpha=2$, with the two explicit terms of the expansion \eqref{eq:H-alpha-2}. These two terms are not an approximation of $\cH_\alpha$ on the whole window, because the remainder in \eqref{eq:H-alpha-2} is smaller than the second term only by a slowly growing logarithmic factor. The simulated points exceed the two-term curve by about $0.2\,(2-\alpha)$, which suggests a further term of order $2-\alpha$. The expansion describes the slope at $\alpha=2$, which is vertical, whereas the dashed curve has a finite slope there.}
+\caption{(a) Exact values of $\cH_\alpha$ at $\alpha \in \{1, 2\}$ and simulated values from \cite{DiekerYakir2014}, compared with the former conjecture $1/\Gamma(1/\alpha)$. (b) Detail near $\alpha = 2$, showing the two explicit terms of \eqref{eq:H-alpha-2}. Because the remainder in \eqref{eq:H-alpha-2} trails the logarithmic term only by a slowly growing factor, the two-term curve is not intended as a uniform approximation across the plotted window; the simulated values exceed it by roughly $0.2\,(2 - \alpha)$, consistent with a subleading linear term. The asymptotic expansion captures the vertical left tangent at $\alpha = 2$, in contrast with the finite slope of $1/\Gamma(1/\alpha)$.}
 \label{fig:values}
 \end{figure}
 
 \smallskip
-\noindent\emph{The formula $1/\Gamma(1/\alpha)$.} It equals $\cH_\alpha$ at $\alpha=1$ and $\alpha=2$, and was conjectured to hold for every $\alpha$. The simulations of \cite{DiekerYakir2014} speak against it, most clearly for $\alpha$ between $1.5$ and $1.9$. Harper \cite{Harper2017} disproved it for small $\alpha$, by showing that $\cH_\alpha \ge \kappa_0\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for all $\alpha \in (0, 2]$ and an absolute constant $\kappa_0 > 0$. At $\alpha = 1$ its derivative is $-\gamma_{\mathrm{E}}$, in agreement with \cite{DelormeRossoWiese2017}.
+\noindent\emph{The conjecture $\cH_\alpha = 1/\Gamma(1/\alpha)$.} Because $1/\Gamma(1/\alpha)$ reproduces both exact values $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$, and even shares the first derivative $-\gamma_{\mathrm{E}}$ at $\alpha = 1$ found in \cite{DelormeRossoWiese2017}, it was long conjectured to hold for all $\alpha \in (0, 2]$. Numerical evidence from \cite{DiekerYakir2014} contradicted this formula, most noticeably for $\alpha \in [1.5, 1.9]$, and Harper \cite{Harper2017} rigorously disproved it for small $\alpha$ by showing that $\cH_\alpha \ge \kappa_0\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for all $\alpha \in (0, 2]$ and an absolute constant $\kappa_0 > 0$.
 
 \smallskip
-The behavior of $\cH_\alpha$, $\cH_\alpha^\delta$, $\cH_\alpha(T)$, $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$ as $\alpha\uparrow2$ was open, and in particular the existence of a left derivative of $\cH_\alpha$ at $2$. For a related functional, Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b} proved that $\EE[\sup_{t \in [0, T]} (B_H(t) - a t)]$, with linear drift $a \in \R$, is left-differentiable at $H = 1$. Remark~\ref{rem:consistency}(iii) explains why the two situations differ.
+By contrast, the asymptotic behavior of $\cH_\alpha$, $\cH_\alpha^\delta$, $\cH_\alpha(T)$, $\cP_\alpha^{b,\R}$, and $\cP_\alpha^b$ as $\alpha \uparrow 2$, and in particular the existence of a finite left derivative of $\cH_\alpha$ at $\alpha = 2$, remained open. For a related functional with linear drift, Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b} proved that $H \mapsto \EE[\sup_{t \in [0, T]} (B_H(t) - a t)]$ ($a \in \R$) has a finite left derivative at $H = 1$. As the heuristic below and Remark~\ref{rem:consistency}(iii) explain, the quadratic curvature around an interior maximum produces a qualitatively different, logarithmic singularity.
 
 \subsection{Main results}
 
-Writing $\varepsilon \triangleq 2 - \alpha \in (0, 1)$, we prove that each constant above changes by a multiple of $\varepsilon\log(1/\varepsilon)$ as $\alpha \uparrow 2$, and we compute the coefficient. The logarithm appears because, at $\alpha=2$, the path $X_{2,c}$ has its maximum at the vertex of a parabola.
+Before stating the theorems, it is helpful to understand heuristically why a non-analytic correction of order $\varepsilon\log(1/\varepsilon)$ emerges at $\alpha = 2 - \varepsilon$ and why a discrete lattice modifies it at $\delta \asymp \sqrt{\varepsilon}$. At $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, so $X_{2, c}(t) = \sqrt{2}\,Z_0 t - c t^2 = c\tau_0^2 - c(t - \tau_0)^2$ is a random parabola of curvature $2c$ peaking at the interior vertex $\tau_0 = Z_0/(\sqrt{2}\,c)$. When $\alpha = 2 - \varepsilon$ with $\varepsilon \downarrow 0$, the spectral measure of $B_{2-\varepsilon}$ has density $C_\varepsilon |\omega|^{-(3-\varepsilon)}$ with $C_\varepsilon \sim \varepsilon/2$. Most of the variance concentrates near $\omega = 0$ in a single linear mode $t Z_\varepsilon$, whereas higher frequencies $|\omega| > 1$ inject independent Gaussian roughness across logarithmic octaves: each octave $[\omega, 2\omega]$ contributes a local derivative increment of variance $2 C_\varepsilon \int_\omega^{2\omega} \xi^{\varepsilon - 1}\dd\xi \approx \varepsilon\log 2$.
+
+Near the unperturbed vertex $\tau_c = Z_\varepsilon/(\sqrt{2}\,c)$, a mode of frequency $\omega$ acts coherently as a linear tilt $i\omega u$ over displacements $|u| \ll \omega^{-1}$. Since a tilt $S$ of variance $\sigma^2$ shifts the maximizer of $-c u^2 + \sqrt{2}\,S u$ by $u_0 = S/(\sqrt{2}\,c)$ of typical size $|u_0| \asymp \sigma$, linear coherence holds up to the self-consistent cutoff $\omega \lesssim |u_0|^{-1} \approx \varepsilon^{-1/2}$ (up to logarithmic factors). Summing the independent slope variances over $1 < |\omega| \lesssim \varepsilon^{-1/2}$ yields a coherent local tilt $S_\varepsilon$, independent of $Z_\varepsilon$, with variance $\Var(S_\varepsilon) \sim 2 C_\varepsilon \int_1^{\varepsilon^{-1/2}} \omega^{-1}\dd\omega \sim \frac{1}{2}\varepsilon\log(1/\varepsilon)$. Completing the square in $-c u^2 + \sqrt{2}\,S_\varepsilon u$ lifts the vertex by $S_\varepsilon^2/(2c)$, whose expectation is $\frac{1}{4c}\varepsilon\log(1/\varepsilon)$, immediately accounting for the logarithmic coefficients in all theorems below. On a discrete lattice $\delta\Z$, however, displacements cannot be resolved below scale $\delta$; when $\delta \gg \sqrt{\varepsilon}$, linear coherence breaks down already at the coarser frequency cutoff $\omega \lesssim \delta^{-1}$, capping the coherent tilt variance at $\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ and suppressing the logarithmic singularity altogether for any fixed $\delta > 0$. Sections~\ref{sec:prelim}--\ref{sec:pickands} make this heuristic fully rigorous via a four-band spectral decomposition.
 
 \begin{mainresult}
 \begin{theorem}[Continuous and discrete Pickands constants]\label{thm:pickands-uniform}
@@ -222,7 +233,7 @@ where $\cH_2^0 = 1/\sqrt{\pi}$ and $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\d
 \end{theorem}
 \end{mainresult}
 
-Setting $\delta = 0$ in \eqref{eq:pickands-uniform} gives the behavior of the Pickands constant at $\alpha = 2$.
+Specializing \eqref{eq:pickands-uniform} to $\delta = 0$ yields the exact logarithmic asymptotic of the continuous Pickands constant at $\alpha = 2$, together with its consequences for differentiability and the gamma conjecture.
 
 \begin{corollary}[Behavior of $\cH_\alpha$ at $\alpha = 2$]\label{cor:continuous}
 As $\alpha \uparrow 2$,
@@ -236,7 +247,7 @@ In particular:
 \end{enumerate}
 \end{corollary}
 
-Theorem~\ref{thm:pickands-uniform} also describes the passage from the discrete to the continuous constant when $\alpha \uparrow 2$ and $\delta \downarrow 0$.
+Theorem~\ref{thm:pickands-uniform} also governs the simultaneous limit $\alpha \uparrow 2$ and $\delta \downarrow 0$, exhibiting a sharp phase transition at $\delta \asymp \sqrt{\varepsilon}$.
 
 \begin{corollary}[Joint limit]\label{cor:joint}
 Let $\delta = \delta(\varepsilon) \in (0, 1]$ satisfy $\delta(\varepsilon) \to 0$ as $\varepsilon \downarrow 0$ and $\lim_{\varepsilon \downarrow 0} \frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} = \theta \in [0, \infty]$. Then
@@ -249,7 +260,7 @@ In particular, at the scale $\varepsilon\log(1/\varepsilon)$, the limits $\delta
 \]
 \end{corollary}
 
-The same method applies to the finite-horizon and Piterbarg constants.
+The same spectral localization method applies directly to the finite-horizon Pickands constants, the Piterbarg constants, and fixed observation windows.
 
 \begin{mainresult}
 \begin{theorem}[Finite-horizon Pickands constants and Piterbarg constants]\label{thm:piterbarg}
@@ -280,13 +291,13 @@ V_{2-\varepsilon,c}(A,B)-V_{2,c}(A,B)
 \end{equation}
 \end{theorem}
 
-When $c=1$ the coefficient depends only on the interval length. For $c>1$ it is the integral of a Gaussian weight over the part of the time axis that is observed.
+When $c = 1$, the leading coefficient in \eqref{eq:window-expansion} depends solely on the interval length $B - A$, reflecting the translation invariance of the unperturbed peak weight; for $c > 1$, it integrates a centered Gaussian weight over the observed window $[A, B]$.
 
 \begin{remark}[Consistency across limiting regimes]\label{rem:consistency}
-The coefficients in Theorems~\ref{thm:pickands-uniform} and~\ref{thm:piterbarg} are consistent with each other and with related results.
+The coefficients in Theorems~\ref{thm:pickands-uniform}--\ref{thm:windows} are mutually consistent across limiting regimes and clarify the contrast with linear-drift functionals.
 \begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
-\item Dividing \eqref{eq:HT-asymp} by $T$ gives the coefficient $\frac{1}{4\sqrt{\pi}}$ of \eqref{eq:H-alpha-2}, for every $T > 0$.
-\item For small $b$, the factor $e^{-b|t|^\alpha}$ is almost constant on long blocks. This suggests that $b^{1/\alpha} \cP_\alpha^{b,\R} \to \cH_\alpha\int_\R e^{-|t|^\alpha}\dd t = \frac{2}{\alpha}\Gamma(1/\alpha)\cH_\alpha$ as $b \downarrow 0$ (at $\alpha = 2$, $b^{1/2}\cP_2^{b,\R} = \sqrt{1+b} \to 1 = \Gamma(1/2)\cH_2$). Multiplying the leading logarithmic coefficient of $\cP_{2-\varepsilon}^{b,\R}$ in \eqref{eq:P-two-asymp} by $b^{1/2}$ gives
+\item Dividing \eqref{eq:HT-asymp} by $T$ yields the coefficient $\frac{1}{4\sqrt{\pi}}$ of \eqref{eq:H-alpha-2}, independently of $T > 0$.
+\item For small $b$, the factor $e^{-b|t|^\alpha}$ varies slowly over long blocks, suggesting that $b^{1/\alpha} \cP_\alpha^{b,\R} \to \cH_\alpha\int_\R e^{-|t|^\alpha}\dd t = \frac{2}{\alpha}\Gamma(1/\alpha)\cH_\alpha$ as $b \downarrow 0$ (at $\alpha = 2$, $b^{1/2}\cP_2^{b,\R} = \sqrt{1+b} \to 1 = \Gamma(1/2)\cH_2$). Multiplying the logarithmic coefficient of $\cP_{2-\varepsilon}^{b,\R}$ in \eqref{eq:P-two-asymp} by $b^{1/2}$ gives
 \[
 b^{1/2}\cdot \frac{1}{4\sqrt{b(1+b)}} \xrightarrow{b \downarrow 0} \frac{1}{4} = \Gamma(1/2)\cdot \frac{1}{4\sqrt{\pi}},
 \]
@@ -295,39 +306,48 @@ matching \eqref{eq:H-alpha-2}. Likewise, the one-sided coefficient $\frac{1}{8\s
 \[
 \cM_{2-\varepsilon}(c) = \frac{1}{2c} + \frac{1}{4c}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_c\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
 \]
-This explains the difference with Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b}, who proved that $\EE[\sup_{t \in [0, T]}(B_H(t) - a t)]$ has a finite left-derivative at $H = 1$: with a linear drift $-a t$, the limiting trajectory $(Z_0 - a)t$ attains its maximum at the boundary endpoints $t = 0$ or $t = T$ and not at the vertex of a parabola, so that no logarithmic term appears.
+This explains the difference with Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b}, who proved that $\EE[\sup_{t \in [0, T]}(B_H(t) - a t)]$ has a finite left derivative at $H = 1$: with a linear drift $-a t$, the limiting trajectory $(Z_0 - a)t$ attains its maximum at the boundary endpoints $t = 0$ or $t = T$ rather than at the vertex of a parabola, so no logarithmic lift occurs.
 \end{enumerate}
 \end{remark}
 
-\subsection{Comparison with known results}
-
-Table~\ref{tab:comparison} compares the theorems above with the exact and asymptotic results of the literature.
+To situate Theorems~\ref{thm:pickands-uniform}--\ref{thm:windows} alongside the established literature, Table~\ref{tab:comparison} collects the principal exact and asymptotic results across the five families of constants.
 
 \begin{table}[!ht]
 \centering
-\caption{Known exact and asymptotic results, and the results of this paper ($\varepsilon = 2 - \alpha$). The expansion near $\alpha=1$ comes from a perturbative computation.}
+\caption{Summary of previously known exact and asymptotic results for Pickands and Piterbarg constants alongside the asymptotic expansions as $\alpha = 2 - \varepsilon \uparrow 2$ proved in Theorems~\ref{thm:pickands-uniform}--\ref{thm:windows}. The expansion near $\alpha = 1$ comes from a perturbative calculation.}
 \label{tab:comparison}
 \renewcommand{\arraystretch}{1.28}
 \small
-\begin{tabular}{@{}p{.20\linewidth}p{.34\linewidth}p{.39\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}@{}}
 \toprule
-Quantity & Known & This paper \\
+Quantity & Previous results & Asymptotic behavior as $\alpha \uparrow 2$ \\
 \midrule
-$\cH_\alpha$ at $\alpha = 1, 2$ & $\cH_1 = 1$, $\cH_2 = \frac{1}{\sqrt{\pi}}$ \cite{Pickands1969a, Piterbarg1996} & -- \\
-$\cH_\alpha$ as $\alpha \downarrow 0$ & $\cH_\alpha \ge \kappa_0\alpha^{5/2}\frac{(1.15279)^{1/\alpha}}{\Gamma(1/\alpha)}$ \cite{Harper2017} & -- \\
-$\cH_\alpha$ near $\alpha = 1$ & $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha-1)^2)$ \cite{DelormeRossoWiese2017} & -- \\
+$\cH_\alpha$ at $\alpha = 1, 2$ & $\cH_1 = 1$, $\cH_2 = \frac{1}{\sqrt{\pi}}$ \cite{Pickands1969a, Piterbarg1996} & --- \\
+$\cH_\alpha$ as $\alpha \downarrow 0$ & $\cH_\alpha \ge \kappa_0\alpha^{5/2}\frac{(1.15279)^{1/\alpha}}{\Gamma(1/\alpha)}$ \cite{Harper2017} & --- \\
+$\cH_\alpha$ near $\alpha = 1$ & $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha-1)^2)$ \cite{DelormeRossoWiese2017} & --- \\
 $\cH_\alpha$ as $\alpha \uparrow 2$ & Continuity at $\alpha = 2$ \cite{Debicki2006} & $\cH_{2-\varepsilon} = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\varepsilon\log\frac{1}{\varepsilon} + o(\varepsilon\log\frac{1}{\varepsilon})$ \\
- & & No finite left derivative at $2$, $\cH_\alpha > \frac{1}{\Gamma(1/\alpha)}$ near $2^-$ \\
+ & & No finite left derivative at $2$; $\cH_\alpha > \frac{1}{\Gamma(1/\alpha)}$ near $2^-$ \\
 $\cH_\alpha^\delta$ (fixed $\delta > 0$) & $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\frac{\delta}{\sqrt{2}}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025} & $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| = O_\delta(\varepsilon)$ (linear at most) \\
-$\cH_\alpha^\delta$ ($\alpha \uparrow 2$, $\delta \downarrow 0$) & $\cH_\alpha - \cH_\alpha^\delta$ rates for fixed $\alpha$ \cite{BisewskiJasnovidov2025} & Uniform $\frac{1}{2\sqrt{\pi}}\varepsilon\log\frac{1}{\max(\delta,\sqrt{\varepsilon})}$ transition \\
+$\cH_\alpha^\delta$ ($\alpha \uparrow 2$, $\delta \downarrow 0$) & $\cH_\alpha - \cH_\alpha^\delta$ rates for fixed $\alpha$ \cite{BisewskiJasnovidov2025} & Uniform $\frac{1}{2\sqrt{\pi}}\varepsilon\log\frac{1}{\max(\delta,\sqrt{\varepsilon})}$ crossover \\
 $\cH_\alpha(T)$ as $\alpha \uparrow 2$ & $\cH_2(T) = 1 + \frac{T}{\sqrt{\pi}}$ & $\cH_{2-\varepsilon}(T) - \cH_2(T) \sim \frac{T}{4\sqrt{\pi}}\varepsilon\log\frac{1}{\varepsilon}$ \\
+$V_{\alpha, c}(A, B)$ ($c \ge 1$) & Exact at $\alpha = 2$ (parabolic maximum) & $V_{2-\varepsilon, c}(A, B) - V_{2, c}(A, B) \sim \frac{\varepsilon\log(1/\varepsilon)}{4\sqrt{\pi}}\int_A^B e^{-c(c-1)t^2}\dd t$ \\
 $\cP_\alpha^{b,\R}$, $\cP_\alpha^b$ as $\alpha \uparrow 2$ & $\cP_2^{b,\R} = \sqrt{\frac{1+b}{b}}$, $\cP_2^b = \frac{1}{2}\bigl(1+\sqrt{\frac{1+b}{b}}\bigr)$ & $\cP_{2-\varepsilon}^{b,\R} - \cP_2^{b,\R} \sim \frac{1}{4\sqrt{b(1+b)}}\varepsilon\log\frac{1}{\varepsilon}$ \\
  & & $\cP_{2-\varepsilon}^b - \cP_2^b \sim \frac{1}{8\sqrt{b(1+b)}}\varepsilon\log\frac{1}{\varepsilon}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:asymptotic-profiles} shows how the mesh changes the leading correction.
+The following numerical example illustrates the practical impact of the mesh transition $\delta \asymp \sqrt{\varepsilon}$ in Theorem~\ref{thm:pickands-uniform} and Corollary~\ref{cor:joint}, which is displayed graphically in Figure~\ref{fig:asymptotic-profiles}.
+
+\begin{example}[Mesh resolution near $\alpha = 2$]\label{ex:mesh-crossover}
+Consider the two indices closest to $2$ in Table~\ref{tab:values}: $\alpha = 1.95$ ($\varepsilon = 0.05$, critical scale $\sqrt{\varepsilon} \approx 0.2236$) and $\alpha = 1.998$ ($\varepsilon = 0.002$, critical scale $\sqrt{\varepsilon} \approx 0.0447$). Compare the continuous leading term $\frac{1}{4\sqrt{\pi}}\varepsilon\log(1/\varepsilon)$ with the discrete leading term $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ on two lattices: a moderate mesh $\delta = 0.25$ (whose crossover lies at $\alpha = 2 - \delta^2 = 1.9375$, marked by a hollow circle in Figure~\ref{fig:asymptotic-profiles}(a)) and the fine simulation mesh $\delta_{\mathrm{DY}} = 2^{-18} \approx 3.81 \times 10^{-6}$ employed by Dieker and Yakir \cite{DiekerYakir2014}.
+\begin{itemize}[leftmargin=2em]
+\item At $\alpha = 1.95$, the mesh $\delta = 0.25$ sits only slightly above $\sqrt{\varepsilon} \approx 0.2236$: the continuous leading logarithmic correction is $0.02113$, while on $\delta = 0.25$ it equals $0.01955$, still capturing $\log(1/\delta)/\log(1/\sqrt{\varepsilon}) \approx 92.6\,\%$ of the continuous lift (with a baseline shift $\cH_2 - \cH_2^{0.25} \approx 0.56419 - 0.56126 = 0.00292$).
+\item At $\alpha = 1.998$, the same mesh $\delta = 0.25$ exceeds $\sqrt{\varepsilon} \approx 0.0447$ by more than a factor of five. The discrete leading correction falls to $0.00078$ compared with $0.00175$ in continuous time (retaining only $44.6\,\%$ of the continuous logarithmic lift), and the baseline discretization deficit $0.00292$ outweighs the entire continuous logarithmic term, leaving $\cH_2^{0.25} + 0.00078 \approx 0.5620$ strictly below $\cH_2 \approx 0.5642$.
+\item By contrast, for Dieker and Yakir's grid $\delta_{\mathrm{DY}} = 2^{-18}$, the crossover $\varepsilon = \delta_{\mathrm{DY}}^2 = 2^{-36} \approx 1.46 \times 10^{-11}$ is orders of magnitude smaller than $0.002$. At both $\alpha = 1.95$ and $\alpha = 1.998$, $\delta_{\mathrm{DY}} \ll \sqrt{\varepsilon}$, the baseline shift $\cH_2 - \cH_2^{\delta_{\mathrm{DY}}} \approx \delta_{\mathrm{DY}}^2/(12\sqrt{\pi}) \approx 6.84 \times 10^{-13}$ is negligible, and the grid resolves the full continuous logarithmic correction.
+\end{itemize}
+Although the two-term formula omits the $O(\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon))$ remainder (as reflected in Figure~\ref{fig:values}(b)), this comparison highlights the practical criterion imposed by Theorem~\ref{thm:pickands-uniform}: numerical schemes aimed at the continuous Pickands constant near $\alpha = 2$ must satisfy $\delta \ll \sqrt{2 - \alpha}$.
+\end{example}
 
 \begin{figure}[!ht]
 \centering
@@ -398,13 +418,13 @@ Figure~\ref{fig:asymptotic-profiles} shows how the mesh changes the leading corr
 
 \end{groupplot}
 \end{tikzpicture}
-\caption{Effect of the mesh. (a) The explicit terms $\cH_2^\delta + \frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ of Theorem~\ref{thm:pickands-uniform}, as functions of $\alpha=2-\varepsilon$. The remainder is not drawn. The dots at $\alpha=2$ are the exact values $\cH_2^\delta$. The hollow circles mark $\alpha=2-\delta^2$, where $\max(\delta,\sqrt\varepsilon)$ changes from $\sqrt\varepsilon$ to $\delta$ and the curve becomes a straight line. (b) The limit $\min(2\theta,1)/(4\sqrt\pi)$ of Corollary~\ref{cor:joint}, for a mesh $\delta=\varepsilon^{\theta+o(1)}$.}
+\caption{Effect of the lattice mesh. (a) The leading terms $\cH_2^\delta + \frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ in Theorem~\ref{thm:pickands-uniform} as functions of $\alpha = 2 - \varepsilon$ (excluding the remainder); solid dots at $\alpha = 2$ denote the exact baselines $\cH_2^\delta$, and hollow circles mark the crossover $\alpha = 2 - \delta^2$, above which $\max(\delta, \sqrt{\varepsilon}) = \delta$ and the leading profile becomes linear. (b) The piecewise-linear limit $\min(2\theta, 1)/(4\sqrt{\pi})$ of Corollary~\ref{cor:joint} along a sequence of meshes $\delta = \varepsilon^{\theta + o(1)}$.}
 \label{fig:asymptotic-profiles}
 \end{figure}
 
 \subsection{Method and proof outline}\label{subsec:method}
 
-Figure~\ref{fig:proof-dependencies} shows how the results are obtained.
+To turn the heuristic scaling above into rigorous estimates with uniform error control, we combine the spectral representation of fractional Brownian motion with a four-band frequency splitting and the Dieker--Yakir expectation formula; Figure~\ref{fig:proof-dependencies} summarizes the logical structure of the proofs.
 
 \begin{figure}[!ht]
 \centering
@@ -444,7 +464,7 @@ Corollaries~\ref{cor:continuous} and~\ref{cor:joint}};
 \draw[flow] (tilt)--(piter);
 \draw[flow] (asymp)--(cor);
 \end{tikzpicture}
-\caption{Structure of the proofs. On the lattice, the local maximization also uses the position of the vertex relative to the grid.}
+\caption{Logical architecture of the proofs. The four-band spectral decomposition of $B_{2-\varepsilon}$ (Section~\ref{sec:spectral}) isolates the coherent tilt $S_\varepsilon$ and yields the local peak-lift sandwich of Proposition~\ref{prop:local-max}. Integrating against the infrared slope $Z_\varepsilon$ establishes the Piterbarg and fixed-window expansions (Section~\ref{sec:piterbarg}), while combining the same local expansion with the Dieker--Yakir ratio and Poisson summation for the vertex offset modulo $\delta\Z$ yields the uniform Pickands asymptotic (Sections~\ref{sec:prelim} and~\ref{sec:pickands}).}
 \label{fig:proof-dependencies}
 \end{figure}
 
@@ -452,39 +472,39 @@ The starting point is the spectral representation of two-sided fractional Browni
 \[
 B_{2-\varepsilon}(t) = \sqrt{C_\varepsilon} \int_{\R} \frac{e^{i\omega t} - 1}{|\omega|^{(3-\varepsilon)/2}} \dd W(\omega), \qquad C_\varepsilon \triangleq \frac{\Gamma(3-\varepsilon)\sin(\pi\varepsilon/2)}{2\pi} = \frac{\varepsilon}{2} + O(\varepsilon^2),
 \]
-where $W$ is a complex Hermitian Gaussian white noise on $\R$. As $\varepsilon \downarrow 0$, the total spectral weight concentrates near $\omega = 0$ in the linear mode $t Z_\varepsilon$, where $Z_\varepsilon \triangleq \sqrt{C_\varepsilon}\int_{|\omega|\le 1} i\omega |\omega|^{-(3-\varepsilon)/2} \dd W(\omega) \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2)$ with $\sigma_{Z,\varepsilon}^2 = \frac{2C_\varepsilon}{\varepsilon} = 1 + O(\varepsilon)$. Completing the square in the leading quadratic part $\sqrt{2}\,Z_\varepsilon t - c t^2 = c\tau_c^2 - c(t - \tau_c)^2$ locates the unperturbed peak at $\tau_c \triangleq Z_\varepsilon/(\sqrt{2}\,c)$.
+where $W$ is a complex Hermitian Gaussian white noise on $\R$. Separating the linear mode $t Z_\varepsilon$, with $Z_\varepsilon \triangleq \sqrt{C_\varepsilon}\int_{|\omega|\le 1} i\omega |\omega|^{-(3-\varepsilon)/2} \dd W(\omega) \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2)$ and $\sigma_{Z,\varepsilon}^2 = \frac{2C_\varepsilon}{\varepsilon} = 1 + O(\varepsilon)$, and completing the square in $\sqrt{2}\,Z_\varepsilon t - c t^2 = c\tau_c^2 - c(t - \tau_c)^2$ locates the unperturbed vertex at $\tau_c \triangleq Z_\varepsilon/(\sqrt{2}\,c)$.
 
-The logarithm comes from the difference between the macro scale $u = t - \tau_c = O(1)$ and the micro scale $u = O(\sqrt{\varepsilon\log(1/\varepsilon)})$ around $\tau_c$:
+The rigorous proof decouples the macro scale $u = t - \tau_c = O(1)$ from the micro scale $|u| \le \varrho_\varepsilon \triangleq \varepsilon^{1/2}(\log(1/\varepsilon))^{3/2}$ around $\tau_c$ in four steps:
 \begin{enumerate}[leftmargin=2em]
-\item At the macro scale $u = O(1)$, the perturbation $\tilde{B}(t) \triangleq B_{2-\varepsilon}(t) - t Z_\varepsilon$ has pointwise variance $O(\varepsilon)$ because $\int_1^\infty \omega^{-(3-\varepsilon)}\dd\omega < \infty$. In the Dieker--Yakir representation
+\item \emph{Four independent frequency bands.} We partition $\R$ into an infrared band ($|\omega| \le 1$), a mesoscopic band ($1 < |\omega| \le \Lambda_1$), a buffer band ($\Lambda_1 < |\omega| \le \Lambda_2$), and an ultraviolet band ($|\omega| > \Lambda_2$), with $\Lambda_1 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{-3}$ and $\Lambda_2 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{3}$. Because the bands are disjoint, their corresponding processes are mutually independent. The polylogarithmic separation $\Lambda_1 \varrho_\varepsilon = (\log(1/\varepsilon))^{-3/2} \to 0$ ensures that the mesoscopic band behaves linearly across $[-\varrho_\varepsilon, \varrho_\varepsilon]$ with random slope $S_\varepsilon$ independent of $Z_\varepsilon$ and variance
+\[
+\sigma_{\mathrm{mid},\varepsilon}^2 = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{\varepsilon - 1}\dd\omega = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_1^\varepsilon - 1\bigr) = \frac{1}{2}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\bigl(\varepsilon\log\log(1/\varepsilon)\bigr),
+\]
+while the buffer band spans only a polylogarithmic frequency ratio $\Lambda_2/\Lambda_1 = (\log(1/\varepsilon))^6$ (giving slope variance $O(\varepsilon\log\log(1/\varepsilon))$) and the ultraviolet band has uniform amplitude $O(\varepsilon(\log(1/\varepsilon))^{-5/2}) = o(\varepsilon)$.
+\item \emph{Peak localization and quadratic completion.} On a high-probability event $\cG_{\varepsilon, c}$, the global maximizer of $X_{2-\varepsilon, c}$ lies inside $[\tau_c - \varrho_\varepsilon, \tau_c + \varrho_\varepsilon]$, where second-order Taylor expansion of the mesoscopic band sandwiches the local lift $M_{\mathrm{loc}, c}$ tightly around $S_\varepsilon^2/(2c)$, whose expectation is $\frac{1}{4c}\varepsilon\log(1/\varepsilon) + O(\varepsilon\log\log(1/\varepsilon))$. Integrating this lift against the vertex weight $e^{X_{2-\varepsilon, c}(\tau_c)}$ directly yields Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}.
+\item \emph{Macro-scale cancellation in the Dieker--Yakir denominator.} In the limit-free representation
 \[
 \cH_{2-\varepsilon} = \EE\!\left[\frac{\sup_{u \in \R} \exp\bigl(X_{2-\varepsilon}(\tau_1 + u) - X_{2-\varepsilon}(\tau_1)\bigr)}{\int_{\R} \exp\bigl(X_{2-\varepsilon}(\tau_1 + u) - X_{2-\varepsilon}(\tau_1)\bigr)\dd u}\right],
 \]
-the denominator integrates over $u = O(1)$ and therefore deviates from $\sqrt{\pi}$ only at order $O(\varepsilon)$ in expectation (with $O(\sqrt{\varepsilon})$ zero-mean fluctuations).
-\item At the micro scale $|u| \lesssim \sqrt{\varepsilon\log(1/\varepsilon)}$, however, the frequency modes $1 < |\omega| \le \Lambda_1$ with $\Lambda_1 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{-3}$ satisfy $\omega |u| \ll 1$, so $e^{i\omega u} - 1 \approx i\omega u$ acts coherently as a random linear tilt $S_\varepsilon u$, where $S_\varepsilon$ is independent of $Z_\varepsilon$ and centered Gaussian with variance
-\[
-\sigma_{\mathrm{mid},\varepsilon}^2 = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{\varepsilon - 1}\dd\omega = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_1^\varepsilon - 1\bigr) = \frac{1}{2}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\bigl(\varepsilon\log\log(1/\varepsilon)\bigr).
-\]
-Maximizing $-c u^2 + \sqrt{2}\,S_\varepsilon u$ yields the peak shift $u_0 = S_\varepsilon/(\sqrt{2}\,c)$ and the strictly positive peak lift $\frac{S_\varepsilon^2}{2c}$, whose expectation is $\frac{1}{4c}\,\varepsilon\log(1/\varepsilon) + O(\varepsilon\log\log(1/\varepsilon))$.
-\item To control the higher frequencies, we split the spectrum into \emph{four} independent bands: infrared ($|\omega| \le 1$), mesoscopic ($1 < |\omega| \le \Lambda_1$), buffer ($\Lambda_1 < |\omega| \le \Lambda_2$), and ultraviolet ($|\omega| > \Lambda_2$), with $\Lambda_1 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{-3}$ and $\Lambda_2 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{3}$. The buffer band spans only a polylogarithmic frequency ratio $\Lambda_2/\Lambda_1 = (\log(1/\varepsilon))^6$, giving slope variance $O(\varepsilon\log\log(1/\varepsilon))$, while the ultraviolet band has pointwise standard deviation $O(\varepsilon(\log(1/\varepsilon))^{-3})$ and contributes $o(\varepsilon)$ uniformly.
-\item On a discrete grid $\delta\Z$, when $\delta \gg \sqrt{\varepsilon}$, the mesh spacing $\delta$ replaces $\sqrt{\varepsilon}$ as the effective ultraviolet cutoff for linear coherence: choosing $\widetilde{\Lambda}_1 = \delta^{-1}(\log(1/\varepsilon))^{-3}$ yields slope variance $\varepsilon\log(1/\delta) + O(\varepsilon\log\log(1/\varepsilon))$ and the exact grid-completion identity
+the perturbation $\tilde{B}(t) \triangleq B_{2-\varepsilon}(t) - t Z_\varepsilon$ has pointwise variance $O(\varepsilon)$ because $\int_1^\infty \omega^{-(3-\varepsilon)}\dd\omega < \infty$. Because the denominator averages over $u = O(1)$, its first-order centered Gaussian fluctuation vanishes in expectation and its second-order contribution is only $O(\varepsilon)$, leaving the local peak lift divided by $\sqrt{\pi}$ as the sole source of the logarithmic term.
+\item \emph{Grid-adapted cutoff and Poisson summation.} On a discrete lattice $\delta\Z$ with $\delta \gg \sqrt{\varepsilon}$, replacing $\Lambda_1$ by the mesh-adapted cutoff $\widetilde{\Lambda}_1 = \delta^{-1}(\log(1/\varepsilon))^{-3}$ yields coherent slope variance $\varepsilon\log(1/\delta) + O(\varepsilon\log\log(1/\varepsilon))$ and the exact grid-completion identity
 \[
 \max_{k \in \Z}\bigl(-(k\delta - \tau)^2 + \sqrt{2}\,\widetilde{S}_\varepsilon(k\delta - \tau)\bigr) = \frac{\widetilde{S}_\varepsilon^2}{2} - \dist\!\left(\tau + \frac{\widetilde{S}_\varepsilon}{\sqrt{2}},\,\delta\Z\right)^2.
 \]
-Poisson summation shows that the expectation of $\exp(-\dist(\tau + x_0, \delta\Z)^2)$ is independent of $x_0$ up to $O(e^{-\pi^2/(2\delta^2)})$ and equals $\sqrt{\pi}\,\cH_2^\delta$, yielding the exact coefficient $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\delta)$ for $\delta \gg \sqrt{\varepsilon}$ and $\frac{1}{4\sqrt{\pi}}\varepsilon\log(1/\varepsilon)$ for $\delta \lesssim \sqrt{\varepsilon}$.
+Poisson summation shows that the expectation of $\exp(-\dist(\tau + x_0, \delta\Z)^2)$ is independent of the shift $x_0$ up to $O(e^{-\pi^2/(2\delta^2)})$ and equals $\sqrt{\pi}\,\cH_2^\delta$, yielding the uniform leading term $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ of Theorem~\ref{thm:pickands-uniform}.
 \end{enumerate}
 
-The paper is organized as follows. Section~\ref{sec:prelim} establishes the Dieker--Yakir representation for $\cH_\alpha^\delta$ ($\delta \ge 0$) together with uniform moment bounds on the Pickands ratios and Piterbarg suprema over $\alpha \in [3/2, 2]$. Section~\ref{sec:spectral} constructs the four-band spectral decomposition, proves all variance and supremum bounds for each band, and establishes localization of the global maximizer to a micro-window around $\tau_c$. Section~\ref{sec:piterbarg} proves the local peak sandwich, Corollary~\ref{cor:non-exp}, and Theorem~\ref{thm:piterbarg}. Section~\ref{sec:pickands} controls the continuous and discrete Dieker--Yakir denominators and proves Theorem~\ref{thm:pickands-uniform} and Corollaries~\ref{cor:continuous}--\ref{cor:joint}.
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} establishes the Dieker--Yakir representation for $\cH_\alpha^\delta$ ($\delta \ge 0$), uniform tail and moment bounds on the Pickands ratios and Piterbarg suprema over $\alpha \in [3/2, 2]$, and the exact $\alpha = 2$ baseline formulas. Section~\ref{sec:spectral} constructs the four-band spectral decomposition, proves the variance and supremum estimates for each band, and establishes localization of the global maximizer to the micro-window around $\tau_c$. Section~\ref{sec:piterbarg} proves the local peak-lift sandwich (Proposition~\ref{prop:local-max}), Corollary~\ref{cor:non-exp}, and Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}. Finally, Section~\ref{sec:pickands} controls the continuous and discrete Dieker--Yakir denominators and proves Theorem~\ref{thm:pickands-uniform} and Corollaries~\ref{cor:continuous}--\ref{cor:joint}.
 
 \section{Limit-Free Representations and Uniform Bounds}\label{sec:prelim}
 
-Throughout the paper, $K, K_1, K_2, \dots$ and $\kappa, \kappa_1, \kappa_2, \dots$ denote positive constants that do not depend on $\varepsilon$ or $\delta$ (dependencies on fixed parameters such as $b$, $c$, $p$, $T$, or $\delta$ are indicated by subscripts). We write $\log_+ x \triangleq \max(0, \log x)$ for $x > 0$.
+Because Definition~\ref{def:constants} characterizes $\cH_\alpha^\delta$ as a long-horizon limit as $T \to \infty$, direct perturbation around $\alpha = 2$ inside \eqref{eq:H-delta-def} is obstructed by errors that accumulate with $T$. The Dieker--Yakir representation \cite{DiekerYakir2014, DebickiEngelkeHashorva2017} removes this horizon limit by expressing $\cH_\alpha^\delta$ as the expectation of a single self-normalized ratio $Q_\alpha^\delta$ on $\delta\Z$, whose numerator isolates the local peak lift while its denominator averages out macro-scale fluctuations. In order to restrict expectations safely to high-probability localization events in Sections~\ref{sec:piterbarg} and~\ref{sec:pickands}, we establish in this section a self-contained proof of the limit-free representation together with uniform stretched-exponential tail and moment bounds on $Q_\alpha^\delta$ and on the Piterbarg suprema over $\alpha \in [3/2, 2]$, as well as the exact $\alpha = 2$ baseline evaluations.
 
-For $\delta \ge 0$, let $\lambda_\delta$ denote Lebesgue measure on $\R$ if $\delta = 0$, and the scaled counting measure on $\delta\Z$ defined by
+Throughout the paper, $K, K_1, K_2, \dots$ and $\kappa, \kappa_1, \kappa_2, \dots$ denote positive constants that do not depend on $\varepsilon$ or $\delta$ (dependencies on fixed parameters such as $b$, $c$, $p$, $T$, or $\delta$ are indicated by subscripts). We write $\log_+ x \triangleq \max(0, \log x)$ for $x > 0$. For $\delta \ge 0$, let $\lambda_\delta$ denote Lebesgue measure on $\R$ if $\delta = 0$, and the scaled counting measure on $\delta\Z$ defined by
 \[
 \int_{\delta\Z} \varphi(t)\,\lambda_\delta(\mathrm{d}t) \triangleq \delta \sum_{k \in \Z} \varphi(k\delta)
 \]
-for nonnegative functions $\varphi$ on $\delta\Z$ if $\delta > 0$. We first record a self-contained proof of the Dieker--Yakir limit-free representation \cite{DiekerYakir2014, DebickiEngelkeHashorva2017} in our normalization together with uniform moment bounds valid across $\alpha \in [3/2, 2]$ and $\delta \ge 0$, as well as the explicit $\alpha = 2$ values.
+for nonnegative functions $\varphi$ on $\delta\Z$ if $\delta > 0$.
 
 \begin{proposition}[Limit-free representation, uniform moments, and exact $\alpha = 2$ values]\label{prop:DY}
 For every $\alpha \in [3/2, 2]$ and every $\delta \ge 0$, define
@@ -644,6 +664,8 @@ Since $\Pi_{\alpha, b} \ge e^{X_{\alpha, 1+b}(0)} = 1$ and $q = 1 + b/2 < 1 + b$
 \end{proof}
 
 \section{Four-Band Spectral Decomposition and Peak Localization}\label{sec:spectral}
+
+To convert the frequency-octave heuristic of Section~1 into rigorous estimates, we represent $B_{2-\varepsilon}$ as a stochastic Fourier integral and split the frequency line into four disjoint symmetric bands: an infrared band ($|\omega| \le 1$) isolating the dominant linear slope $Z_\varepsilon$ that determines the unperturbed parabolic vertex $\tau_c$; a mesoscopic band ($1 < |\omega| \le \Lambda_1$) whose modes remain coherent across the micro-window around $\tau_c$ and supply the local tilt $S_\varepsilon$; a narrow buffer band ($\Lambda_1 < |\omega| \le \Lambda_2$) bridging the coherent and incoherent regimes with only polylogarithmic slope variance; and an ultraviolet tail ($|\omega| > \Lambda_2$) whose uniform amplitude is $o(\varepsilon)$. Disjointness of the four bands ensures mutual independence of the corresponding Gaussian components; in particular, the local tilt $S_\varepsilon$ is independent of $\tau_c$. After proving the exact spectral representation and quantitative variance and supremum bounds for each band (Lemmas~\ref{lem:spectral} and~\ref{lem:band-bounds}), we construct a high-probability localization event $\cG_{\varepsilon, c}$ (Lemma~\ref{lem:localization}) on which the global maximizer of $X_{2-\varepsilon, c}$ is trapped inside $[\tau_c - \varrho_\varepsilon, \tau_c + \varrho_\varepsilon]$ and every non-leading perturbation is controlled simultaneously.
 
 \subsection{Spectral representation of \texorpdfstring{$B_{2-\varepsilon}$}{fractional Brownian motion}}
 
@@ -815,6 +837,8 @@ while for $|t - s| > 1$, $\EE[(Y_{\mathrm{UV}}(t) - Y_{\mathrm{UV}}(s))^2] \le 4
 
 \subsection{Localization of the global maximizer}
 
+Having quantified the fluctuations of each frequency band, we now center the drifted process $X_{2-\varepsilon, c}$ at the unperturbed parabolic vertex $\tau_c$ and separate its leading quadratic decay $-c u^2$ from the stochastic and deterministic perturbations. This centering allows us to confine the global maximizer to the micro-window $|u| \le \varrho_\varepsilon$ on an event of probability $1 - O_c(\varepsilon^{N_0})$.
+
 Fix $c > 0$ and recall $X_{2-\varepsilon, c}(t) = \sqrt{2}\,B_{2-\varepsilon}(t) - c|t|^{2-\varepsilon}$. Define the unperturbed vertex
 \begin{equation}\label{eq:tau-c}
 \tau_c \triangleq \frac{Z_\varepsilon}{\sqrt{2}\,c},
@@ -922,12 +946,13 @@ Since $|u| \ge \varrho_\varepsilon$, we have $\sqrt{2}\,\frac{c}{16}\varrho_\var
 for small $\varepsilon$, because $|D_{\varepsilon, c}(u)| \le c K_{\mathrm{dr}}\varepsilon R_\varepsilon(1 + (L_\varepsilon + R_\varepsilon)\log(2 + L_\varepsilon + R_\varepsilon)) = o(1)$. Similarly, $|X_{2-\varepsilon, c}(\tau_c) - c\tau_c^2| = |\Delta_{\varepsilon, c}(\tau_c)| \le \sqrt{2}(L_\varepsilon M_{\mathrm{IR}} + 2\sup_{|t|\le 2R_{\mathrm{far}}}(|Y_{\mathrm{mid}}(t)| + |Y_{\mathrm{buf}}(t)|) + 2 M_{\mathrm{UV}}) + c|\tau_c^2 - |\tau_c|^{2-\varepsilon}| \le \frac{1}{2}$ for small $\varepsilon$, because $L_\varepsilon = K_0\sqrt{\log(1/\varepsilon)}$ and $c|\tau_c^2 - |\tau_c|^{2-\varepsilon}| = O_c(\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon)) = o(1)$.
 \end{proof}
 
-\section{Local Peak Expansion and Proof of Theorem~\ref{thm:piterbarg}}\label{sec:piterbarg}
+\section{Local Peak Expansion and Proofs of Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}}\label{sec:piterbarg}
 
-The main step is a two-sided estimate of the local peak lift
+On the localization event $\cG_{\varepsilon, c}$ of Lemma~\ref{lem:localization}, the global supremum of $X_{2-\varepsilon, c}$ splits into the value at the unperturbed vertex $\tau_c$ and the local peak lift
 \[
 M_{\mathrm{loc}, c} \triangleq \sup_{|u| \le \varrho_\varepsilon} \bigl(X_{2-\varepsilon, c}(\tau_c + u) - X_{2-\varepsilon, c}(\tau_c)\bigr) \ge 0.
 \]
+Expanding the mesoscopic band $B_{\mathrm{mid}}$ to second order around $\tau_c$ isolates the quadratic maximization $\max_u(-c u^2 + \sqrt{2}\,S_\varepsilon u) = S_\varepsilon^2/(2c)$ from the buffer, infrared-remainder, ultraviolet, and drift errors, yielding a sharp two-sided sandwich for $M_{\mathrm{loc}, c}$ (Proposition~\ref{prop:local-max}) and immediately establishing the non-exponential supremum asymptotic (Corollary~\ref{cor:non-exp}). To pass to the exponential suprema of Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}, we pair this local lift with an exact Gaussian conditioning formula for the baseline vertex weight $e^{X_{2-\varepsilon, c}(\tau_c)}$ (Lemma~\ref{lem:baseline}) and treat interior vertices, which receive the full logarithmic lift, separately from boundary strips where the maximum is pinned near an endpoint.
 
 \begin{proposition}[Local peak lift sandwich]\label{prop:local-max}
 Fix $c > 0$, let $\cG_{\varepsilon, c}$ be as in Lemma~\ref{lem:localization} (for any $N_0 \ge 1$), and set
@@ -1014,7 +1039,7 @@ By the $(\alpha/2)$-self-similarity of $B_\alpha$, substituting $t = (2/c)^{2/\a
 by \eqref{eq:C-eps-asymp}, \eqref{eq:a-lip}, and Lemma~\ref{lem:drift-error}, while $\EE[|X_{2-\varepsilon, 2}(\tau_2)|\,\mathbf{1}_{\cG_{\varepsilon, 2}^c}] \le \|X_{2-\varepsilon, 2}(\tau_2)\|_{L^2} \PP(\cG_{\varepsilon, 2}^c)^{1/2} = O(\varepsilon^2)$. Combining this with \eqref{eq:Mloc-mean} at $c = 2$ proves the claim.
 \end{proof}
 
-To evaluate the baseline factor $e^{X_{2-\varepsilon, c}(\tau_c)}$ in Theorem~\ref{thm:piterbarg}, we use an exact Gaussian conditioning identity.
+To evaluate the baseline factor $e^{X_{2-\varepsilon, c}(\tau_c)}$ in Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}, we use an exact Gaussian conditioning identity.
 
 \begin{lemma}[Baseline factor at the unperturbed vertex]\label{lem:baseline}
 Fix $c \ge 1$. If $c > 1$, take $K_0$ large enough that $(c - 1)c K_0^2 > 2$. Let $\rho_\varepsilon(t) \triangleq t + \vartheta_\varepsilon(t) = \Cov(B_{2-\varepsilon}(t), Z_\varepsilon)/\sigma_{Z,\varepsilon}^2$. For any Borel set $\cB \subset \R$,
@@ -1159,6 +1184,8 @@ At $s=B$ the formula has $B$ in place of $A$ and the opposite sign in the argume
 \end{proof}
 
 \section{Continuous and Discrete Pickands Constants: Proof of Theorem~\ref{thm:pickands-uniform}}\label{sec:pickands}
+
+We now prove the uniform expansion for $\cH_{2-\varepsilon}^\delta$ by combining the local peak analysis of Sections~\ref{sec:spectral} and~\ref{sec:piterbarg} with the Dieker--Yakir ratio representation of Proposition~\ref{prop:DY}. Because the ratio $Q_{2-\varepsilon}^\delta$ divides the exponential supremum by a macro-scale integral (or lattice sum) over $t - \tau = O(1)$, two new ingredients are required: first, showing that the relative denominator fluctuation $\Xi_\varepsilon^\delta$ has mean and variance $O(\varepsilon)$ rather than $O(\varepsilon\log(1/\varepsilon))$ (Lemma~\ref{lem:denom}), so that the denominator does not alter the logarithmic term; and second, controlling the phase of the shifted vertex modulo $\delta\Z$ via Poisson summation (Lemma~\ref{lem:poisson}). In the proof of Theorem~\ref{thm:pickands-uniform}, this mechanism partitions $\delta \in [0, 1]$ into a fine-grid regime $\delta \lesssim \sqrt{\varepsilon}$ governed by the continuous cutoff $\Lambda_1$, a mesoscopic regime where the coherent spectral cutoff adapts to the mesh via $\widetilde{\Lambda}_1 = \delta^{-1}(\log(1/\varepsilon))^{-3}$ and yields the coefficient $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\delta)$, and a coarse regime where no mesoscopic band is needed and the perturbation is at most linear in $\varepsilon$.
 
 Throughout this section we set $c = 1$ and abbreviate $\tau \triangleq \tau_1 = Z_\varepsilon/\sqrt{2}$, $\Delta_\varepsilon(t) \triangleq \Delta_{\varepsilon, 1}(t)$, and $\cG_\varepsilon \triangleq \cG_{\varepsilon, 1}$ (chosen via Lemma~\ref{lem:localization} with $N_0 = 8$). By Proposition~\ref{prop:DY}(ii), for every $\delta \ge 0$,
 \begin{equation}\label{eq:DY-shifted}
