@@ -1,0 +1,1715 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{framed}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\usepackage{hyperref}
+
+\definecolor{figBlue}{HTML}{004488}
+\definecolor{figRed}{HTML}{BB5566}
+\definecolor{figTeal}{HTML}{009988}
+\definecolor{figOrange}{HTML}{CC8800}
+\definecolor{figPurple}{HTML}{882255}
+\definecolor{figGray}{HTML}{555555}
+
+\geometry{margin=2.5cm}
+\setlength{\emergencystretch}{2em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Logarithmic Asymptotics of Pickands and Piterbarg Constants as Alpha Tends to 2},
+  pdfauthor={Adrien Portier}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\osc}{osc}
+
+% P for probability, E for expectation.
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+
+\title{Exact Logarithmic Asymptotics of Pickands and Piterbarg Constants as $\alpha \uparrow 2$}
+\author{Adrien Portier\thanks{Email: \href{mailto:portier.adrien@outlook.com}{portier.adrien@outlook.com}.}}
+\date{December 2026}
+
+\usetikzlibrary{arrows.meta,calc}
+\setlength{\belowcaptionskip}{5pt}
+% A vertical rule along the left of the main theorems.
+\newenvironment{mainresult}
+  {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}}
+  {\endMakeFramed}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Pickands constants $\cH_\alpha$, $0<\alpha\le2$, give the leading coefficient in the tail of the maximum of a stationary Gaussian process whose correlation behaves like $1-|t|^\alpha$ near the origin. Their exact value is known only for $\alpha=1$ and $\alpha=2$. We determine how they behave as $\alpha\uparrow2$. With $\varepsilon\triangleq2-\alpha$, we prove that
+\[
+\cH_{2-\varepsilon} = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
+\]
+Hence $\alpha \mapsto \cH_\alpha$ has no finite left derivative at $2$, and $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha<2$ sufficiently close to $2$. The formula $\cH_\alpha = 1/\Gamma(1/\alpha)$, conjectured from the two exact values and disproved by Harper for small $\alpha$, therefore also fails near $2$.
+
+The discrete constants $\cH_\alpha^\delta$, defined on a grid of mesh $\delta$, satisfy the same expansion around their value $\cH_2^\delta$, uniformly over $\delta\in[0,1]$, with $\varepsilon\log(1/\varepsilon)$ replaced by $2\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$. The correction is only $O_\delta(\varepsilon)$ for a fixed mesh, and the change takes place at $\delta\asymp\sqrt{\varepsilon}$. We obtain the analogous expansions, with explicit coefficients, for the constants $\cH_\alpha(T)$ on a finite interval and for the two-sided and one-sided Piterbarg constants. The proofs combine the expectation formula of Dieker and Yakir with a decomposition of the spectrum of fractional Brownian motion into four independent bands.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, fractional Brownian motion, extremes of Gaussian processes, spectral decomposition.
+
+\noindent\textbf{MSC 2020.} 60G15; 60G22; 60G70; 60G18.
+
+\section{Introduction}
+
+\subsection{The Pickands constants}\label{subsec:definitions}
+
+Let $(G(t))_{t \ge 0}$ be a centered stationary Gaussian process with unit variance and correlation $r(t) = 1 - |t|^\alpha + o(|t|^\alpha)$ as $t \to 0$, for some $\alpha \in (0, 2]$. Pickands \cite{Pickands1969a, Pickands1969b} proved that, if $r(t)<1$ for $0<t\le T$,
+\begin{equation}\label{eq:tail}
+\PP\!\left(\sup_{t \in [0, T]} G(t) > u\right) \sim \cH_\alpha\, T\, u^{2/\alpha}\,\bar{\Phi}(u) \qquad \text{as } u \to \infty,
+\end{equation}
+where $\phi$, $\Phi$ and $\bar{\Phi} \triangleq 1 - \Phi$ are the density, the distribution function and the survival function of the standard normal distribution (see also \cite{Piterbarg1996}). The constant $\cH_\alpha$ depends on $\alpha$ only.
+
+To define it, let $B_\alpha = (B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with Hurst index $H = \alpha/2 \in (0, 1]$ \cite{MandelbrotVanNess1968}, namely a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance function
+\begin{equation}\label{eq:fbm-cov}
+\Cov\bigl(B_\alpha(s), B_\alpha(t)\bigr) = \frac{1}{2}\bigl(|s|^\alpha + |t|^\alpha - |t - s|^\alpha\bigr), \qquad s, t \in \R,
+\end{equation}
+so that $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha$. For $c > 0$, define the drifted Gaussian process
+\begin{equation}\label{eq:X-def}
+X_{\alpha, c}(t) \triangleq \sqrt{2}\,B_\alpha(t) - c|t|^\alpha, \qquad t \in \R,
+\end{equation}
+and abbreviate $X_\alpha(t) \triangleq X_{\alpha, 1}(t)$. One has $\EE[e^{X_\alpha(t)}] = 1$ for every $t \in \R$.
+
+For $T > 0$, the \emph{finite-horizon Pickands constant} is
+\begin{equation}\label{eq:H-T-def}
+\cH_\alpha(T) \triangleq \EE\!\left[\sup_{t \in [0, T]} \exp\bigl(\sqrt{2}\,B_\alpha(t) - t^\alpha\bigr)\right].
+\end{equation}
+The \emph{continuous Pickands constant} is defined by the subadditive limit
+\begin{equation}\label{eq:H-def}
+\cH_\alpha \triangleq \lim_{T \to \infty} \frac{1}{T}\,\cH_\alpha(T) \in (0, \infty).
+\end{equation}
+For a lattice mesh $\delta > 0$, setting $\delta\Z \triangleq \{k\delta : k \in \Z\}$, the \emph{discrete Pickands constant} is
+\begin{equation}\label{eq:H-delta-def}
+\cH_\alpha^\delta \triangleq \lim_{T \to \infty} \frac{1}{T}\,\EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} \exp\bigl(\sqrt{2}\,B_\alpha(t) - t^\alpha\bigr)\right] \in (0, \infty),
+\end{equation}
+with the convention $0\Z \triangleq \R$ and $\cH_\alpha^0 \triangleq \cH_\alpha$. Finally, for a Gaussian process whose variance has a unique maximum, at an interior or a boundary point, and decreases around it with the same exponent $\alpha$ as the correlation, the tail involves the \emph{two-sided and one-sided Piterbarg constants} \cite{Piterbarg1996}: for $b > 0$,
+\begin{equation}\label{eq:Piterbarg-def}
+\cP_\alpha^{b,\R} \triangleq \EE\!\left[\sup_{t \in \R} \exp\bigl(\sqrt{2}\,B_\alpha(t) - (1 + b)|t|^\alpha\bigr)\right], \qquad
+\cP_\alpha^b \triangleq \EE\!\left[\sup_{t \ge 0} \exp\bigl(\sqrt{2}\,B_\alpha(t) - (1 + b)t^\alpha\bigr)\right].
+\end{equation}
+
+\begin{remark}[Normalization]
+The normalization $\sqrt{2}\,B_\alpha(t) - |t|^\alpha$ in \eqref{eq:H-T-def}--\eqref{eq:Piterbarg-def} matches Pickands \cite{Pickands1969a, Pickands1969b}, Piterbarg \cite{Piterbarg1996}, Dieker and Yakir \cite{DiekerYakir2014}, D\k{e}bicki, Engelke, and Hashorva \cite{DebickiEngelkeHashorva2017}, and Bisewski and Jasnovidov \cite{BisewskiJasnovidov2025}, under which $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$. Some authors instead define $\widetilde{\cH}_\alpha \triangleq \lim_{T \to \infty} T^{-1} \EE[\sup_{t \in [0, T]} \exp(B_\alpha(t) - \frac{1}{2}t^\alpha)]$. By the $(\alpha/2)$-self-similarity of $B_\alpha$, the time rescaling $s = 2^{-1/\alpha} t$ yields $B_\alpha(t) - \frac{1}{2}|t|^\alpha \stackrel{d}{=} \sqrt{2}\,B_\alpha(s) - |s|^\alpha$, whence $\widetilde{\cH}_\alpha = 2^{-1/\alpha}\cH_\alpha$ (giving $\widetilde{\cH}_1 = 1/2$ and $\widetilde{\cH}_2 = 1/\sqrt{2\pi}$). All results below transfer to $\widetilde{\cH}_\alpha$ after multiplication by $2^{-1/\alpha}$, and the leading coefficient as $\alpha \uparrow 2$ is multiplied by $2^{-1/2}$ (since $2^{-1/(2-\varepsilon)} = 2^{-1/2} + O(\varepsilon)$).
+\end{remark}
+
+\subsection{Why the value matters}\label{subsec:motivation}
+
+The constant multiplies the probability in \eqref{eq:tail}, so a relative error on $\cH_\alpha$ is, to first order, the same relative error on the probability. The same holds wherever this type of tail is used, for instance for the overflow of a queue or the ruin of a risk process fed by a Gaussian input \cite{HuslerPiterbarg1999, DebickiMandjes2011}, and for the critical values of tests for a change point \cite{Bai2022}. D\k{e}bicki and Mandjes list the evaluation of $\cH_\alpha$ among the open problems of Gaussian queueing theory \cite{DebickiMandjes2011}.
+
+The end $\alpha=2$ corresponds to processes that are almost differentiable. There $\cH_2=1/\sqrt\pi$ is explicit, and one would like to use it as an approximation when $\alpha$ is close to $2$. The results below give the size of the error. It is larger than any multiple of $2-\alpha$. At $\alpha=1.95$, for example, the simulated value is about $5\,\%$ above $\cH_2$ (Table~\ref{tab:values}). They also show which mesh a grid approximation needs. When $\delta$ is much larger than $\sqrt{2-\alpha}$, the grid loses part of the leading correction.
+
+\subsection{What is known about the values}\label{subsec:values}
+
+Three kinds of information are available.
+
+\smallskip
+\noindent\emph{Exact values.} There are only two.
+\begin{itemize}[leftmargin=2em]
+\item For $\alpha = 1$, $B_1$ is a standard Brownian motion and $\cH_1 = 1$ \cite{Pickands1969a, Piterbarg1996}. For $\delta > 0$, $\cH_1^\delta$ is an explicit series in $\Phi(-\sqrt{\delta k/2})$ \cite{BisewskiJasnovidov2025}.
+\item For $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, and $X_{2, c}(t) = \sqrt{2}\,Z_0 t - c t^2$ is a random parabola. Then $\cH_2 = 1/\sqrt{\pi}$ \cite{Piterbarg1996}, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025}, $\cH_2(T) = 1 + T/\sqrt{\pi}$, $\cP_2^{b,\R} = \sqrt{(1+b)/b}$ and $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$. Proposition~\ref{prop:DY}(iii) contains the computations.
+\end{itemize}
+
+\noindent\emph{Proved bounds and expansions.} The function $\alpha \mapsto \cH_\alpha$ is continuous on $(0,2]$ \cite{Debicki2006}. Upper bounds are due to Shao \cite{Shao1996}, to D\k{e}bicki and Kisowski \cite{DebickiKisowski2008}, whose bound equals $1/\sqrt{\pi}$ at $\alpha=2$, and to Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a}. An explicit lower bound for all $\alpha$ is due to Michna \cite{Michna2017}. The companion paper \cite{PortierBounds2026} gives two-sided bounds with certified numerical values. Near $\alpha=1$, a perturbative computation of Delorme, Rosso, and Wiese \cite{DelormeRossoWiese2017} gives $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha - 1)^2)$, where $\gamma_{\mathrm{E}}$ is the Euler--Mascheroni constant. The derivatives at $\alpha=1$ of $\cH_\alpha(T)$ and $\cP_\alpha^b$ were then obtained rigorously in \cite{BisewskiDebickiRolski2022a}, with the same slope $-\gamma_{\mathrm{E}}$ in the limit $T\to\infty$.
+
+\smallskip
+\noindent\emph{Simulated values.} Dieker and Yakir \cite{DiekerYakir2014} wrote $\cH_\alpha$ as an expectation without a limit and used it to estimate $\cH_\alpha$ for $0.7\le\alpha<2$. For $\alpha<1$ they consider their error bounds unusable, and they do not trust the simulation for smaller $\alpha$. Choi \cite{Choi2015} gave a second set of estimates. Table~\ref{tab:values} lists both, and Figure~\ref{fig:values} shows the first with the exact values. The two sets differ by about $5\,\%$ at $\alpha=0.8$, and by $1\,\%$ at $\alpha=1.9$ and $\alpha=1.998$. We know of no reliable estimate for $\alpha<0.7$. These values are given for orientation and are used in no proof.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Published values of $\cH_\alpha$. DY is the estimate of \cite[Table~A.1]{DiekerYakir2014} for a grid of mesh $2^{-18}$ on an interval of length $T=128$, with the lower and upper bounds that they estimate from their error analysis. Choi is the estimate of \cite[Table~1]{Choi2015}. At $\alpha=1$ the exact value is $1$.}
+\label{tab:values}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrcr@{\hspace{1.6em}}rrcr@{}}
+\toprule
+$\alpha$ & DY & DY bounds & Choi & $\alpha$ & DY & DY bounds & Choi \\
+\midrule
+$0.7$ & $1.1888$ & -- & -- & $1.4$ & $0.8121$ & $[0.8067,0.8285]$ & $0.8149$ \\
+$0.75$ & $1.1544$ & -- & -- & $1.45$ & $0.7923$ & $[0.7874,0.8073]$ & -- \\
+$0.8$ & $1.1184$ & -- & $1.0638$ & $1.5$ & $0.7727$ & $[0.7682,0.7864]$ & $0.7758$ \\
+$0.85$ & $1.0856$ & -- & -- & $1.55$ & $0.7531$ & $[0.7491,0.7655]$ & -- \\
+$0.9$ & $1.0539$ & -- & $1.0263$ & $1.6$ & $0.7342$ & $[0.7306,0.7453]$ & $0.7395$ \\
+$0.95$ & $1.0236$ & -- & -- & $1.65$ & $0.7156$ & $[0.7123,0.7255]$ & -- \\
+$1$ & $0.9947$ & $[0.9837,1.0250]$ & $0.9834$ & $1.7$ & $0.6970$ & $[0.6941,0.7058]$ & $0.7023$ \\
+$1.05$ & $0.9674$ & $[0.9582,0.9956]$ & -- & $1.75$ & $0.6782$ & $[0.6757,0.6859]$ & -- \\
+$1.1$ & $0.9424$ & $[0.9339,0.9687]$ & $0.9391$ & $1.8$ & $0.6585$ & $[0.6563,0.6651]$ & $0.6647$ \\
+$1.15$ & $0.9191$ & $[0.9111,0.9436]$ & -- & $1.85$ & $0.6384$ & $[0.6366,0.6440]$ & -- \\
+$1.2$ & $0.8963$ & $[0.8889,0.9190]$ & $0.8962$ & $1.9$ & $0.6176$ & $[0.6161,0.6223]$ & $0.6241$ \\
+$1.25$ & $0.8743$ & $[0.8674,0.8953]$ & -- & $1.95$ & $0.5944$ & $[0.5932,0.5981]$ & -- \\
+$1.3$ & $0.8533$ & $[0.8469,0.8727]$ & $0.8536$ & $1.998$ & $0.5663$ & $[0.5654,0.5692]$ & $0.5718$ \\
+$1.35$ & $0.8323$ & $[0.8264,0.8501]$ & -- & $2$ & \multicolumn{3}{l}{exact value $1/\sqrt{\pi}\approx0.5642$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/known-values-near-2.pdf}
+\caption{(a) The two exact values of $\cH_\alpha$ and the simulated values of \cite{DiekerYakir2014}, against the former conjecture $1/\Gamma(1/\alpha)$. (b) The same points near $\alpha=2$, with the two explicit terms of the expansion \eqref{eq:H-alpha-2}. These two terms are not an approximation of $\cH_\alpha$ on the whole window, because the remainder in \eqref{eq:H-alpha-2} is smaller than the second term only by a slowly growing logarithmic factor. The simulated points exceed the two-term curve by about $0.2\,(2-\alpha)$, which suggests a further term of order $2-\alpha$. The expansion describes the slope at $\alpha=2$, which is vertical, whereas the dashed curve has a finite slope there.}
+\label{fig:values}
+\end{figure}
+
+\smallskip
+\noindent\emph{The formula $1/\Gamma(1/\alpha)$.} It equals $\cH_\alpha$ at $\alpha=1$ and $\alpha=2$, and was conjectured to hold for every $\alpha$. The simulations of \cite{DiekerYakir2014} speak against it, most clearly for $\alpha$ between $1.5$ and $1.9$. Harper \cite{Harper2017} disproved it for small $\alpha$, by showing that $\cH_\alpha \ge \kappa_0\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for all $\alpha \in (0, 2]$ and an absolute constant $\kappa_0 > 0$. At $\alpha = 1$ its derivative is $-\gamma_{\mathrm{E}}$, in agreement with \cite{DelormeRossoWiese2017}.
+
+\smallskip
+The behavior of $\cH_\alpha$, $\cH_\alpha^\delta$, $\cH_\alpha(T)$, $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$ as $\alpha\uparrow2$ was open, and in particular the existence of a left derivative of $\cH_\alpha$ at $2$. For a related functional, Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b} proved that $\EE[\sup_{t \in [0, T]} (B_H(t) - a t)]$, with linear drift $a \in \R$, is left-differentiable at $H = 1$. Remark~\ref{rem:consistency}(iii) explains why the two situations differ.
+
+\subsection{Main results}
+
+Writing $\varepsilon \triangleq 2 - \alpha \in (0, 1)$, we prove that each constant above changes by a multiple of $\varepsilon\log(1/\varepsilon)$ as $\alpha \uparrow 2$, and we compute the coefficient. The logarithm appears because, at $\alpha=2$, the path $X_{2,c}$ has its maximum at the vertex of a parabola.
+
+\begin{mainresult}
+\begin{theorem}[Continuous and discrete Pickands constants]\label{thm:pickands-uniform}
+There exist universal constants $\varepsilon_0 \in (0, e^{-10})$ and $K > 0$ such that, for all $\varepsilon \in (0, \varepsilon_0)$ and all $\delta \in [0, 1]$,
+\begin{equation}\label{eq:pickands-uniform}
+\left| \cH_{2-\varepsilon}^\delta - \cH_2^\delta - \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\max(\delta, \sqrt{\varepsilon})}\right) \right| \le K\,\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon),
+\end{equation}
+where $\cH_2^0 = 1/\sqrt{\pi}$ and $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ for $\delta > 0$. Moreover, for every fixed $\delta > 0$, there exist $\varepsilon_0(\delta) > 0$ and $K_\delta > 0$ such that
+\begin{equation}\label{eq:pickands-fixed-delta}
+\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr| \le K_\delta\,\varepsilon \qquad \text{for all } \varepsilon \in (0, \varepsilon_0(\delta)).
+\end{equation}
+\end{theorem}
+\end{mainresult}
+
+Setting $\delta = 0$ in \eqref{eq:pickands-uniform} gives the behavior of the Pickands constant at $\alpha = 2$.
+
+\begin{corollary}[Behavior of $\cH_\alpha$ at $\alpha = 2$]\label{cor:continuous}
+As $\alpha \uparrow 2$,
+\begin{equation}\label{eq:H-alpha-2}
+\cH_\alpha = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,(2 - \alpha)\log\!\left(\frac{1}{2 - \alpha}\right) + O\!\left((2-\alpha)\sqrt{\log\frac{1}{2-\alpha}}\,\log\log\frac{1}{2-\alpha}\right).
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{(2-\alpha)\log\frac{1}{2-\alpha}} = \frac{1}{4\sqrt{\pi}}$, and consequently $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{\alpha - 2} = -\infty$; thus $\alpha \mapsto \cH_\alpha$ is not left-differentiable and not Lipschitz continuous at $\alpha = 2$.
+\item There exists $\alpha_0 \in (1, 2)$ such that $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha \in (\alpha_0, 2)$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:pickands-uniform} also describes the passage from the discrete to the continuous constant when $\alpha \uparrow 2$ and $\delta \downarrow 0$.
+
+\begin{corollary}[Joint limit]\label{cor:joint}
+Let $\delta = \delta(\varepsilon) \in (0, 1]$ satisfy $\delta(\varepsilon) \to 0$ as $\varepsilon \downarrow 0$ and $\lim_{\varepsilon \downarrow 0} \frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} = \theta \in [0, \infty]$. Then
+\begin{equation}\label{eq:joint-limit}
+\lim_{\varepsilon \downarrow 0} \frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{\min(2\theta, 1)}{4\sqrt{\pi}}.
+\end{equation}
+In particular, at the scale $\varepsilon\log(1/\varepsilon)$, the limits $\delta \downarrow 0$ and $\varepsilon \downarrow 0$ do not commute:
+\[
+\lim_{\delta \downarrow 0} \limsup_{\varepsilon \downarrow 0} \frac{\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr|}{\varepsilon\log(1/\varepsilon)} = 0 \neq \frac{1}{4\sqrt{\pi}} = \lim_{\varepsilon \downarrow 0} \lim_{\delta \downarrow 0} \frac{\cH_{2-\varepsilon}^\delta - \cH_2^\delta}{\varepsilon\log(1/\varepsilon)}.
+\]
+\end{corollary}
+
+The same method applies to the finite-horizon and Piterbarg constants.
+
+\begin{mainresult}
+\begin{theorem}[Finite-horizon Pickands constants and Piterbarg constants]\label{thm:piterbarg}
+For every $T > 0$ and every $b > 0$, as $\varepsilon \triangleq 2 - \alpha \downarrow 0$:
+\begin{align}
+\cH_{2-\varepsilon}(T) &= 1 + \frac{T}{\sqrt{\pi}} + \frac{T}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_T\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:HT-asymp} \\
+\cP_{2-\varepsilon}^{b,\R} &= \sqrt{\frac{1+b}{b}} + \frac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:P-two-asymp} \\
+\cP_{2-\varepsilon}^b &= \frac{1}{2}\!\left(1 + \sqrt{\frac{1+b}{b}}\right) + \frac{1}{8\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right). \label{eq:P-one-asymp}
+\end{align}
+\end{theorem}
+\end{mainresult}
+
+\begin{theorem}[A fixed observation interval]\label{thm:windows}
+Let $A<B$ be finite and $c\ge1$. Define
+\[
+V_{\alpha,c}(A,B)\triangleq
+\EE\!\left[\sup_{A\le t\le B}\exp(\sqrt{2}B_\alpha(t)-c|t|^\alpha)\right].
+\]
+Then, as $\varepsilon=2-\alpha\downarrow0$,
+\begin{equation}\label{eq:window-expansion}
+\begin{aligned}
+V_{2-\varepsilon,c}(A,B)-V_{2,c}(A,B)
+&=\frac{\varepsilon\log(1/\varepsilon)}{4\sqrt{\pi}}\,
+   \int_A^B e^{-c(c-1)t^2}\dd t\\
+&\quad+O_{A,B,c}\!\big(\varepsilon\sqrt{\log(1/\varepsilon)}\,
+                     \log\log(1/\varepsilon)\big).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+When $c=1$ the coefficient depends only on the interval length. For $c>1$ it is the integral of a Gaussian weight over the part of the time axis that is observed.
+
+\begin{remark}[Consistency across limiting regimes]\label{rem:consistency}
+The coefficients in Theorems~\ref{thm:pickands-uniform} and~\ref{thm:piterbarg} are consistent with each other and with related results.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item Dividing \eqref{eq:HT-asymp} by $T$ gives the coefficient $\frac{1}{4\sqrt{\pi}}$ of \eqref{eq:H-alpha-2}, for every $T > 0$.
+\item For small $b$, the factor $e^{-b|t|^\alpha}$ is almost constant on long blocks. This suggests that $b^{1/\alpha} \cP_\alpha^{b,\R} \to \cH_\alpha\int_\R e^{-|t|^\alpha}\dd t = \frac{2}{\alpha}\Gamma(1/\alpha)\cH_\alpha$ as $b \downarrow 0$ (at $\alpha = 2$, $b^{1/2}\cP_2^{b,\R} = \sqrt{1+b} \to 1 = \Gamma(1/2)\cH_2$). Multiplying the leading logarithmic coefficient of $\cP_{2-\varepsilon}^{b,\R}$ in \eqref{eq:P-two-asymp} by $b^{1/2}$ gives
+\[
+b^{1/2}\cdot \frac{1}{4\sqrt{b(1+b)}} \xrightarrow{b \downarrow 0} \frac{1}{4} = \Gamma(1/2)\cdot \frac{1}{4\sqrt{\pi}},
+\]
+matching \eqref{eq:H-alpha-2}. Likewise, the one-sided coefficient $\frac{1}{8\sqrt{b(1+b)}}$ in \eqref{eq:P-one-asymp} is exactly half the two-sided coefficient, because the unperturbed maximizer $\tau_0 = Z_0/(\sqrt{2}(1+b))$ lies in $(0, \infty)$ with probability $1/2$, while on $\{\tau_0 < 0\}$ the maximum is pinned near the boundary $t = 0$.
+\item As established in Corollary~\ref{cor:non-exp} below from Proposition~\ref{prop:local-max}, the non-exponential quadratic-drift supremum $\cM_\alpha(c) \triangleq \EE[\sup_{t \in \R} (\sqrt{2}\,B_\alpha(t) - c|t|^\alpha)]$ ($c > 0$) satisfies
+\[
+\cM_{2-\varepsilon}(c) = \frac{1}{2c} + \frac{1}{4c}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_c\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
+\]
+This explains the difference with Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b}, who proved that $\EE[\sup_{t \in [0, T]}(B_H(t) - a t)]$ has a finite left-derivative at $H = 1$: with a linear drift $-a t$, the limiting trajectory $(Z_0 - a)t$ attains its maximum at the boundary endpoints $t = 0$ or $t = T$ and not at the vertex of a parabola, so that no logarithmic term appears.
+\end{enumerate}
+\end{remark}
+
+\subsection{Comparison with known results}
+
+Table~\ref{tab:comparison} compares the theorems above with the exact and asymptotic results of the literature.
+
+\begin{table}[!ht]
+\centering
+\caption{Known exact and asymptotic results, and the results of this paper ($\varepsilon = 2 - \alpha$). The expansion near $\alpha=1$ comes from a perturbative computation.}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.28}
+\small
+\begin{tabular}{@{}p{.20\linewidth}p{.34\linewidth}p{.39\linewidth}@{}}
+\toprule
+Quantity & Known & This paper \\
+\midrule
+$\cH_\alpha$ at $\alpha = 1, 2$ & $\cH_1 = 1$, $\cH_2 = \frac{1}{\sqrt{\pi}}$ \cite{Pickands1969a, Piterbarg1996} & -- \\
+$\cH_\alpha$ as $\alpha \downarrow 0$ & $\cH_\alpha \ge \kappa_0\alpha^{5/2}\frac{(1.15279)^{1/\alpha}}{\Gamma(1/\alpha)}$ \cite{Harper2017} & -- \\
+$\cH_\alpha$ near $\alpha = 1$ & $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha-1)^2)$ \cite{DelormeRossoWiese2017} & -- \\
+$\cH_\alpha$ as $\alpha \uparrow 2$ & Continuity at $\alpha = 2$ \cite{Debicki2006} & $\cH_{2-\varepsilon} = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\varepsilon\log\frac{1}{\varepsilon} + o(\varepsilon\log\frac{1}{\varepsilon})$ \\
+ & & No finite left derivative at $2$, $\cH_\alpha > \frac{1}{\Gamma(1/\alpha)}$ near $2^-$ \\
+$\cH_\alpha^\delta$ (fixed $\delta > 0$) & $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\frac{\delta}{\sqrt{2}}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025} & $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| = O_\delta(\varepsilon)$ (linear at most) \\
+$\cH_\alpha^\delta$ ($\alpha \uparrow 2$, $\delta \downarrow 0$) & $\cH_\alpha - \cH_\alpha^\delta$ rates for fixed $\alpha$ \cite{BisewskiJasnovidov2025} & Uniform $\frac{1}{2\sqrt{\pi}}\varepsilon\log\frac{1}{\max(\delta,\sqrt{\varepsilon})}$ transition \\
+$\cH_\alpha(T)$ as $\alpha \uparrow 2$ & $\cH_2(T) = 1 + \frac{T}{\sqrt{\pi}}$ & $\cH_{2-\varepsilon}(T) - \cH_2(T) \sim \frac{T}{4\sqrt{\pi}}\varepsilon\log\frac{1}{\varepsilon}$ \\
+$\cP_\alpha^{b,\R}$, $\cP_\alpha^b$ as $\alpha \uparrow 2$ & $\cP_2^{b,\R} = \sqrt{\frac{1+b}{b}}$, $\cP_2^b = \frac{1}{2}\bigl(1+\sqrt{\frac{1+b}{b}}\bigr)$ & $\cP_{2-\varepsilon}^{b,\R} - \cP_2^{b,\R} \sim \frac{1}{4\sqrt{b(1+b)}}\varepsilon\log\frac{1}{\varepsilon}$ \\
+ & & $\cP_{2-\varepsilon}^b - \cP_2^b \sim \frac{1}{8\sqrt{b(1+b)}}\varepsilon\log\frac{1}{\varepsilon}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:asymptotic-profiles} shows how the mesh changes the leading correction.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=2 by 1,
+    horizontal sep=1.9cm,
+  },
+  width=7.3cm,
+  height=6.4cm,
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\small, yshift=1pt},
+  legend style={font=\scriptsize, fill=white, fill opacity=0.94, draw=black!25, rounded corners=1pt, inner sep=2pt, row sep=-0.5pt},
+  grid=major,
+  major grid style={black!8},
+  axis lines=left, axis line style={-},
+]
+
+\nextgroupplot[
+  title={(a) Leading terms for $\cH_\alpha^\delta$},
+  xlabel={$\alpha$},
+  ylabel={},
+  xmin=1.795, xmax=2.006,
+  ymin=0.540, ymax=0.655,
+  xtick={1.80,1.85,1.90,1.95,2.00},
+  ytick={0.56,0.58,0.60,0.62,0.64},
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  legend style={at={(0.99,1.02)}, anchor=north east, draw=none, fill=none},
+  legend cell align=left,
+]
+\addplot[figBlue, very thick] coordinates {(1.800000,0.609591) (1.805509,0.609107) (1.810927,0.608609) (1.816252,0.608098) (1.821487,0.607575) (1.826631,0.607040) (1.831685,0.606493) (1.836650,0.605935) (1.841526,0.605366) (1.846313,0.604787) (1.851013,0.604199) (1.855625,0.603600) (1.860151,0.602993) (1.864590,0.602377) (1.868944,0.601754) (1.873212,0.601122) (1.877396,0.600484) (1.881497,0.599839) (1.885513,0.599187) (1.889447,0.598530) (1.893299,0.597867) (1.897069,0.597199) (1.900758,0.596527) (1.904366,0.595851) (1.907895,0.595171) (1.911344,0.594488) (1.914715,0.593803) (1.918007,0.593115) (1.921222,0.592425) (1.924361,0.591734) (1.927423,0.591042) (1.930409,0.590349) (1.933320,0.589657) (1.936157,0.588965) (1.938921,0.588274) (1.941611,0.587584) (1.944229,0.586896) (1.946775,0.586210) (1.949250,0.585527) (1.951655,0.584847) (1.953990,0.584170) (1.956256,0.583498) (1.958454,0.582830) (1.960584,0.582167) (1.962648,0.581509) (1.964645,0.580857) (1.966576,0.580211) (1.968443,0.579572) (1.970246,0.578940) (1.971985,0.578316) (1.973663,0.577700) (1.975278,0.577092) (1.976832,0.576493) (1.978327,0.575903) (1.979761,0.575323) (1.981138,0.574753) (1.982456,0.574194) (1.983718,0.573646) (1.984924,0.573109) (1.986074,0.572585) (1.987170,0.572072) (1.988213,0.571573) (1.989203,0.571086) (1.990141,0.570613) (1.991029,0.570154) (1.991867,0.569710) (1.992656,0.569280) (1.993397,0.568865) (1.994091,0.568466) (1.994740,0.568083) (1.995344,0.567716) (1.995904,0.567365) (1.996422,0.567032) (1.996899,0.566716) (1.997335,0.566418) (1.997732,0.566137) (1.998091,0.565875) (1.998414,0.565632) (1.998702,0.565407) (1.998956,0.565201) (1.999177,0.565014) (1.999368,0.564847) (1.999529,0.564699) (1.999663,0.564570) (1.999770,0.564461) (1.999855,0.564371) (1.999917,0.564300) (1.999959,0.564247) (1.999985,0.564213) (1.999997,0.564194) (2.000000,0.564190)};
+\addlegendentry{$\delta = 0$ (continuous)}
+\addplot[figTeal, thick] coordinates {(1.800000,0.606666) (1.805509,0.606182) (1.810927,0.605684) (1.816252,0.605173) (1.821487,0.604650) (1.826631,0.604115) (1.831685,0.603568) (1.836650,0.603010) (1.841526,0.602442) (1.846313,0.601863) (1.851013,0.601274) (1.855625,0.600676) (1.860151,0.600068) (1.864590,0.599453) (1.868944,0.598829) (1.873212,0.598198) (1.877396,0.597559) (1.881497,0.596914) (1.885513,0.596262) (1.889447,0.595605) (1.893299,0.594942) (1.897069,0.594275) (1.900758,0.593603) (1.904366,0.592926) (1.907895,0.592247) (1.911344,0.591564) (1.914715,0.590878) (1.918007,0.590190) (1.921222,0.589500) (1.924361,0.588809) (1.927423,0.588117) (1.930409,0.587425) (1.933320,0.586732) (1.936157,0.586040) (1.937500,0.585706) (1.938921,0.585151) (1.941611,0.584099) (1.944229,0.583075) (1.946775,0.582079) (1.949250,0.581111) (1.951655,0.580171) (1.953990,0.579258) (1.956256,0.578371) (1.958454,0.577512) (1.960584,0.576679) (1.962648,0.575872) (1.964645,0.575091) (1.966576,0.574336) (1.968443,0.573606) (1.970246,0.572901) (1.971985,0.572220) (1.973663,0.571565) (1.975278,0.570933) (1.976832,0.570325) (1.978327,0.569741) (1.979761,0.569179) (1.981138,0.568641) (1.982456,0.568126) (1.983718,0.567632) (1.984924,0.567161) (1.986074,0.566711) (1.987170,0.566282) (1.988213,0.565874) (1.989203,0.565487) (1.990141,0.565120) (1.991029,0.564773) (1.991867,0.564446) (1.992656,0.564137) (1.993397,0.563847) (1.994091,0.563575) (1.994740,0.563322) (1.995344,0.563086) (1.995904,0.562866) (1.996422,0.562664) (1.996899,0.562478) (1.997335,0.562307) (1.997732,0.562152) (1.998091,0.562011) (1.998414,0.561885) (1.998702,0.561773) (1.998956,0.561673) (1.999177,0.561587) (1.999368,0.561512) (1.999529,0.561449) (1.999663,0.561397) (1.999770,0.561355) (1.999855,0.561322) (1.999917,0.561297) (1.999959,0.561281) (1.999985,0.561271) (1.999997,0.561266) (2.000000,0.561265)};
+\addlegendentry{$\delta = 0.25$}
+\addplot[figOrange, thick, densely dashed] coordinates {(1.800000,0.602158) (1.805509,0.601673) (1.810927,0.601176) (1.816252,0.600665) (1.821487,0.600142) (1.826631,0.599607) (1.831685,0.599060) (1.836650,0.598502) (1.840000,0.598113) (1.841526,0.597719) (1.846313,0.596482) (1.851013,0.595267) (1.855625,0.594075) (1.860151,0.592905) (1.864590,0.591757) (1.868944,0.590632) (1.873212,0.589529) (1.877396,0.588447) (1.881497,0.587387) (1.885513,0.586349) (1.889447,0.585332) (1.893299,0.584337) (1.897069,0.583362) (1.900758,0.582409) (1.904366,0.581476) (1.907895,0.580564) (1.911344,0.579672) (1.914715,0.578801) (1.918007,0.577950) (1.921222,0.577119) (1.924361,0.576308) (1.927423,0.575516) (1.930409,0.574744) (1.933320,0.573992) (1.936157,0.573259) (1.938921,0.572544) (1.941611,0.571849) (1.944229,0.571172) (1.946775,0.570514) (1.949250,0.569874) (1.951655,0.569253) (1.953990,0.568649) (1.956256,0.568063) (1.958454,0.567495) (1.960584,0.566945) (1.962648,0.566411) (1.964645,0.565895) (1.966576,0.565396) (1.968443,0.564913) (1.970246,0.564447) (1.971985,0.563998) (1.973663,0.563564) (1.975278,0.563147) (1.976832,0.562745) (1.978327,0.562359) (1.979761,0.561988) (1.981138,0.561632) (1.982456,0.561291) (1.983718,0.560965) (1.984924,0.560653) (1.986074,0.560356) (1.987170,0.560073) (1.988213,0.559803) (1.989203,0.559547) (1.990141,0.559305) (1.991029,0.559075) (1.991867,0.558859) (1.992656,0.558655) (1.993397,0.558463) (1.994091,0.558284) (1.994740,0.558116) (1.995344,0.557960) (1.995904,0.557815) (1.996422,0.557681) (1.996899,0.557558) (1.997335,0.557445) (1.997732,0.557343) (1.998091,0.557250) (1.998414,0.557166) (1.998702,0.557092) (1.998956,0.557026) (1.999177,0.556969) (1.999368,0.556920) (1.999529,0.556878) (1.999663,0.556844) (1.999770,0.556816) (1.999855,0.556794) (1.999917,0.556778) (1.999959,0.556767) (1.999985,0.556760) (1.999997,0.556757) (2.000000,0.556756)};
+\addlegendentry{$\delta = 0.40$}
+\addplot[figPurple, thick, dashdotted] coordinates {(1.800000,0.576532) (1.805509,0.575738) (1.810927,0.574957) (1.816252,0.574190) (1.821487,0.573435) (1.826631,0.572694) (1.831685,0.571966) (1.836650,0.571250) (1.841526,0.570548) (1.846313,0.569858) (1.851013,0.569180) (1.855625,0.568516) (1.860151,0.567864) (1.864590,0.567224) (1.868944,0.566597) (1.873212,0.565982) (1.877396,0.565379) (1.881497,0.564788) (1.885513,0.564209) (1.889447,0.563642) (1.893299,0.563087) (1.897069,0.562544) (1.900758,0.562012) (1.904366,0.561492) (1.907895,0.560984) (1.911344,0.560487) (1.914715,0.560001) (1.918007,0.559527) (1.921222,0.559063) (1.924361,0.558611) (1.927423,0.558170) (1.930409,0.557739) (1.933320,0.557320) (1.936157,0.556911) (1.938921,0.556513) (1.941611,0.556125) (1.944229,0.555748) (1.946775,0.555381) (1.949250,0.555024) (1.951655,0.554678) (1.953990,0.554341) (1.956256,0.554015) (1.958454,0.553698) (1.960584,0.553391) (1.962648,0.553094) (1.964645,0.552806) (1.966576,0.552528) (1.968443,0.552259) (1.970246,0.551999) (1.971985,0.551748) (1.973663,0.551507) (1.975278,0.551274) (1.976832,0.551050) (1.978327,0.550834) (1.979761,0.550628) (1.981138,0.550429) (1.982456,0.550239) (1.983718,0.550058) (1.984924,0.549884) (1.986074,0.549718) (1.987170,0.549560) (1.988213,0.549410) (1.989203,0.549267) (1.990141,0.549132) (1.991029,0.549004) (1.991867,0.548883) (1.992656,0.548770) (1.993397,0.548663) (1.994091,0.548563) (1.994740,0.548469) (1.995344,0.548382) (1.995904,0.548301) (1.996422,0.548227) (1.996899,0.548158) (1.997335,0.548095) (1.997732,0.548038) (1.998091,0.547986) (1.998414,0.547940) (1.998702,0.547898) (1.998956,0.547862) (1.999177,0.547830) (1.999368,0.547802) (1.999529,0.547779) (1.999663,0.547760) (1.999770,0.547744) (1.999855,0.547732) (1.999917,0.547723) (1.999959,0.547717) (1.999985,0.547713) (1.999997,0.547712) (2.000000,0.547711)};
+\addlegendentry{$\delta = 0.60$}
+\addplot[figBlue!30, thin, dotted] coordinates {(1.795,0.564190) (2.0,0.564190)};
+\addplot[figPurple!30, thin, dotted] coordinates {(1.795,0.547711) (2.0,0.547711)};
+\addplot[only marks, mark=*, mark size=1.8pt, figBlue] coordinates {(2.0,0.564190)};
+\addplot[only marks, mark=*, mark size=1.8pt, figTeal] coordinates {(2.0,0.561265)};
+\addplot[only marks, mark=*, mark size=1.8pt, figOrange] coordinates {(2.0,0.556756)};
+\addplot[only marks, mark=*, mark size=1.8pt, figPurple] coordinates {(2.0,0.547711)};
+\addplot[only marks, mark=o, mark size=2.6pt, thick, figTeal] coordinates {(1.937500,0.585706)};
+\addplot[only marks, mark=o, mark size=2.6pt, thick, figOrange] coordinates {(1.840000,0.598113)};
+
+\nextgroupplot[
+  title={(b) Limit in \eqref{eq:joint-limit}},
+  xlabel={$\theta$},
+  ylabel={},
+  xmin=-0.05, xmax=1.12,
+  ymin=-0.014, ymax=0.184,
+  xtick={0,0.25,0.5,0.75,1.0},
+  ytick={0,0.070524,0.141047},
+  yticklabels={$0$, $\frac{1}{8\sqrt{\pi}}$, $\frac{1}{4\sqrt{\pi}}$},
+]
+\fill[figOrange!12] (axis cs:0,0) rectangle (axis cs:0.5,0.184);
+\fill[figBlue!8] (axis cs:0.5,0) rectangle (axis cs:1.12,0.184);
+\draw[figGray, dashed, semithick] (axis cs:0.5,-0.014) -- (axis cs:0.5,0.184);
+\addplot[figBlue, ultra thick] coordinates {(0,0) (0.5,0.141047) (1.12,0.141047)};
+\addplot[only marks, mark=*, mark size=2.4pt, figPurple] coordinates {(0,0)};
+\addplot[only marks, mark=*, mark size=2.4pt, figBlue] coordinates {(0.5,0.141047)};
+\node[font=\scriptsize, text=figOrange!75!black, align=center] at (axis cs:0.25,0.165) {mesh coarser\\[-2pt]than $\sqrt{\varepsilon}$};
+\node[font=\scriptsize, text=figBlue, align=center] at (axis cs:0.81,0.165) {mesh finer\\[-2pt]than $\sqrt{\varepsilon}$};
+
+\end{groupplot}
+\end{tikzpicture}
+\caption{Effect of the mesh. (a) The explicit terms $\cH_2^\delta + \frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ of Theorem~\ref{thm:pickands-uniform}, as functions of $\alpha=2-\varepsilon$. The remainder is not drawn. The dots at $\alpha=2$ are the exact values $\cH_2^\delta$. The hollow circles mark $\alpha=2-\delta^2$, where $\max(\delta,\sqrt\varepsilon)$ changes from $\sqrt\varepsilon$ to $\delta$ and the curve becomes a straight line. (b) The limit $\min(2\theta,1)/(4\sqrt\pi)$ of Corollary~\ref{cor:joint}, for a mesh $\delta=\varepsilon^{\theta+o(1)}$.}
+\label{fig:asymptotic-profiles}
+\end{figure}
+
+\subsection{Method and proof outline}\label{subsec:method}
+
+Figure~\ref{fig:proof-dependencies} shows how the results are obtained.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.25\linewidth,y=1cm,
+ mapbox/.style={draw=black!45,rounded corners=2pt,align=center,inner sep=5pt,font=\small,minimum height=10mm},
+ wide/.style={mapbox,text width=.84\linewidth},
+ half/.style={mapbox,text width=.39\linewidth},
+ third/.style={mapbox,text width=.255\linewidth},
+ analytic/.style={draw=blue!50!black,fill=blue!4},
+ computed/.style={draw=orange!65!black,fill=orange!9},
+ result/.style={draw=teal!55!black,fill=teal!7},
+ open/.style={draw=red!50!black,fill=red!4,dashed},
+ flow/.style={-{Stealth[length=2mm]},draw=black!60,thin},
+ possible/.style={flow,dashed}]
+\node[wide,analytic] (spect) at (0,0) {\textbf{Four independent spectral bands}\\
+Separate the slope, the local tilt near the peak and the high-frequency remainder
+(Section~\ref{sec:spectral}).};
+\node[wide,analytic] (peak) at (0,-1.6) {\textbf{Localize the peak and complete the square}\\
+Lift $S_\varepsilon^2/(2c)$ near the peak, with a controlled remainder
+(Proposition~\ref{prop:local-max}).};
+\node[half,analytic] (grid) at (-.93,-3.5) {\textbf{Pickands ratio on a grid}\\
+Dieker--Yakir denominator, exact quadratic baseline and cutoff $\max(\delta,\sqrt\varepsilon)$\\
+Sections~\ref{sec:prelim} and~\ref{sec:pickands}};
+\node[half,analytic] (tilt) at (.93,-3.5) {\textbf{Integrate over the leading slope}\\
+Finite interval, half-line and whole-line maxima give distinct coefficients\\
+Section~\ref{sec:piterbarg}};
+\node[half,result] (asymp) at (-.93,-5.37) {\textbf{Uniform Pickands asymptotic}\\
+Theorem~\ref{thm:pickands-uniform}};
+\node[half,result] (piter) at (.93,-5.37) {\textbf{Fixed windows and Piterbarg constants}\\
+Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}};
+\node[half,result] (cor) at (-.93,-6.9) {Gamma inequality near $2$ and mesh transition\\
+Corollaries~\ref{cor:continuous} and~\ref{cor:joint}};
+\draw[flow] (spect)--(peak);
+\draw[flow] (peak.south -| grid.north)--(grid);
+\draw[flow] (peak.south -| tilt.north)--(tilt);
+\draw[flow] (grid)--(asymp);
+\draw[flow] (tilt)--(piter);
+\draw[flow] (asymp)--(cor);
+\end{tikzpicture}
+\caption{Structure of the proofs. On the lattice, the local maximization also uses the position of the vertex relative to the grid.}
+\label{fig:proof-dependencies}
+\end{figure}
+
+The starting point is the spectral representation of two-sided fractional Brownian motion with $\alpha = 2 - \varepsilon \in (1, 2)$ \cite{SamorodnitskyTaqqu1994}:
+\[
+B_{2-\varepsilon}(t) = \sqrt{C_\varepsilon} \int_{\R} \frac{e^{i\omega t} - 1}{|\omega|^{(3-\varepsilon)/2}} \dd W(\omega), \qquad C_\varepsilon \triangleq \frac{\Gamma(3-\varepsilon)\sin(\pi\varepsilon/2)}{2\pi} = \frac{\varepsilon}{2} + O(\varepsilon^2),
+\]
+where $W$ is a complex Hermitian Gaussian white noise on $\R$. As $\varepsilon \downarrow 0$, the total spectral weight concentrates near $\omega = 0$ in the linear mode $t Z_\varepsilon$, where $Z_\varepsilon \triangleq \sqrt{C_\varepsilon}\int_{|\omega|\le 1} i\omega |\omega|^{-(3-\varepsilon)/2} \dd W(\omega) \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2)$ with $\sigma_{Z,\varepsilon}^2 = \frac{2C_\varepsilon}{\varepsilon} = 1 + O(\varepsilon)$. Completing the square in the leading quadratic part $\sqrt{2}\,Z_\varepsilon t - c t^2 = c\tau_c^2 - c(t - \tau_c)^2$ locates the unperturbed peak at $\tau_c \triangleq Z_\varepsilon/(\sqrt{2}\,c)$.
+
+The logarithm comes from the difference between the macro scale $u = t - \tau_c = O(1)$ and the micro scale $u = O(\sqrt{\varepsilon\log(1/\varepsilon)})$ around $\tau_c$:
+\begin{enumerate}[leftmargin=2em]
+\item At the macro scale $u = O(1)$, the perturbation $\tilde{B}(t) \triangleq B_{2-\varepsilon}(t) - t Z_\varepsilon$ has pointwise variance $O(\varepsilon)$ because $\int_1^\infty \omega^{-(3-\varepsilon)}\dd\omega < \infty$. In the Dieker--Yakir representation
+\[
+\cH_{2-\varepsilon} = \EE\!\left[\frac{\sup_{u \in \R} \exp\bigl(X_{2-\varepsilon}(\tau_1 + u) - X_{2-\varepsilon}(\tau_1)\bigr)}{\int_{\R} \exp\bigl(X_{2-\varepsilon}(\tau_1 + u) - X_{2-\varepsilon}(\tau_1)\bigr)\dd u}\right],
+\]
+the denominator integrates over $u = O(1)$ and therefore deviates from $\sqrt{\pi}$ only at order $O(\varepsilon)$ in expectation (with $O(\sqrt{\varepsilon})$ zero-mean fluctuations).
+\item At the micro scale $|u| \lesssim \sqrt{\varepsilon\log(1/\varepsilon)}$, however, the frequency modes $1 < |\omega| \le \Lambda_1$ with $\Lambda_1 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{-3}$ satisfy $\omega |u| \ll 1$, so $e^{i\omega u} - 1 \approx i\omega u$ acts coherently as a random linear tilt $S_\varepsilon u$, where $S_\varepsilon$ is independent of $Z_\varepsilon$ and centered Gaussian with variance
+\[
+\sigma_{\mathrm{mid},\varepsilon}^2 = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{\varepsilon - 1}\dd\omega = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_1^\varepsilon - 1\bigr) = \frac{1}{2}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\bigl(\varepsilon\log\log(1/\varepsilon)\bigr).
+\]
+Maximizing $-c u^2 + \sqrt{2}\,S_\varepsilon u$ yields the peak shift $u_0 = S_\varepsilon/(\sqrt{2}\,c)$ and the strictly positive peak lift $\frac{S_\varepsilon^2}{2c}$, whose expectation is $\frac{1}{4c}\,\varepsilon\log(1/\varepsilon) + O(\varepsilon\log\log(1/\varepsilon))$.
+\item To control the higher frequencies, we split the spectrum into \emph{four} independent bands: infrared ($|\omega| \le 1$), mesoscopic ($1 < |\omega| \le \Lambda_1$), buffer ($\Lambda_1 < |\omega| \le \Lambda_2$), and ultraviolet ($|\omega| > \Lambda_2$), with $\Lambda_1 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{-3}$ and $\Lambda_2 = \varepsilon^{-1/2}(\log(1/\varepsilon))^{3}$. The buffer band spans only a polylogarithmic frequency ratio $\Lambda_2/\Lambda_1 = (\log(1/\varepsilon))^6$, giving slope variance $O(\varepsilon\log\log(1/\varepsilon))$, while the ultraviolet band has pointwise standard deviation $O(\varepsilon(\log(1/\varepsilon))^{-3})$ and contributes $o(\varepsilon)$ uniformly.
+\item On a discrete grid $\delta\Z$, when $\delta \gg \sqrt{\varepsilon}$, the mesh spacing $\delta$ replaces $\sqrt{\varepsilon}$ as the effective ultraviolet cutoff for linear coherence: choosing $\widetilde{\Lambda}_1 = \delta^{-1}(\log(1/\varepsilon))^{-3}$ yields slope variance $\varepsilon\log(1/\delta) + O(\varepsilon\log\log(1/\varepsilon))$ and the exact grid-completion identity
+\[
+\max_{k \in \Z}\bigl(-(k\delta - \tau)^2 + \sqrt{2}\,\widetilde{S}_\varepsilon(k\delta - \tau)\bigr) = \frac{\widetilde{S}_\varepsilon^2}{2} - \dist\!\left(\tau + \frac{\widetilde{S}_\varepsilon}{\sqrt{2}},\,\delta\Z\right)^2.
+\]
+Poisson summation shows that the expectation of $\exp(-\dist(\tau + x_0, \delta\Z)^2)$ is independent of $x_0$ up to $O(e^{-\pi^2/(2\delta^2)})$ and equals $\sqrt{\pi}\,\cH_2^\delta$, yielding the exact coefficient $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\delta)$ for $\delta \gg \sqrt{\varepsilon}$ and $\frac{1}{4\sqrt{\pi}}\varepsilon\log(1/\varepsilon)$ for $\delta \lesssim \sqrt{\varepsilon}$.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:prelim} establishes the Dieker--Yakir representation for $\cH_\alpha^\delta$ ($\delta \ge 0$) together with uniform moment bounds on the Pickands ratios and Piterbarg suprema over $\alpha \in [3/2, 2]$. Section~\ref{sec:spectral} constructs the four-band spectral decomposition, proves all variance and supremum bounds for each band, and establishes localization of the global maximizer to a micro-window around $\tau_c$. Section~\ref{sec:piterbarg} proves the local peak sandwich, Corollary~\ref{cor:non-exp}, and Theorem~\ref{thm:piterbarg}. Section~\ref{sec:pickands} controls the continuous and discrete Dieker--Yakir denominators and proves Theorem~\ref{thm:pickands-uniform} and Corollaries~\ref{cor:continuous}--\ref{cor:joint}.
+
+\section{Limit-Free Representations and Uniform Bounds}\label{sec:prelim}
+
+Throughout the paper, $K, K_1, K_2, \dots$ and $\kappa, \kappa_1, \kappa_2, \dots$ denote positive constants that do not depend on $\varepsilon$ or $\delta$ (dependencies on fixed parameters such as $b$, $c$, $p$, $T$, or $\delta$ are indicated by subscripts). We write $\log_+ x \triangleq \max(0, \log x)$ for $x > 0$.
+
+For $\delta \ge 0$, let $\lambda_\delta$ denote Lebesgue measure on $\R$ if $\delta = 0$, and the scaled counting measure on $\delta\Z$ defined by
+\[
+\int_{\delta\Z} \varphi(t)\,\lambda_\delta(\mathrm{d}t) \triangleq \delta \sum_{k \in \Z} \varphi(k\delta)
+\]
+for nonnegative functions $\varphi$ on $\delta\Z$ if $\delta > 0$. We first record a self-contained proof of the Dieker--Yakir limit-free representation \cite{DiekerYakir2014, DebickiEngelkeHashorva2017} in our normalization together with uniform moment bounds valid across $\alpha \in [3/2, 2]$ and $\delta \ge 0$, as well as the explicit $\alpha = 2$ values.
+
+\begin{proposition}[Limit-free representation, uniform moments, and exact $\alpha = 2$ values]\label{prop:DY}
+For every $\alpha \in [3/2, 2]$ and every $\delta \ge 0$, define
+\begin{equation}\label{eq:Q-def}
+Q_\alpha^\delta \triangleq \frac{\sup_{t \in \delta\Z} e^{X_\alpha(t)}}{\int_{\delta\Z} e^{X_\alpha(t)}\,\lambda_\delta(\mathrm{d}t)},
+\end{equation}
+where $X_\alpha(t) = \sqrt{2}\,B_\alpha(t) - |t|^\alpha$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item There exist universal constants $K_1, K_2 > 0$ such that
+\begin{equation}\label{eq:Q-tail}
+\PP(Q_\alpha^\delta > r) \le K_1 \exp\bigl(-K_2\, r^{3/2}\bigr) \qquad \text{for all } r \ge 1,\; \alpha \in [3/2, 2],\; \delta \ge 0.
+\end{equation}
+In particular, $\sup_{\alpha \in [3/2, 2],\, \delta \ge 0} \EE[(Q_\alpha^\delta)^p] < \infty$ for every $p \ge 1$.
+\item The limit \eqref{eq:H-delta-def} exists and satisfies $\cH_\alpha^\delta = \EE[Q_\alpha^\delta]$.
+\item At $\alpha = 2$, we have $\cH_2^0 = 1/\sqrt{\pi}$, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ for all $\delta > 0$, $\cH_2(T) = 1 + T/\sqrt{\pi}$ for all $T > 0$, and $\cP_2^{b,\R} = \sqrt{(1+b)/b}$, $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$ for all $b > 0$.
+\end{enumerate}
+\end{proposition}
+
+Before proving Proposition~\ref{prop:DY}, we state the standard Gaussian concentration and metric entropy bounds from Adler and Taylor \cite{AdlerTaylor2007} in the quantitative form used repeatedly below.
+
+\begin{lemma}[Dudley--Borell--TIS supremum and moment bound]\label{lem:dudley}
+Let $(G(t))_{t \in [-L, L]}$ be a continuous centered Gaussian process on $[-L, L]$ ($L > 0$). Suppose there exist $\sigma > 0$, $C_{\mathrm{H}} > 0$, and $\beta \in (0, 1]$ such that
+\[
+\sup_{|t| \le L} \EE[G(t)^2] \le \sigma^2 \qquad \text{and} \qquad \EE\bigl[(G(t) - G(s))^2\bigr]^{1/2} \le C_{\mathrm{H}}\,|t - s|^\beta \quad \forall s, t \in [-L, L].
+\]
+Then there exists a universal constant $K_{\mathrm{G}} > 0$ such that
+\begin{equation}\label{eq:dudley-mean}
+\EE\!\left[\sup_{|t| \le L} |G(t)|\right] \le K_{\mathrm{G}}\,\sigma\!\left(\sqrt{\log\!\left(2 + L\,(C_{\mathrm{H}}/\sigma)^{1/\beta}\right)} + \frac{1}{\sqrt{\beta}}\right).
+\end{equation}
+Moreover, setting $\mu_G \triangleq \EE[\sup_{|t| \le L} |G(t)|]$, for every $x > 0$,
+\begin{equation}\label{eq:borell-tis}
+\PP\!\left(\sup_{|t| \le L} |G(t)| > \mu_G + x\right) \le 2\exp\!\left(-\frac{x^2}{2\sigma^2}\right),
+\end{equation}
+and for every $p \ge 1$, there exists a constant $K_{\mathrm{G}, p} > 0$ depending only on $p$ such that
+\begin{equation}\label{eq:dudley-Lp}
+\left(\EE\!\left[\sup_{|t| \le L} |G(t)|^p\right]\right)^{1/p} \le \mu_G + K_{\mathrm{G}, p}\,\sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_G(s, t) \triangleq \EE[(G(t) - G(s))^2]^{1/2}$ be the canonical pseudometric on $[-L, L]$. For any $r \in (0, \sigma]$, a Euclidean interval of length $2(r/C_{\mathrm{H}})^{1/\beta}$ has $\sigma_G$-radius at most $r$, so the $\sigma_G$-covering number $\mathsf{N}_{\mathrm{cov}}([-L, L], \sigma_G, r)$ satisfies
+\[
+\mathsf{N}_{\mathrm{cov}}([-L, L], \sigma_G, r) \le \left\lceil \frac{L}{(r/C_{\mathrm{H}})^{1/\beta}} \right\rceil \le R_0 \left(\frac{\sigma}{r}\right)^{1/\beta}, \qquad R_0 \triangleq \max\!\left(2,\, 4 L (C_{\mathrm{H}}/\sigma)^{1/\beta}\right).
+\]
+By Dudley's entropy integral bound \cite[Theorem~1.3.3]{AdlerTaylor2007}, there is a universal constant $K_{\mathrm{D}} > 0$ such that
+\begin{align*}
+\EE\!\left[\sup_{|t| \le L} G(t)\right] &\le K_{\mathrm{D}} \int_0^{2\sigma} \sqrt{\log \mathsf{N}_{\mathrm{cov}}([-L, L], \sigma_G, r)}\dd r \\
+&\le 2 K_{\mathrm{D}}\,\sigma \int_0^1 \left(\sqrt{\log R_0} + \frac{1}{\sqrt{\beta}}\sqrt{\log(1/v)}\right) \dd v = 2 K_{\mathrm{D}}\,\sigma\!\left(\sqrt{\log R_0} + \frac{\sqrt{\pi}}{2\sqrt{\beta}}\right),
+\end{align*}
+bounding the integral over $[\sigma, 2\sigma]$ via $\mathsf{N}_{\mathrm{cov}}([-L, L], \sigma_G, \sigma) \le R_0$, and using $\sqrt{x + y} \le \sqrt{x} + \sqrt{y}$ together with $\int_0^1 \sqrt{\log(1/v)}\dd v = \Gamma(3/2) = \sqrt{\pi}/2$. Since $\sup_{|t| \le L} |G(t)| \le |G(0)| + \sup_{|t| \le L} (G(t) - G(0)) + \sup_{|t| \le L} (-G(t) + G(0))$ and $G \stackrel{d}{=} -G$, taking expectations gives
+\[
+\EE\!\left[\sup_{|t|\le L}|G(t)|\right] \le \EE[|G(0)|] + 2 \EE\!\left[\sup_{|t|\le L}G(t)\right],
+\]
+which implies \eqref{eq:dudley-mean}.
+
+Next, applying the Borell--TIS inequality \cite[Theorem~2.1.1]{AdlerTaylor2007} to $G$ and $-G$, both of whose one-sided suprema have expectation at most $\mu_G$, and taking a union bound gives
+\[
+\PP\!\left(\sup_{|t|\le L}|G(t)| > \mu_G + x\right) \le 2 e^{-x^2/(2\sigma^2)}.
+\]
+Finally, setting $U_G \triangleq \sup_{|t| \le L}|G(t)|$, \eqref{eq:dudley-Lp} follows from \eqref{eq:borell-tis} via $\|U_G\|_{L^p} \le \mu_G + \|(U_G - \mu_G)_+\|_{L^p}$ and $\EE[(U_G - \mu_G)_+^p] = p \int_0^\infty x^{p-1} \PP(U_G > \mu_G + x)\dd x \le 2p \int_0^\infty x^{p-1} e^{-x^2/(2\sigma^2)}\dd x$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:DY}]
+We first establish the tail bound \eqref{eq:Q-tail} simultaneously for $Q_\alpha^\delta$ and for the truncated ratios
+\[
+F_{T_1, T_2}^\delta \triangleq \frac{\sup_{h \in [-T_1, T_2] \cap \delta\Z} e^{X_\alpha(h)}}{\int_{[-T_1, T_2] \cap \delta\Z} e^{X_\alpha(v)}\,\lambda_\delta(\mathrm{d}v)}, \qquad T_1, T_2 \ge 0,\; T_1 + T_2 \ge 2.
+\]
+Let $J_{T_1, T_2} \triangleq [-T_1, T_2]$ (with $J_{\infty, \infty} \triangleq \R$), and let $\hat{h} \in J_{T_1, T_2} \cap \delta\Z$ attain the supremum of $X_\alpha$ on $J_{T_1, T_2} \cap \delta\Z$ (note that for $J_{\infty,\infty} = \R$, $X_\alpha(t) \to -\infty$ as $|t| \to \infty$ almost surely, so a finite maximizer $\hat{h}$ exists almost surely). Since $0 \in J_{T_1, T_2} \cap \delta\Z$ and $X_\alpha(0) = 0$, we have $X_\alpha(\hat{h}) \ge 0$.
+
+Fix $r \ge 2$. If $\delta > 0$ and $r > 1/\delta$, then $F_{T_1, T_2}^\delta \le 1/\delta < r$ deterministically because the denominator contains $\delta e^{X_\alpha(\hat{h})}$ (in particular, when $\delta > 1$, $\PP(F_{T_1, T_2}^\delta > r) = 0$ for all $r \ge 1$). Assume therefore that either $\delta = 0$ or $r \le 1/\delta$, so that $\delta \le 1/r < 1$ and $2/r \le 1$. Because $T_1 + T_2 \ge 2$, at least one of the two intervals $J_+ \triangleq [\hat{h}, \hat{h} + 2/r]$ or $J_- \triangleq [\hat{h} - 2/r, \hat{h}]$ is contained in $J_{T_1, T_2}$; call it $J$. Its measure satisfies $\lambda_\delta(J \cap \delta\Z) \ge 2/r$ (for $\delta = 0$, $\lambda_0(J) = 2/r$; for $\delta > 0$, $J$ contains at least $\lfloor (2/r)/\delta \rfloor + 1 > 2/(r\delta)$ lattice points). If $X_\alpha(\hat{h}) - X_\alpha(s) \le \log 2$ for every $s \in J \cap \delta\Z$, then
+\[
+\int_{J_{T_1, T_2} \cap \delta\Z} e^{X_\alpha(s) - X_\alpha(\hat{h})}\,\lambda_\delta(\mathrm{d}s) \ge \frac{1}{2}\,\lambda_\delta(J \cap \delta\Z) \ge \frac{1}{r},
+\]
+which gives $F_{T_1, T_2}^\delta \le r$. Contrapositively, on the event $\{F_{T_1, T_2}^\delta > r\}$, there exists $k \in \Z$ such that $\hat{h} \in [k, k+1]$ (hence $\sup_{t \in [k, k+1]} X_\alpha(t) \ge 0$) and the oscillation of $X_\alpha$ on $[k-1, k+2]$ at lag $2/r$ satisfies
+\[
+\osc_{X_\alpha}\!\left([k-1, k+2],\, \frac{2}{r}\right) \triangleq \sup_{\substack{u, v \in [k-1, k+2] \\ |u - v| \le 2/r}} |X_\alpha(u) - X_\alpha(v)| > \log 2.
+\]
+Hence, by a union bound over $k \in \Z$, setting $k_r \triangleq \lfloor \frac{r \log 2}{16} \rfloor - 2$ (assuming $r \ge 80$, so that $\frac{r\log 2}{16} > 3.4$ and $k_r \ge 1$),
+\begin{equation}\label{eq:DY-union}
+\PP(F_{T_1, T_2}^\delta > r) \le \sum_{|k| \le k_r} \PP\!\left(\osc_{X_\alpha}\!\left([k-1, k+2],\, \frac{2}{r}\right) > \log 2\right) + \sum_{|k| > k_r} \PP\!\left(\sup_{t \in [k, k+1]} X_\alpha(t) \ge 0\right).
+\end{equation}
+
+We bound the two sums in \eqref{eq:DY-union} uniformly in $\alpha \in [3/2, 2]$. For the second sum, if $|k| \ge 2$ and $t \in [k, k+1]$, then $|t|^\alpha \ge (|k| - 1)^\alpha$ and $\sup_{t \in [k, k+1]} B_\alpha(t) \le \sup_{|t| \le |k|+1} B_\alpha(t) \stackrel{d}{=} (|k|+1)^{\alpha/2} \sup_{|s| \le 1} B_\alpha(s)$. By Lemma~\ref{lem:dudley} applied to $B_\alpha$ on $[-1, 1]$ (with $\sigma = 1$, $C_{\mathrm{H}} = 2$, $\beta = 1/2$, since $|t-s|^{\alpha/2}\le 2|t-s|^{1/2}$ for $s,t\in[-1,1]$), $\mu_* \triangleq \sup_{\alpha \in [3/2, 2]} \EE[\sup_{|s|\le 1} |B_\alpha(s)|] < \infty$. Thus, for all $r$ larger than a universal constant $r_0 \ge 80$ (so that every $|k| > k_r$ exceeds a sufficiently large universal threshold), $(|k|-1)^\alpha / (\sqrt{2}(|k|+1)^{\alpha/2}) \ge \frac{1}{4}|k|^{\alpha/2} \ge \frac{1}{4}|k|^{3/4} \ge 2\mu_*$, so \eqref{eq:borell-tis} yields
+\[
+\PP\!\left(\sup_{t \in [k, k+1]} X_\alpha(t) \ge 0\right) \le 2\exp\!\left(-\kappa_1 |k|^{3/2}\right)
+\]
+for a universal constant $\kappa_1 > 0$. Summing over $|k| > k_r \ge \kappa_2 r$ gives at most $K_3 \exp(-K_4 r^{3/2})$.
+
+For the first sum in \eqref{eq:DY-union}, for $u, v \in [k-1, k+2]$ with $|u - v| \le 2/r$ and $|k| \le k_r$, the mean value theorem gives
+\[
+\bigl||u|^\alpha - |v|^\alpha\bigr| \le \alpha (|k| + 2)^{\alpha - 1} \frac{2}{r} \le 2(|k| + 2) \frac{2}{r} \le \frac{\log 2}{4}.
+\]
+Thus $\osc_{X_\alpha}([k-1, k+2], 2/r) > \log 2$ implies $\osc_{\sqrt{2} B_\alpha}([k-1, k+2], 2/r) > \frac{3}{4}\log 2$. By stationary increments of $B_\alpha$, the distribution of $\osc_{\sqrt{2} B_\alpha}([k-1, k+2], 2/r)$ does not depend on $k$. Covering $[0, 3]$ by $N_r \triangleq \lceil 3r/2 \rceil$ subintervals $[j\frac{2}{r}, (j+1)\frac{2}{r}]$, any two points $u, v \in [0, 3]$ with $|u - v| \le 2/r$ lie in the same or adjacent subintervals, so by the triangle inequality,
+\[
+\osc_{\sqrt{2} B_\alpha}\!\left([0, 3],\, \frac{2}{r}\right) \le 4 \max_{0 \le j \le N_r} \sup_{s \in [0, 2/r]} \sqrt{2}\,\bigl|B_\alpha(j\tfrac{2}{r} + s) - B_\alpha(j\tfrac{2}{r})\bigr|.
+\]
+For each $j$, by stationary increments and self-similarity, $\sup_{s \in [0, 2/r]} \sqrt{2}|B_\alpha(j\frac{2}{r} + s) - B_\alpha(j\frac{2}{r})| \stackrel{d}{=} \sqrt{2}(2/r)^{\alpha/2} \sup_{s \in [0, 1]} |B_\alpha(s)|$. Since $(2/r)^{\alpha/2} \le (2/r)^{3/4}$ for $r \ge 2$ and $\alpha \in [3/2, 2]$, applying \eqref{eq:borell-tis} to $\sup_{s \in [0, 1]} |B_\alpha(s)|$ (variance $1$, mean $\le \mu_*$) gives, after enlarging the universal threshold $r_0$ if necessary,
+\[
+\PP\!\left(\osc_{\sqrt{2} B_\alpha}\!\left([0, 3],\, \frac{2}{r}\right) > \frac{3}{4}\log 2\right) \le (N_r + 1)\cdot 2\exp\!\left(-\kappa_3 r^{3/2}\right).
+\]
+Substituting this into \eqref{eq:DY-union} and adjusting $K_1, K_2 > 0$ to cover $r \in [1, r_0]$ proves \eqref{eq:Q-tail} for $Q_\alpha^\delta$ and uniformly for all $F_{T_1, T_2}^\delta$ with $T_1 + T_2 \ge 2$.
+
+To prove (ii), fix $\alpha \in [3/2, 2]$, $\delta \ge 0$, and $T \ge 2$ (with $T = N\delta$, $N \in \N$, if $\delta > 0$). By Tonelli's theorem,
+\[
+\EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t)}\right] = \int_{[0, T] \cap \delta\Z} \EE\!\left[e^{X_\alpha(s)}\,\frac{\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t) - X_\alpha(s)}}{\int_{[0, T] \cap \delta\Z} e^{X_\alpha(v) - X_\alpha(s)}\,\lambda_\delta(\mathrm{d}v)}\right] \lambda_\delta(\mathrm{d}s).
+\]
+For any fixed $s \in \R$, consider the exponentially tilted probability measure $\mathrm{d}\widetilde{\PP}_s \triangleq e^{X_\alpha(s)}\dd\PP$. By Cameron--Martin / Gaussian tilting, under $\widetilde{\PP}_s$ the process $(B_\alpha(t) - B_\alpha(s))_{t \in \R}$ remains Gaussian with the same covariance as $(B_\alpha(t - s))_{t \in \R}$, while its mean shifts by
+\[
+\Cov\bigl(B_\alpha(t) - B_\alpha(s),\, \sqrt{2}\,B_\alpha(s)\bigr) = \frac{1}{\sqrt{2}}\bigl(|t|^\alpha - |s|^\alpha - |t - s|^\alpha\bigr).
+\]
+Consequently, under $\widetilde{\PP}_s$, the process $X_\alpha(s + h) - X_\alpha(s) = \sqrt{2}(B_\alpha(s + h) - B_\alpha(s)) - |s + h|^\alpha + |s|^\alpha$ has mean $-|h|^\alpha$ and the same distribution as $(X_\alpha(h))_{h \in \R}$ under $\PP$. Substituting $h = t - s$ and $v' = v - s$ therefore gives the exact identity
+\[
+\frac{1}{T}\,\EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t)}\right] = \frac{1}{T} \int_{[0, T] \cap \delta\Z} \EE\bigl[F_{s, T - s}^\delta\bigr]\,\lambda_\delta(\mathrm{d}s).
+\]
+Changing variables $s = u T$ for $\delta = 0$ (and, for $\delta > 0$, taking $T = N\delta$ with $N \ge \lceil 2/\delta \rceil$ so that the right-hand side equals $\frac{1}{N}\sum_{k=0}^N \EE[F_{k\delta, (N-k)\delta}^\delta] = \int_0^1 \EE[F_{\lfloor uN\rfloor\delta, (N - \lfloor uN\rfloor)\delta}^\delta]\dd u + \frac{1}{N} \EE[F_{N\delta, 0}^\delta]$), for every fixed $u \in (0, 1)$ we have $F_{uT, (1-u)T}^0 \to Q_\alpha^0$ and $F_{\lfloor uN\rfloor\delta, (N-\lfloor uN\rfloor)\delta}^\delta \to Q_\alpha^\delta$ almost surely as $T, N \to \infty$, because the maximizer of $X_\alpha$ on $\delta\Z$ is finite almost surely and $\int_{\delta\Z} e^{X_\alpha(v)}\,\lambda_\delta(\mathrm{d}v) \in (0, \infty)$ almost surely. By the uniform tail bound \eqref{eq:Q-tail} for $F_{s, T-s}^\delta$ ($s \in [0, T]$, $T \ge 2$), the family $\{F_{s, T-s}^\delta : T \ge 2, s \in [0, T]\}$ is uniformly integrable and $\sup_{T \ge 2, s \in [0, T]} \EE[F_{s, T-s}^\delta] < \infty$. Hence $\EE[F_{uT, (1-u)T}^0] \to \EE[Q_\alpha^0]$ and $\EE[F_{\lfloor uN\rfloor\delta, (N-\lfloor uN\rfloor)\delta}^\delta] \to \EE[Q_\alpha^\delta]$ for each $u \in (0, 1)$, and bounded convergence on $(0, 1)$ yields $\frac{1}{T}\EE[\sup_{t \in [0, T]\cap\delta\Z} e^{X_\alpha(t)}] \to \EE[Q_\alpha^\delta]$ along $T \to \infty$ for $\delta = 0$ and along $T = N\delta \to \infty$ for $\delta > 0$. For $\delta > 0$ and general real $T \ge 2$, setting $N \triangleq \lfloor T/\delta \rfloor$ gives $[0, T] \cap \delta\Z = [0, N\delta] \cap \delta\Z$ and $N\delta / T \to 1$, so the continuous-$T$ limit \eqref{eq:H-delta-def} also exists and equals $\EE[Q_\alpha^\delta]$.
+
+Finally, for (iii), when $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, so $X_{2, c}(t) = c\tau_{0, c}^2 - c(t - \tau_{0, c})^2$ where $\tau_{0, c} \triangleq Z_0/(\sqrt{2}\,c)$; write $\tau_0 \triangleq \tau_{0, 1} \sim \mathcal{N}(0, 1/2)$. For $\delta = 0$, $Q_2^0 = e^{\tau_0^2} / (e^{\tau_0^2} \int_{\R} e^{-(t-\tau_0)^2}\dd t) = 1/\sqrt{\pi}$ deterministically, so $\cH_2^0 = 1/\sqrt{\pi}$. For $\delta > 0$, cancelling $e^{\tau_0^2}$ gives
+\[
+\cH_2^\delta = \EE[Q_2^\delta] = \frac{1}{\sqrt{\pi}} \int_{\R} \frac{e^{-d_\delta(x)^2}\,e^{-x^2}}{\delta \sum_{k \in \Z} e^{-(k\delta - x)^2}}\dd x, \qquad d_\delta(x) \triangleq \dist(x, \delta\Z).
+\]
+Splitting $\R = \bigsqcup_{m \in \Z} [m\delta - \delta/2, m\delta + \delta/2)$ and substituting $x = m\delta + y$ with $y \in [-\delta/2, \delta/2)$, both $d_\delta(m\delta + y) = |y|$ and $\sum_{k \in \Z} e^{-(k\delta - m\delta - y)^2} = \sum_{j \in \Z} e^{-(j\delta - y)^2}$ are independent of $m$. Summing $e^{-(m\delta + y)^2}$ over $m \in \Z$ cancels the denominator identically, leaving
+\[
+\cH_2^\delta = \frac{1}{\delta\sqrt{\pi}} \int_{-\delta/2}^{\delta/2} e^{-y^2}\dd y = \frac{2}{\delta}\!\left(\Phi\!\left(\frac{\delta}{\sqrt{2}}\right) - \frac{1}{2}\right).
+\]
+Likewise, for $T > 0$, $\sup_{t \in [0, T]} e^{X_2(t)}$ equals $1$ on $\{\tau_0 \le 0\}$, $e^{\tau_0^2}$ on $\{0 < \tau_0 < T\}$, and $e^{\sqrt{2}T Z_0 - T^2}$ on $\{\tau_0 \ge T\}$, yielding
+\[
+\cH_2(T) = \frac{1}{2} + \int_0^T e^{x^2}\frac{e^{-x^2}}{\sqrt{\pi}}\dd x + \int_{\sqrt{2} T}^\infty e^{\sqrt{2}T z - T^2}\phi(z)\dd z = 1 + \frac{T}{\sqrt{\pi}}.
+\]
+For $b > 0$ and $c = 1 + b$, $\sup_{t \in \R} e^{X_{2, 1+b}(t)} = e^{Z_0^2/(2(1+b))}$ gives $\cP_2^{b,\R} = \EE[e^{Z_0^2/(2(1+b))}] = \sqrt{(1+b)/b}$, while $\sup_{t \ge 0} e^{X_{2, 1+b}(t)} = e^{Z_0^2/(2(1+b))}\ind{Z_0 > 0} + \ind{Z_0 \le 0}$ gives $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$ by symmetry of $Z_0$.
+\end{proof}
+
+We next establish the uniform $L^q$ bound needed for the Piterbarg constants $\cP_\alpha^{b,\R}$ and $\cP_\alpha^b$.
+
+\begin{lemma}[Uniform $L^q$ integrability of Piterbarg suprema]\label{lem:piterbarg-Lq}
+Fix $b > 0$ and set $q \triangleq 1 + b/2 \in (1, 1 + b)$. Define $\Pi_{\alpha, b} \triangleq \sup_{t \in \R} \exp(\sqrt{2}\,B_\alpha(t) - (1 + b)|t|^\alpha)$. Then
+\[
+\sup_{\alpha \in [3/2, 2]} \EE\bigl[\Pi_{\alpha, b}^q\bigr] < \infty.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $u > 0$ and $\alpha \in [3/2, 2]$. By the $(\alpha/2)$-self-similarity of $B_\alpha$, substituting $t = u^{1/\alpha} s$ gives $B_\alpha(u^{1/\alpha} s) \stackrel{d}{=} u^{1/2} B_\alpha(s)$, whence
+\[
+\PP(\log \Pi_{\alpha, b} > u) = \PP\!\left(\sup_{s \in \R} \bigl(\sqrt{2}\,u^{1/2} B_\alpha(s) - (1 + b)u|s|^\alpha\bigr) > u\right) = \PP\!\left(\sup_{s \in \R} V_{\alpha, b}(s) > \sqrt{u}\right),
+\]
+where $V_{\alpha, b}(s) \triangleq \sqrt{2}\,B_\alpha(s) / \bigl(1 + (1+b)|s|^\alpha\bigr)$. By the arithmetic--geometric mean inequality, for every $s \in \R$ and every $\alpha \in (0, 2]$,
+\[
+\Var\bigl(V_{\alpha, b}(s)\bigr) = \frac{2|s|^\alpha}{\bigl(1 + (1+b)|s|^\alpha\bigr)^2} \le \frac{2|s|^\alpha}{4(1+b)|s|^\alpha} = \frac{1}{2(1+b)}.
+\]
+Furthermore, splitting $\R$ into $[-1, 1]$ and the dyadic shells $\{2^n \le |s| \le 2^{n+1}\}$ ($n \ge 0$), on $[-1, 1]$ we have $|V_{\alpha, b}(s)| \le \sqrt{2}|B_\alpha(s)|$, while on $\{2^n \le |s| \le 2^{n+1}\}$ we have $|V_{\alpha, b}(s)| \le \frac{\sqrt{2}}{(1+b)2^{n\alpha}} \sup_{|s| \le 2^{n+1}} |B_\alpha(s)|$, whose expectation is bounded by $\frac{\sqrt{2}}{1+b}\, 2^{(n+1)\alpha/2 - n\alpha}\mu_* \le \frac{2\sqrt{2}}{1+b}\,2^{-3n/4}\mu_*$ for $\alpha \in [3/2, 2]$ (with $\mu_*$ as in the proof of Proposition~\ref{prop:DY}). Summing over $n \ge 0$ shows that $\mu_V \triangleq \sup_{\alpha \in [3/2, 2]} \EE[\sup_{s \in \R} V_{\alpha, b}(s)] < \infty$.
+
+By the Borell--TIS inequality \cite[Theorem~2.1.1]{AdlerTaylor2007}, for all $u > \mu_V^2$,
+\[
+\PP(\log \Pi_{\alpha, b} > u) \le \exp\!\left(-\frac{(\sqrt{u} - \mu_V)^2}{2 \cdot \frac{1}{2(1+b)}}\right) = \exp\!\left(-(1 + b)(\sqrt{u} - \mu_V)^2\right).
+\]
+Since $\Pi_{\alpha, b} \ge e^{X_{\alpha, 1+b}(0)} = 1$ and $q = 1 + b/2 < 1 + b$, the identity $\EE[\Pi_{\alpha, b}^q] = 1 + q\int_0^\infty e^{qu} \PP(\log \Pi_{\alpha, b} > u)\dd u$ yields a finite upper bound independent of $\alpha \in [3/2, 2]$.
+\end{proof}
+
+\section{Four-Band Spectral Decomposition and Peak Localization}\label{sec:spectral}
+
+\subsection{Spectral representation of \texorpdfstring{$B_{2-\varepsilon}$}{fractional Brownian motion}}
+
+Let $W$ be a complex-valued Hermitian Gaussian white noise on $\R$: for Borel sets $\cB \subset (0, \infty)$ of finite Lebesgue measure, $W(\cB) = \frac{1}{\sqrt{2}}(W_1(\cB) + i W_2(\cB))$ with independent standard real Gaussian white noises $W_1, W_2$ of Lebesgue control measure, and $W(-\cB) = \overline{W(\cB)}$. For any $f, g \in L^2(\R, \C)$ satisfying the Hermitian symmetry $f(-\omega) = \overline{f(\omega)}$ and $g(-\omega) = \overline{g(\omega)}$, the stochastic integral $\int_{\R} f(\omega)\dd W(\omega)$ is a real-valued centered Gaussian random variable with
+\[
+\EE\!\left[\left(\int_{\R} f(\omega)\dd W(\omega)\right)\left(\int_{\R} g(\omega)\dd W(\omega)\right)\right] = \int_{\R} f(\omega)\overline{g(\omega)}\dd\omega.
+\]
+
+\begin{lemma}[Exact spectral representation]\label{lem:spectral}
+For $\varepsilon \in (0, 1)$, define
+\begin{equation}\label{eq:C-eps}
+C_\varepsilon \triangleq \frac{\Gamma(3 - \varepsilon)\sin(\pi\varepsilon/2)}{2\pi} > 0.
+\end{equation}
+Then the process
+\begin{equation}\label{eq:fbm-spectral}
+B_{2-\varepsilon}(t) \triangleq \sqrt{C_\varepsilon} \int_{\R} \frac{e^{i\omega t} - 1}{|\omega|^{(3-\varepsilon)/2}} \dd W(\omega), \qquad t \in \R,
+\end{equation}
+admits a continuous modification that is a two-sided standard fractional Brownian motion with parameter $\alpha = 2 - \varepsilon$. Moreover,
+\begin{equation}\label{eq:C-eps-asymp}
+\sigma_{Z,\varepsilon}^2 \triangleq \frac{2 C_\varepsilon}{\varepsilon} = \frac{\Gamma(3-\varepsilon)}{2}\cdot\frac{\sin(\pi\varepsilon/2)}{\pi\varepsilon/2} = 1 + O(\varepsilon) \qquad \text{as } \varepsilon \downarrow 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The integrand $f_t(\omega) \triangleq (e^{i\omega t} - 1)|\omega|^{-(3-\varepsilon)/2}$ is Hermitian ($f_t(-\omega) = \overline{f_t(\omega)}$) and lies in $L^2(\R, \C)$ for every $t \in \R$ and $\varepsilon \in (0, 1)$, since $|f_t(\omega)|^2 = O(|\omega|^{\varepsilon - 1})$ as $\omega \to 0$ and $O(|\omega|^{\varepsilon - 3})$ as $|\omega| \to \infty$. Moreover, $B_{2-\varepsilon}(0) = 0$, and for any $s, t \in \R$,
+\[
+\EE\!\left[\bigl(B_{2-\varepsilon}(t) - B_{2-\varepsilon}(s)\bigr)^2\right] = C_\varepsilon \int_{\R} \frac{|e^{i\omega(t-s)} - 1|^2}{|\omega|^{3-\varepsilon}}\dd\omega = 4 C_\varepsilon |t - s|^{2-\varepsilon} \int_0^\infty \frac{1 - \cos u}{u^{3-\varepsilon}}\dd u.
+\]
+Integrating by parts twice (all boundary terms vanish since $1 - \cos u = O(u^2)$ as $u \to 0$ and $\varepsilon \in (0, 1)$) and applying the standard Fourier integral $\int_0^\infty u^{\varepsilon - 1}\cos u \dd u = \Gamma(\varepsilon)\cos(\pi\varepsilon/2)$ together with Euler's reflection formula $\Gamma(\varepsilon)\Gamma(1 - \varepsilon) = \pi/\sin(\pi\varepsilon)$, we obtain
+\begin{align*}
+\int_0^\infty \frac{1 - \cos u}{u^{3-\varepsilon}}\dd u
+&= \frac{1}{2 - \varepsilon} \int_0^\infty \frac{\sin u}{u^{2-\varepsilon}}\dd u
+= \frac{1}{(2-\varepsilon)(1-\varepsilon)} \int_0^\infty \frac{\cos u}{u^{1-\varepsilon}}\dd u \\
+&= \frac{\Gamma(\varepsilon)\cos(\pi\varepsilon/2)}{(2-\varepsilon)(1-\varepsilon)}
+= \frac{\pi}{2\,(2-\varepsilon)(1-\varepsilon)\Gamma(1-\varepsilon)\sin(\pi\varepsilon/2)}
+= \frac{\pi}{2\,\Gamma(3-\varepsilon)\sin(\pi\varepsilon/2)}.
+\end{align*}
+Multiplying by $4 C_\varepsilon$ yields $\EE[(B_{2-\varepsilon}(t) - B_{2-\varepsilon}(s))^2] = |t - s|^{2-\varepsilon}$, which determines the covariance \eqref{eq:fbm-cov} by polarization. Continuity follows from Kolmogorov's continuity theorem, and \eqref{eq:C-eps-asymp} follows from $\Gamma(3) = 2$ and $\sin(x)/x = 1 + O(x^2)$.
+\end{proof}
+
+\subsection{The four-band independent decomposition}
+
+Fix $\varepsilon \in (0, \varepsilon_0)$ with $\varepsilon_0 \in (0, e^{-10})$ sufficiently small so that $\sigma_{Z,\varepsilon}^2 \in [1/2, 2]$ and all logarithmic scales below are strictly ordered. Given two frequency cutoffs $1 \le \Lambda_1 \le \Lambda_2$, we partition $\R$ into four disjoint symmetric frequency bands:
+\[
+\mathcal{F}_{\mathrm{IR}} \triangleq \{|\omega| \le 1\}, \quad
+\mathcal{F}_{\mathrm{mid}} \triangleq \{1 < |\omega| \le \Lambda_1\}, \quad
+\mathcal{F}_{\mathrm{buf}} \triangleq \{\Lambda_1 < |\omega| \le \Lambda_2\}, \quad
+\mathcal{F}_{\mathrm{UV}} \triangleq \{|\omega| > \Lambda_2\}.
+\]
+We correspondingly decompose \eqref{eq:fbm-spectral} as
+\begin{equation}\label{eq:four-band}
+B_{2-\varepsilon}(t) = B_{\mathrm{IR}}(t) + B_{\mathrm{mid}}(t) + B_{\mathrm{buf}}(t) + B_{\mathrm{UV}}(t),
+\end{equation}
+where $B_{\mathrm{IR}}, B_{\mathrm{mid}}, B_{\mathrm{buf}}, B_{\mathrm{UV}}$ are \emph{mutually independent} centered Gaussian processes defined by restricting the integral \eqref{eq:fbm-spectral} to $\mathcal{F}_{\mathrm{IR}}, \mathcal{F}_{\mathrm{mid}}, \mathcal{F}_{\mathrm{buf}}, \mathcal{F}_{\mathrm{UV}}$, respectively.
+
+On the infrared band $\mathcal{F}_{\mathrm{IR}}$, we isolate the linear mode by writing
+\begin{equation}\label{eq:IR-split}
+B_{\mathrm{IR}}(t) = t\,Z_\varepsilon + \cR_{\mathrm{IR}}(t),
+\end{equation}
+where
+\[
+Z_\varepsilon \triangleq \sqrt{C_\varepsilon} \int_{|\omega| \le 1} \frac{i\omega}{|\omega|^{(3-\varepsilon)/2}}\dd W(\omega), \qquad
+\cR_{\mathrm{IR}}(t) \triangleq \sqrt{C_\varepsilon} \int_{|\omega| \le 1} \frac{e^{i\omega t} - 1 - i\omega t}{|\omega|^{(3-\varepsilon)/2}}\dd W(\omega).
+\]
+Here $\Var(Z_\varepsilon) = 2 C_\varepsilon \int_0^1 \omega^{\varepsilon - 1}\dd\omega = \frac{2 C_\varepsilon}{\varepsilon} = \sigma_{Z,\varepsilon}^2$. For each high-frequency band $\mathrm{j} \in \{\mathrm{mid}, \mathrm{buf}, \mathrm{UV}\}$, the integral $Y_{\mathrm{j}}(t) \triangleq \sqrt{C_\varepsilon}\int_{\mathcal{F}_{\mathrm{j}}} e^{i\omega t} |\omega|^{-(3-\varepsilon)/2}\dd W(\omega)$ defines a stationary centered Gaussian process with $B_{\mathrm{j}}(t) = Y_{\mathrm{j}}(t) - Y_{\mathrm{j}}(0)$. Moreover, $\cR_{\mathrm{IR}}$, $B_{\mathrm{mid}}$, and $B_{\mathrm{buf}}$ have compactly supported spectra and hence $C^\infty$ sample paths whose derivatives are obtained by differentiating under the stochastic integral, and $Y_{\mathrm{UV}}$ admits a continuous modification (by Kolmogorov's continuity theorem, since $\EE[(Y_{\mathrm{UV}}(t) - Y_{\mathrm{UV}}(s))^2] \le |t - s|^{2-\varepsilon}$, matching the continuity of $B_{2-\varepsilon}$ and the three smooth bands).
+
+For the continuous-time analysis (Theorem~\ref{thm:piterbarg} and the continuous case $\delta = 0$ of Theorem~\ref{thm:pickands-uniform}), we fix the canonical cutoffs and localization radii:
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+\Lambda_1 &\triangleq \varepsilon^{-1/2}\bigl(\log(1/\varepsilon)\bigr)^{-3}, &
+\Lambda_2 &\triangleq \varepsilon^{-1/2}\bigl(\log(1/\varepsilon)\bigr)^{3}, \\
+\varrho_\varepsilon &\triangleq \varepsilon^{1/2}\bigl(\log(1/\varepsilon)\bigr)^{3/2}, &
+L_\varepsilon &\triangleq K_0\sqrt{\log(1/\varepsilon)}, \qquad
+R_{\mathrm{far}} \triangleq K_{\mathrm{far}}\log(1/\varepsilon),
+\end{aligned}
+\end{equation}
+where $K_0 \ge 10$ and $K_{\mathrm{far}} \ge 100 K_0^2$ are constants depending only on $c$ (and on $b$ in Theorem~\ref{thm:piterbarg}) to be specified in Lemma~\ref{lem:localization}. We also write $\tilde{B}(t) \triangleq B_{2-\varepsilon}(t) - t Z_\varepsilon = \cR_{\mathrm{IR}}(t) + B_{\mathrm{mid}}(t) + B_{\mathrm{buf}}(t) + B_{\mathrm{UV}}(t)$.
+
+\begin{lemma}[Variance, projection, and supremum bounds for the four bands]\label{lem:band-bounds}
+Fix any $K_{\mathrm{far}} \ge 1$ and let the scales be given by \eqref{eq:scales}. There exist a threshold $\varepsilon_0(K_{\mathrm{far}}) \in (0, e^{-10})$, a universal constant $K > 0$, and constants $K_p > 0$ depending only on $p \ge 1$, such that for all $\varepsilon \in (0, \varepsilon_0(K_{\mathrm{far}}))$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item \emph{Infrared remainder and orthogonal projection.} Decomposing $\cR_{\mathrm{IR}}(t) = \vartheta_\varepsilon(t)\,Z_\varepsilon + \cR_{\mathrm{IR}}^\perp(t)$ where $\vartheta_\varepsilon(t) \triangleq \Cov(\cR_{\mathrm{IR}}(t), Z_\varepsilon)/\sigma_{Z,\varepsilon}^2$ and $\cR_{\mathrm{IR}}^\perp$ is independent of $Z_\varepsilon$, we have for all $s, t \in \R$:
+\begin{align}
+|\vartheta_\varepsilon(t) - \vartheta_\varepsilon(s)| &\le \varepsilon\,|t - s|\bigl(1 + 2\log_+(\max(|s|, |t|))\bigr), \label{eq:a-lip} \\
+\Var(\cR_{\mathrm{IR}}'(t)) &\le 4\varepsilon\bigl(1 + 2\log_+|t|\bigr), \qquad \Var(\cR_{\mathrm{IR}}''(t)) \le \varepsilon, \label{eq:RIR-deriv} \\
+\Var\bigl(\cR_{\mathrm{IR}}^\perp(t) - \cR_{\mathrm{IR}}^\perp(s)\bigr) &\le 4\varepsilon\,(t - s)^2\bigl(1 + 2\log_+(\max(|s|, |t|))\bigr). \label{eq:RIR-perp}
+\end{align}
+Moreover, $M_{\mathrm{IR}} \triangleq \sup_{|t| \le 2 R_{\mathrm{far}}} |\cR_{\mathrm{IR}}'(t)|$ satisfies $\EE[M_{\mathrm{IR}}^p]^{1/p} \le K_p\sqrt{\varepsilon}\,\log\log(1/\varepsilon)$.
+
+\item \emph{Mesoscopic band.} The stationary slope process $B_{\mathrm{mid}}'(t)$ has exact variance
+\begin{equation}\label{eq:sigma-mid}
+\sigma_{\mathrm{mid},\varepsilon}^2 \triangleq \Var\bigl(B_{\mathrm{mid}}'(0)\bigr) = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_1^\varepsilon - 1\bigr) = \frac{1}{2}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) - 3\varepsilon\log\log\!\left(\frac{1}{\varepsilon}\right) + O\!\left(\varepsilon^2\log^2(1/\varepsilon)\right).
+\end{equation}
+Furthermore,
+\[
+\begin{aligned}
+\Var(Y_{\mathrm{mid}}(0)) &\le 2\varepsilon, &
+\Var(B_{\mathrm{mid}}''(0)) &\le 2(\log(1/\varepsilon))^{-6},\\
+\Var(B_{\mathrm{mid}}'''(0)) &\le 2\varepsilon^{-1}(\log(1/\varepsilon))^{-12}.
+\end{aligned}
+\]
+For any deterministic $x \in \R$,
+\begin{align}
+\EE\!\left[\sup_{|t| \le 2 R_{\mathrm{far}}} |Y_{\mathrm{mid}}(t)|\right] &\le K\sqrt{\varepsilon\log\log(1/\varepsilon)}, &
+\EE\!\left[\sup_{|t| \le 2 R_{\mathrm{far}}} |B_{\mathrm{mid}}'(t)|\right] &\le K\sqrt{\varepsilon}\,\log(1/\varepsilon), \label{eq:mid-sup} \\
+\EE\!\left[\sup_{|s| \le \varrho_\varepsilon} |B_{\mathrm{mid}}''(x + s)|^p\right]^{1/p} &\le K_p\bigl(\log(1/\varepsilon)\bigr)^{-3}. \label{eq:mid-d2}
+\end{align}
+
+\item \emph{Buffer band.} We have $\Var(Y_{\mathrm{buf}}(0)) \le 2\varepsilon^2(\log(1/\varepsilon))^6$, $\Var(B_{\mathrm{buf}}'(0)) \le 7\varepsilon\log\log(1/\varepsilon)$, $\Var(B_{\mathrm{buf}}''(0)) \le 2(\log(1/\varepsilon))^6$, and for any deterministic $x \in \R$,
+\begin{align}
+\EE\!\left[\sup_{|s| \le \varrho_\varepsilon} |B_{\mathrm{buf}}'(x + s)|^p\right]^{1/p} &\le K_p\sqrt{\varepsilon}\,\log\log(1/\varepsilon), \label{eq:buf-loc} \\
+\EE\!\left[\sup_{|t| \le 2 R_{\mathrm{far}}} |B_{\mathrm{buf}}'(t)|\right] &\le K\sqrt{\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon)}, \label{eq:buf-glob} \\
+\EE\!\left[\sup_{|t| \le 2 R_{\mathrm{far}}} |Y_{\mathrm{buf}}(t)|\right] &\le K\,\varepsilon\bigl(\log(1/\varepsilon)\bigr)^{7/2}. \label{eq:buf-Y}
+\end{align}
+
+\item \emph{Ultraviolet band.} We have $\Var(Y_{\mathrm{UV}}(0)) \le 2\varepsilon^2(\log(1/\varepsilon))^{-6}$, and $M_{\mathrm{UV}} \triangleq \sup_{|t| \le 2 R_{\mathrm{far}}} |Y_{\mathrm{UV}}(t)|$ satisfies
+\begin{equation}\label{eq:UV-sup}
+\EE\bigl[M_{\mathrm{UV}}^p\bigr]^{1/p} \le K_p\,\varepsilon\bigl(\log(1/\varepsilon)\bigr)^{-5/2}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $\varepsilon_0(K_{\mathrm{far}}) \in (0, e^{-10})$ small enough that for all $\varepsilon \in (0, \varepsilon_0(K_{\mathrm{far}}))$ we have $C_\varepsilon \le \frac{3}{4}\varepsilon$, $2 - \varepsilon \ge \frac{3}{2}$, $\Lambda_2^\varepsilon \le \frac{11}{10}$, $\sigma_{Z,\varepsilon}^2 \Lambda_2^\varepsilon \le \frac{11}{10}$, $(\Lambda_2/\Lambda_1)^\varepsilon - 1 = (\log(1/\varepsilon))^{6\varepsilon} - 1 \le \frac{63}{10}\varepsilon\log\log(1/\varepsilon)$, and $2 K_{\mathrm{far}} \le \log(1/\varepsilon)$ (so that $\log(2 R_{\mathrm{far}}) \le 2\log\log(1/\varepsilon)$). In particular, $\frac{2 C_\varepsilon}{2 - \varepsilon}\Lambda_2^\varepsilon \le \frac{11}{10}\varepsilon \le 2\varepsilon$.
+
+\emph{(i)} Using $\sigma_{Z,\varepsilon}^2 = 2 C_\varepsilon / \varepsilon$, direct calculation gives
+\[
+\vartheta_\varepsilon(t) = \frac{C_\varepsilon}{\sigma_{Z,\varepsilon}^2} \int_{-1}^1 \frac{(e^{i\omega t} - 1 - i\omega t)(-i\omega)}{|\omega|^{3-\varepsilon}}\dd\omega = \varepsilon \int_0^1 \frac{\sin(\omega t) - \omega t}{\omega^{2-\varepsilon}}\dd\omega,
+\]
+so $\vartheta_\varepsilon'(t) = -\varepsilon \int_0^1 (1 - \cos(\omega t))\omega^{\varepsilon - 1}\dd\omega$. Using $1 - \cos(\omega t) \le \min(2, \frac{1}{2}\omega^2 t^2)$ and $\omega^{\varepsilon - 1} \le \omega^{-1}$ on $(0, 1]$, we split $\int_0^1$ at $1/|t|$ when $|t| > 1$ to obtain
+\[
+\int_0^1 \frac{1 - \cos(\omega t)}{\omega^{1-\varepsilon}}\dd\omega \le \begin{cases}
+\frac{1}{2} t^2 \int_0^1 \omega^{1+\varepsilon}\dd\omega \le \frac{1}{4}, & |t| \le 1, \\
+\frac{1}{2} t^2 \int_0^{1/|t|} \omega\dd\omega + 2\int_{1/|t|}^1 \omega^{-1}\dd\omega = \frac{1}{4} + 2\log|t|, & |t| > 1.
+\end{cases}
+\]
+This yields $|\vartheta_\varepsilon'(t)| \le \varepsilon(1 + 2\log_+|t|)$, proving \eqref{eq:a-lip} by the mean value theorem. The same integral gives $\Var(\cR_{\mathrm{IR}}'(t)) = 4 C_\varepsilon \int_0^1 (1 - \cos(\omega t))\omega^{\varepsilon - 1}\dd\omega \le 4\varepsilon(1 + 2\log_+|t|)$, and $\Var(\cR_{\mathrm{IR}}''(t)) = 2 C_\varepsilon \int_0^1 \omega^{1+\varepsilon}\dd\omega = \frac{2C_\varepsilon}{2+\varepsilon} \le \varepsilon$, proving \eqref{eq:RIR-deriv}. Since $\cR_{\mathrm{IR}}^\perp$ is the orthogonal projection of $\cR_{\mathrm{IR}}$ onto $Z_\varepsilon^\perp$, Cauchy--Schwarz on $\cR_{\mathrm{IR}}(t) - \cR_{\mathrm{IR}}(s) = \int_s^t \cR_{\mathrm{IR}}'(r)\dd r$ yields \eqref{eq:RIR-perp}. Applying Lemma~\ref{lem:dudley} to $\cR_{\mathrm{IR}}'$ on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$ with $\sigma^2 = 4\varepsilon(1 + 2\log(2 R_{\mathrm{far}})) \le 20\varepsilon\log\log(1/\varepsilon)$, $C_{\mathrm{H}} = \sqrt{\varepsilon}$, and $\beta = 1$ gives $2 R_{\mathrm{far}} C_{\mathrm{H}}/\sigma \le (\log(1/\varepsilon))^2$ and hence $\EE[M_{\mathrm{IR}}^p]^{1/p} \le K_p\sqrt{\varepsilon}\log\log(1/\varepsilon)$.
+
+\emph{(ii)} For the mesoscopic band,
+\[
+\Var(B_{\mathrm{mid}}'(0)) = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{\varepsilon - 1}\dd\omega = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_1^\varepsilon - 1\bigr).
+\]
+Since $\varepsilon\log\Lambda_1 = \frac{1}{2}\varepsilon\log(1/\varepsilon) - 3\varepsilon\log\log(1/\varepsilon) \to 0$, expanding $\Lambda_1^\varepsilon - 1 = e^{\varepsilon\log\Lambda_1} - 1 = \varepsilon\log\Lambda_1 + O(\varepsilon^2\log^2(1/\varepsilon))$ and using \eqref{eq:C-eps-asymp} gives \eqref{eq:sigma-mid}. The spectral moments satisfy
+\[
+\Var(Y_{\mathrm{mid}}(0)) = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{\varepsilon - 3}\dd\omega \le \frac{2 C_\varepsilon}{2 - \varepsilon} \le 2\varepsilon,
+\]
+\[
+\Var(B_{\mathrm{mid}}''(0)) = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{1+\varepsilon}\dd\omega \le \frac{2 C_\varepsilon}{2 + \varepsilon}\Lambda_1^{2+\varepsilon} \le 2\bigl(\log(1/\varepsilon)\bigr)^{-6},
+\]
+and $\Var(B_{\mathrm{mid}}'''(0)) = 2 C_\varepsilon \int_1^{\Lambda_1} \omega^{3+\varepsilon}\dd\omega \le \frac{2 C_\varepsilon}{4+\varepsilon}\Lambda_1^{4+\varepsilon} \le 2\varepsilon^{-1}(\log(1/\varepsilon))^{-12}$. Applying Lemma~\ref{lem:dudley} with $\beta = 1$ yields:
+\begin{itemize}[leftmargin=2em]
+\item for $Y_{\mathrm{mid}}$ on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$: $\sigma = \sqrt{2\varepsilon}$, $C_{\mathrm{H}} = \sqrt{\varepsilon\log(1/\varepsilon)}$, so $2 R_{\mathrm{far}} C_{\mathrm{H}}/\sigma \le (\log(1/\varepsilon))^{5/2}$, giving the first bound in \eqref{eq:mid-sup};
+\item for $B_{\mathrm{mid}}'$ on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$: $\sigma = \sqrt{\varepsilon\log(1/\varepsilon)}$, $C_{\mathrm{H}} = \sqrt{2}(\log(1/\varepsilon))^{-3}$, so $2 R_{\mathrm{far}} C_{\mathrm{H}}/\sigma \le \varepsilon^{-1}$, giving the second bound in \eqref{eq:mid-sup};
+\item for $B_{\mathrm{mid}}''(x + \cdot)$ on $[-\varrho_\varepsilon, \varrho_\varepsilon]$ (stationary): $\sigma = \sqrt{2}(\log(1/\varepsilon))^{-3}$, $C_{\mathrm{H}} = \sqrt{2}\varepsilon^{-1/2}(\log(1/\varepsilon))^{-6}$, so $\varrho_\varepsilon C_{\mathrm{H}}/\sigma = (\log(1/\varepsilon))^{-3/2} \le 1$, giving \eqref{eq:mid-d2}.
+\end{itemize}
+
+\emph{(iii)} For the buffer band, $\Var(Y_{\mathrm{buf}}(0)) \le \frac{2 C_\varepsilon}{2 - \varepsilon}\Lambda_1^{\varepsilon - 2} \le 2\varepsilon^2(\log(1/\varepsilon))^6$,
+\[
+\Var(B_{\mathrm{buf}}'(0)) = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\Lambda_2^\varepsilon - \Lambda_1^\varepsilon\bigr) = \sigma_{Z,\varepsilon}^2\,\Lambda_1^\varepsilon \bigl((\Lambda_2/\Lambda_1)^\varepsilon - 1\bigr) \le \frac{11}{10}\cdot\frac{63}{10}\,\varepsilon\log\log(1/\varepsilon) \le 7\varepsilon\log\log(1/\varepsilon),
+\]
+and $\Var(B_{\mathrm{buf}}''(0)) \le \frac{2 C_\varepsilon}{2+\varepsilon}\Lambda_2^{2+\varepsilon} \le 2(\log(1/\varepsilon))^6$. Applying Lemma~\ref{lem:dudley} with $\beta = 1$ to $B_{\mathrm{buf}}'(x + \cdot)$ on $[-\varrho_\varepsilon, \varrho_\varepsilon]$ gives $\varrho_\varepsilon C_{\mathrm{H}}/\sigma \le (\log(1/\varepsilon))^{9/2}$, hence \eqref{eq:buf-loc}; on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$ we get $2 R_{\mathrm{far}} C_{\mathrm{H}}/\sigma \le \varepsilon^{-1}$, hence \eqref{eq:buf-glob}. Applying Lemma~\ref{lem:dudley} with $\beta = 1$ to $Y_{\mathrm{buf}}$ on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$ with $\sigma = \sqrt{2}\,\varepsilon(\log(1/\varepsilon))^3$ and $C_{\mathrm{H}} = \sqrt{7\varepsilon\log\log(1/\varepsilon)}$ gives $2 R_{\mathrm{far}} C_{\mathrm{H}}/\sigma \le \varepsilon^{-1}$, yielding \eqref{eq:buf-Y}.
+
+\emph{(iv)} For the ultraviolet band, $\sigma_{\mathrm{UV}}^2 \triangleq \Var(Y_{\mathrm{UV}}(0)) = \frac{2 C_\varepsilon}{2-\varepsilon}\Lambda_2^{\varepsilon - 2} \le 2\varepsilon^2(\log(1/\varepsilon))^{-6}$. For all $s, t \in \R$ with $|t - s| \le 1$,
+\[
+\EE\bigl[(Y_{\mathrm{UV}}(t) - Y_{\mathrm{UV}}(s))^2\bigr] \le \EE\bigl[(B_{2-\varepsilon}(t) - B_{2-\varepsilon}(s))^2\bigr] = |t - s|^{2-\varepsilon} \le |t - s|,
+\]
+while for $|t - s| > 1$, $\EE[(Y_{\mathrm{UV}}(t) - Y_{\mathrm{UV}}(s))^2] \le 4\sigma_{\mathrm{UV}}^2 \le 1 < |t - s|$. Thus $\sigma_{Y_{\mathrm{UV}}}(s, t) \le |t - s|^{1/2}$ for all $s, t \in \R$. Applying Lemma~\ref{lem:dudley} on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$ with $\sigma = \sqrt{2}\,\varepsilon(\log(1/\varepsilon))^{-3}$, $C_{\mathrm{H}} = 1$, $\beta = 1/2$ gives $2 R_{\mathrm{far}} (C_{\mathrm{H}}/\sigma)^2 \le \varepsilon^{-3}$, hence \eqref{eq:UV-sup}.
+\end{proof}
+
+\subsection{Localization of the global maximizer}
+
+Fix $c > 0$ and recall $X_{2-\varepsilon, c}(t) = \sqrt{2}\,B_{2-\varepsilon}(t) - c|t|^{2-\varepsilon}$. Define the unperturbed vertex
+\begin{equation}\label{eq:tau-c}
+\tau_c \triangleq \frac{Z_\varepsilon}{\sqrt{2}\,c},
+\end{equation}
+and the total perturbation process
+\begin{equation}\label{eq:Delta-def}
+\Delta_{\varepsilon, c}(t) \triangleq \sqrt{2}\,\tilde{B}(t) + c\bigl(t^2 - |t|^{2-\varepsilon}\bigr), \qquad D_{\varepsilon, c}(u) \triangleq c\Bigl((\tau_c + u)^2 - |\tau_c + u|^{2-\varepsilon} - \tau_c^2 + |\tau_c|^{2-\varepsilon}\Bigr),
+\end{equation}
+so that for every $u \in \R$,
+\begin{equation}\label{eq:X-shifted}
+X_{2-\varepsilon, c}(\tau_c + u) - X_{2-\varepsilon, c}(\tau_c) = -c u^2 + \bigl(\Delta_{\varepsilon, c}(\tau_c + u) - \Delta_{\varepsilon, c}(\tau_c)\bigr).
+\end{equation}
+
+We first record an elementary deterministic bound on the drift discrepancy $D_{\varepsilon, c}(u)$.
+
+\begin{lemma}[Deterministic drift discrepancy]\label{lem:drift-error}
+There exists a universal constant $K_{\mathrm{dr}} > 0$ such that for all $\varepsilon \in (0, 1/2)$ and all $x, y \in \R$, setting $R \triangleq \max(|x|, |y|)$,
+\begin{equation}\label{eq:drift-lip}
+\bigl|(x^2 - |x|^{2-\varepsilon}) - (y^2 - |y|^{2-\varepsilon})\bigr| \le K_{\mathrm{dr}}\,\varepsilon\,|x - y|\bigl(1 + R\log(2 + R)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_\varepsilon(r) \triangleq r^2 - |r|^{2-\varepsilon}$. Then $\varphi_\varepsilon$ is continuously differentiable on $\R$ with $\varphi_\varepsilon'(0) = 0$ and, for $r \neq 0$,
+\[
+\varphi_\varepsilon'(r) = \sgn(r)\Bigl(2|r|\bigl(1 - |r|^{-\varepsilon}\bigr) + \varepsilon |r|^{1-\varepsilon}\Bigr).
+\]
+For $0 < |r| \le 1$, $|r|^{-\varepsilon} - 1 \le \varepsilon |r|^{-\varepsilon}\log(1/|r|)$, so $|\varphi_\varepsilon'(r)| \le \varepsilon |r|^{1-\varepsilon}(1 + 2\log(1/|r|)) \le K_{\mathrm{dr}}\varepsilon$ because $\sup_{s \in (0, 1]} s^{1/2}(1 + 2\log(1/s)) < \infty$. For $|r| > 1$, $0 \le 1 - |r|^{-\varepsilon} \le \varepsilon\log|r|$ and $|r|^{1-\varepsilon} \le |r|$, so $|\varphi_\varepsilon'(r)| \le \varepsilon|r|(1 + 2\log|r|)$. Integrating $|\varphi_\varepsilon'|$ from $y$ to $x$ yields \eqref{eq:drift-lip}.
+\end{proof}
+
+We now define the good event $\cG_{\varepsilon, c}$ on which the global supremum of $X_{2-\varepsilon, c}$ is localized to $[\tau_c - \varrho_\varepsilon, \tau_c + \varrho_\varepsilon]$ and every error process is simultaneously controlled. Let $S_\varepsilon \triangleq B_{\mathrm{mid}}'(\tau_c)$, $M_2 \triangleq \sup_{|s| \le \varrho_\varepsilon} |B_{\mathrm{mid}}''(\tau_c + s)|$, and $M_{\mathrm{buf}} \triangleq \sup_{|s| \le \varrho_\varepsilon} |B_{\mathrm{buf}}'(\tau_c + s)|$. Note that because $B_{\mathrm{mid}}, B_{\mathrm{buf}}, B_{\mathrm{UV}}$ are independent of $B_{\mathrm{IR}}$ (and hence of $\tau_c$), conditioned on $B_{\mathrm{IR}}$ the variable $S_\varepsilon$ has the exact distribution $\mathcal{N}(0, \sigma_{\mathrm{mid},\varepsilon}^2)$ independently of $B_{\mathrm{IR}}$.
+
+\begin{lemma}[Localization and good event]\label{lem:localization}
+Fix $c > 0$ and any exponent $N_0 \ge 1$. Choose $K_0 \ge 10$ sufficiently large that $K_0^2 c^2 / 4 \ge N_0$, and choose $K_{\mathrm{far}} \triangleq 100 K_0^2 / \min(1, c)$. Define $\cG_{\varepsilon, c}$ to be the intersection of the following events:
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em]
+\item $|\tau_c| \le L_\varepsilon$;
+\item $\sqrt{2}\,B_{2-\varepsilon}(t) \le \frac{c}{2}|t|^{2-\varepsilon}$ for all $|t| > R_{\mathrm{far}}$;
+\item $\sup_{|t| \le 2 R_{\mathrm{far}}} \bigl(|\cR_{\mathrm{IR}}'(t)| + |B_{\mathrm{mid}}'(t)| + |B_{\mathrm{buf}}'(t)|\bigr) \le \frac{c}{16}\,\varrho_\varepsilon$;
+\item $M_{\mathrm{UV}} \le \varepsilon(\log(1/\varepsilon))^{-2}$;
+\item $|S_\varepsilon| \le \frac{c}{2}\,\varrho_\varepsilon$, $M_2 \le (\log(1/\varepsilon))^{-1}$, and $M_{\mathrm{buf}} \le \varepsilon^{1/2}\log(1/\varepsilon)$;
+\item $\sup_{|t| \le 2 R_{\mathrm{far}}} \bigl(|Y_{\mathrm{mid}}(t)| + |Y_{\mathrm{buf}}(t)|\bigr) \le \frac{1}{24}$ and $(K_0 + 2)\sqrt{\log(1/\varepsilon)}\,M_{\mathrm{IR}} \le \frac{1}{24}$.
+\end{enumerate}
+Then there exist constants $\varepsilon_1 = \varepsilon_1(c, N_0) \in (0, \varepsilon_0(K_{\mathrm{far}}))$ and $K_5 = K_5(c, N_0) > 0$ such that, for all $\varepsilon \in (0, \varepsilon_1)$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item $\PP(\cG_{\varepsilon, c}^c) \le K_5\,\varepsilon^{N_0}$;
+\item On $\cG_{\varepsilon, c}$, we have $X_{2-\varepsilon, c}(t) \le -\frac{c}{2}|t|^{2-\varepsilon} < 0$ for all $|t| > R_{\mathrm{far}}$, and
+\begin{equation}\label{eq:outside-window}
+X_{2-\varepsilon, c}(\tau_c + u) - X_{2-\varepsilon, c}(\tau_c) \le -\frac{c}{2}\,u^2 \qquad \text{for all } u \in \R \text{ with } |u| \ge \varrho_\varepsilon \text{ and } |\tau_c + u| \le R_{\mathrm{far}}.
+\end{equation}
+In particular, on $\cG_{\varepsilon, c}$, $\sup_{t \in \R} X_{2-\varepsilon, c}(t) = \sup_{|u| \le \varrho_\varepsilon} X_{2-\varepsilon, c}(\tau_c + u)$;
+\item Setting $R_\varepsilon \triangleq 2\sqrt{\log(1/\varepsilon)}$, on $\cG_{\varepsilon, c}$ we have $\sup_{|u| \le R_\varepsilon} |\Delta_{\varepsilon, c}(\tau_c + u) - \Delta_{\varepsilon, c}(\tau_c)| \le \frac{1}{3}$ and $|X_{2-\varepsilon, c}(\tau_c) - c\tau_c^2| \le \frac{1}{2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} We bound the complement probability of each event (a)--(f).
+\begin{itemize}[leftmargin=2em]
+\item Event (a): since $\tau_c = Z_\varepsilon/(\sqrt{2}\,c) \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2/(2c^2))$ and $\sigma_{Z,\varepsilon}^2 \le 2$,
+\[
+\PP(|\tau_c| > L_\varepsilon) \le 2\exp\!\left(-\frac{c^2 L_\varepsilon^2}{2}\right) = 2\exp\!\left(-\frac{K_0^2 c^2}{2}\log(1/\varepsilon)\right) \le 2\varepsilon^{2 N_0}.
+\]
+\item Event (b): split $\{|t| > R_{\mathrm{far}}\}$ into dyadic shells $\{2^n R_{\mathrm{far}} \le |t| \le 2^{n+1} R_{\mathrm{far}}\}$ ($n \ge 0$). By self-similarity,
+\[
+\sup_{|t| \le 2^{n+1} R_{\mathrm{far}}} \sqrt{2}\,B_{2-\varepsilon}(t) \stackrel{d}{=} \sqrt{2}(2^{n+1} R_{\mathrm{far}})^{1 - \varepsilon/2}\sup_{|s| \le 1} B_{2-\varepsilon}(s).
+\]
+Since
+\[
+\frac{\frac{c}{2}(2^n R_{\mathrm{far}})^{2-\varepsilon}}{\sqrt{2}(2^{n+1} R_{\mathrm{far}})^{1-\varepsilon/2}} \ge \frac{c}{8}(2^n R_{\mathrm{far}})^{3/4} \ge 2\mu_*
+\]
+for $\varepsilon$ small, \eqref{eq:borell-tis} yields
+\[
+\begin{aligned}
+\PP\!\left(\exists\, |t| > R_{\mathrm{far}} : \sqrt{2}\,B_{2-\varepsilon}(t) > \frac{c}{2}|t|^{2-\varepsilon}\right) &\le \sum_{n=0}^\infty 2\exp\!\left(-\frac{c^2}{512}(2^n R_{\mathrm{far}})^{3/2}\right)  \\
+&\le 4\exp\!\left(-\kappa_4(\log(1/\varepsilon))^{3/2}\right) \ll \varepsilon^{N_0}.
+\end{aligned}
+\]
+\item Event (c): by Lemma~\ref{lem:band-bounds}, on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$ the three processes $\cR_{\mathrm{IR}}'$, $B_{\mathrm{mid}}'$, and $B_{\mathrm{buf}}'$ have expected suprema bounded by $K\sqrt{\varepsilon}\log(1/\varepsilon) \ll \varrho_\varepsilon = \varepsilon^{1/2}(\log(1/\varepsilon))^{3/2}$ and maximum pointwise variances bounded by $\varepsilon\log(1/\varepsilon)$. By \eqref{eq:borell-tis}, each fails to stay below $\frac{c}{48}\varrho_\varepsilon$ with probability at most $2\exp(-\kappa_5 \varrho_\varepsilon^2 / (\varepsilon\log(1/\varepsilon))) = 2\exp(-\kappa_5(\log(1/\varepsilon))^2) \ll \varepsilon^{N_0}$.
+\item Event (d): by Lemma~\ref{lem:band-bounds}(iv), $\EE[M_{\mathrm{UV}}] \le K\varepsilon(\log(1/\varepsilon))^{-5/2} \ll \varepsilon(\log(1/\varepsilon))^{-2}$ and $\sigma_{\mathrm{UV}}^2 \le 2\varepsilon^2(\log(1/\varepsilon))^{-6}$, so \eqref{eq:borell-tis} gives failure probability $\le 2\exp(-\kappa_6(\log(1/\varepsilon))^2) \ll \varepsilon^{N_0}$.
+\item Event (e): conditioned on $B_{\mathrm{IR}}$, $S_\varepsilon \sim \mathcal{N}(0, \sigma_{\mathrm{mid},\varepsilon}^2)$ with $\sigma_{\mathrm{mid},\varepsilon}^2 \le \varepsilon\log(1/\varepsilon)$, so
+\[
+\PP(|S_\varepsilon| > c\varrho_\varepsilon/2) \le 2\exp\bigl(-\kappa_7(\log(1/\varepsilon))^2\bigr).
+\]
+By Lemma~\ref{lem:band-bounds}(ii)--(iii) and \eqref{eq:borell-tis} conditioned on $B_{\mathrm{IR}}$,
+\[
+\begin{aligned}
+\PP\bigl(M_2 > (\log(1/\varepsilon))^{-1}\bigr) &\le 2\exp\bigl(-\kappa_8(\log(1/\varepsilon))^4\bigr), \\
+\PP\bigl(M_{\mathrm{buf}} > \varepsilon^{1/2}\log(1/\varepsilon)\bigr) &\le 2\exp\!\left(-\frac{\kappa_9(\log(1/\varepsilon))^2}{\log\log(1/\varepsilon)}\right).
+\end{aligned}
+\]
+\item Event (f): by Lemma~\ref{lem:band-bounds}(i)--(iii), $Y_{\mathrm{mid}}$, $Y_{\mathrm{buf}}$, and $(K_0 + 2)\sqrt{\log(1/\varepsilon)}\,\cR_{\mathrm{IR}}'$ all have expected suprema $o(1)$ and pointwise variances $O_c(\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon))$ on $[-2 R_{\mathrm{far}}, 2 R_{\mathrm{far}}]$, so \eqref{eq:borell-tis} gives failure probability $\le \exp(-\kappa_{10} / (\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon))) \ll \varepsilon^{N_0}$.
+\end{itemize}
+Combining (a)--(f) proves (i).
+
+\emph{(ii)} On event (b), $X_{2-\varepsilon, c}(t) = \sqrt{2}\,B_{2-\varepsilon}(t) - c|t|^{2-\varepsilon} \le -\frac{c}{2}|t|^{2-\varepsilon} < 0 = X_{2-\varepsilon, c}(0)$ for all $|t| > R_{\mathrm{far}}$, so no point with $|t| > R_{\mathrm{far}}$ can achieve the global supremum. Now suppose $|\tau_c + u| \le R_{\mathrm{far}}$ and $|u| \ge \varrho_\varepsilon$. Since $|\tau_c| \le L_\varepsilon \le R_{\mathrm{far}}$, the segment between $\tau_c$ and $\tau_c + u$ lies inside $[-R_{\mathrm{far}}, R_{\mathrm{far}}]$. By the mean value theorem applied to $\cR_{\mathrm{IR}} + B_{\mathrm{mid}} + B_{\mathrm{buf}}$, together with events (c), (d), and Lemma~\ref{lem:drift-error},
+\[
+\bigl|\Delta_{\varepsilon, c}(\tau_c + u) - \Delta_{\varepsilon, c}(\tau_c)\bigr|
+\le \sqrt{2}\,|u|\cdot \frac{c}{16}\,\varrho_\varepsilon + 2\sqrt{2}\,M_{\mathrm{UV}} + c K_{\mathrm{dr}}\,\varepsilon\,|u|\bigl(1 + R_{\mathrm{far}}\log(2 + R_{\mathrm{far}})\bigr).
+\]
+Since $|u| \ge \varrho_\varepsilon$, we have $\sqrt{2}\,\frac{c}{16}\varrho_\varepsilon |u| \le \frac{c}{8} u^2$, $2\sqrt{2}\,M_{\mathrm{UV}} \le 3\varepsilon(\log(1/\varepsilon))^{-2} \ll \varrho_\varepsilon^2 \le u^2$, and $c K_{\mathrm{dr}}\varepsilon R_{\mathrm{far}}\log(2 + R_{\mathrm{far}}) |u| \le c K' \varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon)|u| \ll \varrho_\varepsilon |u| \le u^2$. Hence $|\Delta_{\varepsilon, c}(\tau_c + u) - \Delta_{\varepsilon, c}(\tau_c)| \le \frac{c}{2} u^2$ for all small $\varepsilon$, proving \eqref{eq:outside-window}. In particular, on $\cG_{\varepsilon, c}$, $X_{2-\varepsilon, c}(\tau_c + u) < X_{2-\varepsilon, c}(\tau_c)$ for all $|u| \ge \varrho_\varepsilon$ with $|\tau_c + u| \le R_{\mathrm{far}}$, and therefore $\sup_{t \in \R} X_{2-\varepsilon, c}(t) = \sup_{|u| \le \varrho_\varepsilon} X_{2-\varepsilon, c}(\tau_c + u)$.
+
+\emph{(iii)} For $|u| \le R_\varepsilon = 2\sqrt{\log(1/\varepsilon)}$, $|\tau_c + u| \le L_\varepsilon + R_\varepsilon \le 2 R_{\mathrm{far}}$, so on events (d) and (f),
+\[
+\bigl|\Delta_{\varepsilon, c}(\tau_c + u) - \Delta_{\varepsilon, c}(\tau_c)\bigr| \le \sqrt{2}\!\left(R_\varepsilon M_{\mathrm{IR}} + 2\sup_{|t|\le 2 R_{\mathrm{far}}}(|Y_{\mathrm{mid}}(t)| + |Y_{\mathrm{buf}}(t)|) + 2 M_{\mathrm{UV}}\right) + |D_{\varepsilon, c}(u)| \le \frac{1}{3}
+\]
+for small $\varepsilon$, because $|D_{\varepsilon, c}(u)| \le c K_{\mathrm{dr}}\varepsilon R_\varepsilon(1 + (L_\varepsilon + R_\varepsilon)\log(2 + L_\varepsilon + R_\varepsilon)) = o(1)$. Similarly, $|X_{2-\varepsilon, c}(\tau_c) - c\tau_c^2| = |\Delta_{\varepsilon, c}(\tau_c)| \le \sqrt{2}(L_\varepsilon M_{\mathrm{IR}} + 2\sup_{|t|\le 2R_{\mathrm{far}}}(|Y_{\mathrm{mid}}(t)| + |Y_{\mathrm{buf}}(t)|) + 2 M_{\mathrm{UV}}) + c|\tau_c^2 - |\tau_c|^{2-\varepsilon}| \le \frac{1}{2}$ for small $\varepsilon$, because $L_\varepsilon = K_0\sqrt{\log(1/\varepsilon)}$ and $c|\tau_c^2 - |\tau_c|^{2-\varepsilon}| = O_c(\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon)) = o(1)$.
+\end{proof}
+
+\section{Local Peak Expansion and Proof of Theorem~\ref{thm:piterbarg}}\label{sec:piterbarg}
+
+The main step is a two-sided estimate of the local peak lift
+\[
+M_{\mathrm{loc}, c} \triangleq \sup_{|u| \le \varrho_\varepsilon} \bigl(X_{2-\varepsilon, c}(\tau_c + u) - X_{2-\varepsilon, c}(\tau_c)\bigr) \ge 0.
+\]
+
+\begin{proposition}[Local peak lift sandwich]\label{prop:local-max}
+Fix $c > 0$, let $\cG_{\varepsilon, c}$ be as in Lemma~\ref{lem:localization} (for any $N_0 \ge 1$), and set
+\[
+\eta_\varepsilon \triangleq \frac{1}{\sqrt{2}}\bigl(\log(1/\varepsilon)\bigr)^{-1}, \qquad
+A_\varepsilon \triangleq \sqrt{2}\bigl(M_{\mathrm{IR}} + M_{\mathrm{buf}}\bigr) + \bar{D}_{\varepsilon, c}, \qquad
+\zeta_\varepsilon \triangleq 2\sqrt{2}\,M_{\mathrm{UV}},
+\]
+where $\bar{D}_{\varepsilon, c} \triangleq c K_{\mathrm{dr}}\,\varepsilon(1 + 2 L_\varepsilon\log(2 + 2 L_\varepsilon))$. Then on $\cG_{\varepsilon, c}$, for all sufficiently small $\varepsilon > 0$:
+\begin{equation}\label{eq:Mloc-sandwich}
+\frac{S_\varepsilon^2}{2c}\!\left(1 - \frac{\eta_\varepsilon}{c}\right) - \frac{A_\varepsilon |S_\varepsilon|}{\sqrt{2}\,c} - \zeta_\varepsilon
+\;\le\; M_{\mathrm{loc}, c} \;\le\;
+\frac{S_\varepsilon^2}{2(c - \eta_\varepsilon)} + \frac{\sqrt{2}\,A_\varepsilon |S_\varepsilon| + A_\varepsilon^2/2}{2(c - \eta_\varepsilon)} + \zeta_\varepsilon,
+\end{equation}
+and $0 \le M_{\mathrm{loc}, c} \le K_c\,\varepsilon(\log(1/\varepsilon))^3$. Consequently, for every $p \ge 1$:
+\begin{align}
+\EE\bigl[M_{\mathrm{loc}, c}\,\mathbf{1}_{\cG_{\varepsilon, c}}\bigr] &= \frac{1}{4c}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_c\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:Mloc-mean} \\
+\EE\bigl[M_{\mathrm{loc}, c}^p\,\mathbf{1}_{\cG_{\varepsilon, c}}\bigr]^{1/p} &\le K_{c, p}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right). \label{eq:Mloc-Lp}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $|u| \le \varrho_\varepsilon$, by Taylor's theorem with integral remainder applied to $B_{\mathrm{mid}}$ around $\tau_c$,
+\[
+X_{2-\varepsilon, c}(\tau_c + u) - X_{2-\varepsilon, c}(\tau_c) = -c u^2 + \sqrt{2}\,S_\varepsilon u + \cE_{\mathrm{loc}}(u),
+\]
+where
+\[
+\begin{aligned}
+\cE_{\mathrm{loc}}(u) &\triangleq \sqrt{2}\int_0^u (u - s)\,B_{\mathrm{mid}}''(\tau_c + s)\dd s  \\
+&\quad + \sqrt{2}\bigl(\cR_{\mathrm{IR}}(\tau_c + u) - \cR_{\mathrm{IR}}(\tau_c)\bigr)  \\
+&\quad + \sqrt{2}\bigl(B_{\mathrm{buf}}(\tau_c + u) - B_{\mathrm{buf}}(\tau_c)\bigr)  \\
+&\quad + \sqrt{2}\bigl(Y_{\mathrm{UV}}(\tau_c + u) - Y_{\mathrm{UV}}(\tau_c)\bigr) + D_{\varepsilon, c}(u).
+\end{aligned}
+\]
+On $\cG_{\varepsilon, c}$, we have $|\tau_c + u| \le L_\varepsilon + \varrho_\varepsilon \le 2 L_\varepsilon \le 2 R_{\mathrm{far}}$ and $M_2 \le (\log(1/\varepsilon))^{-1}$, so by Lemma~\ref{lem:drift-error},
+\[
+|\cE_{\mathrm{loc}}(u)| \le \eta_\varepsilon u^2 + A_\varepsilon |u| + \zeta_\varepsilon \qquad \text{for all } |u| \le \varrho_\varepsilon.
+\]
+For the upper bound in \eqref{eq:Mloc-sandwich}, assume $\varepsilon$ small enough that $\eta_\varepsilon < c/2$; completing the square gives
+\[
+-c u^2 + \sqrt{2}\,S_\varepsilon u + \cE_{\mathrm{loc}}(u) \le -(c - \eta_\varepsilon)u^2 + \bigl(\sqrt{2}|S_\varepsilon| + A_\varepsilon\bigr)|u| + \zeta_\varepsilon \le \frac{\bigl(\sqrt{2}|S_\varepsilon| + A_\varepsilon\bigr)^2}{4(c - \eta_\varepsilon)} + \zeta_\varepsilon.
+\]
+For the lower bound, note that on event (e) of Lemma~\ref{lem:localization}, the point $u_0 \triangleq S_\varepsilon/(\sqrt{2}\,c)$ satisfies $|u_0| \le \frac{1}{2\sqrt{2}}\varrho_\varepsilon < \varrho_\varepsilon$. Evaluating at $u = u_0$ gives
+\[
+M_{\mathrm{loc}, c} \ge -c u_0^2 + \sqrt{2}\,S_\varepsilon u_0 - \eta_\varepsilon u_0^2 - A_\varepsilon |u_0| - \zeta_\varepsilon = \frac{S_\varepsilon^2}{2c}\!\left(1 - \frac{\eta_\varepsilon}{c}\right) - \frac{A_\varepsilon |S_\varepsilon|}{\sqrt{2}\,c} - \zeta_\varepsilon,
+\]
+establishing \eqref{eq:Mloc-sandwich}. On $\cG_{\varepsilon, c}$, $|S_\varepsilon| \le \frac{c}{2}\varrho_\varepsilon$, $A_\varepsilon \le K_c \varrho_\varepsilon$, and $\zeta_\varepsilon \le 3\varepsilon(\log(1/\varepsilon))^{-2}$, so $0 \le M_{\mathrm{loc}, c} \le K_c\varrho_\varepsilon^2 = K_c\varepsilon(\log(1/\varepsilon))^3$.
+
+To deduce \eqref{eq:Mloc-mean} and \eqref{eq:Mloc-Lp}, observe from Lemma~\ref{lem:band-bounds} that for every $p \ge 1$,
+\[
+\|S_\varepsilon\|_{L^p} \le K_p\sqrt{\varepsilon\log(1/\varepsilon)}, \qquad
+\|A_\varepsilon\|_{L^p} \le K_{c, p}\sqrt{\varepsilon}\,\log\log(1/\varepsilon), \qquad
+\|\zeta_\varepsilon\|_{L^p} \le K_p\,\varepsilon\bigl(\log(1/\varepsilon)\bigr)^{-5/2}.
+\]
+Hence \eqref{eq:Mloc-Lp} follows immediately from the upper bound in \eqref{eq:Mloc-sandwich}. Moreover, by \eqref{eq:sigma-mid},
+\[
+\EE\!\left[\frac{S_\varepsilon^2}{2c}\right] = \frac{\sigma_{\mathrm{mid},\varepsilon}^2}{2c} = \frac{1}{4c}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_c\!\bigl(\varepsilon\log\log(1/\varepsilon)\bigr),
+\]
+while by Cauchy--Schwarz and Lemma~\ref{lem:localization}(i),
+\[
+\begin{aligned}
+\EE\!\left[\frac{S_\varepsilon^2}{2c}\,\mathbf{1}_{\cG_{\varepsilon, c}^c}\right] &\le \frac{\|S_\varepsilon\|_{L^4}^2}{2c}\,\PP(\cG_{\varepsilon, c}^c)^{1/2} = O_c\bigl(\varepsilon^{1 + N_0/2}\log(1/\varepsilon)\bigr), \\
+\EE\bigl[A_\varepsilon |S_\varepsilon|\bigr] &\le \|A_\varepsilon\|_{L^2}\|S_\varepsilon\|_{L^2} = O_c\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right),
+\end{aligned}
+\]
+and $\eta_\varepsilon \EE[S_\varepsilon^2] = O(\varepsilon)$, $\EE[A_\varepsilon^2] = O_c(\varepsilon(\log\log(1/\varepsilon))^2)$, $\EE[\zeta_\varepsilon] = O(\varepsilon(\log(1/\varepsilon))^{-5/2})$. Inserting these into \eqref{eq:Mloc-sandwich} proves \eqref{eq:Mloc-mean}.
+\end{proof}
+
+As an immediate application of Proposition~\ref{prop:local-max}, we record the non-exponential asymptotic stated in Remark~\ref{rem:consistency}(iii).
+
+\begin{corollary}[Non-exponential quadratic-drift supremum]\label{cor:non-exp}
+For every $c > 0$, the quantity $\cM_\alpha(c) \triangleq \EE[\sup_{t \in \R}(\sqrt{2}\,B_\alpha(t) - c|t|^\alpha)]$ satisfies, as $\varepsilon \triangleq 2 - \alpha \downarrow 0$,
+\[
+\cM_{2-\varepsilon}(c) = \frac{1}{2c} + \frac{1}{4c}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_c\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
+\]
+\end{corollary}
+
+\begin{proof}
+By the $(\alpha/2)$-self-similarity of $B_\alpha$, substituting $t = (2/c)^{2/\alpha} s$ gives $X_{\alpha, c}(t) \stackrel{d}{=} \frac{2}{c}\,X_{\alpha, 2}(s)$, hence $\cM_\alpha(c) = \frac{2}{c}\,\cM_\alpha(2)$ for all $c > 0$ and $\alpha \in (0, 2]$. It therefore suffices to treat $c = 2$. Take $\cG_{\varepsilon, 2}$ from Lemma~\ref{lem:localization} with $N_0 = 4$. Since $0 \le \sup_{t \in \R} X_{2-\varepsilon, 2}(t) = \log \Pi_{2-\varepsilon, 1} \le \Pi_{2-\varepsilon, 1}$, Lemma~\ref{lem:piterbarg-Lq} (with $b = 1$, $q = 3/2$) and Hölder's inequality yield $\EE[\sup_{t \in \R} X_{2-\varepsilon, 2}(t)\,\mathbf{1}_{\cG_{\varepsilon, 2}^c}] = O(\varepsilon^{4/3}) = o(\varepsilon)$. On $\cG_{\varepsilon, 2}$, Lemma~\ref{lem:localization}(ii) gives $\sup_{t \in \R} X_{2-\varepsilon, 2}(t) = X_{2-\varepsilon, 2}(\tau_2) + M_{\mathrm{loc}, 2}$. Decomposing $B_{2-\varepsilon}(t) = (t + \vartheta_\varepsilon(t))Z_\varepsilon + \cR_{\mathrm{IR}}^\perp(t) + B_{>1}(t)$, where $B_{>1} \triangleq B_{\mathrm{mid}} + B_{\mathrm{buf}} + B_{\mathrm{UV}}$ and both $\cR_{\mathrm{IR}}^\perp$ and $B_{>1}$ are centered and independent of $Z_\varepsilon$, we obtain
+\[
+\EE\bigl[X_{2-\varepsilon, 2}(\tau_2)\bigr] = \EE\!\left[2\tau_2^2 + 4\tau_2\vartheta_\varepsilon(\tau_2) + 2\bigl(\tau_2^2 - |\tau_2|^{2-\varepsilon}\bigr)\right] = \frac{\sigma_{Z,\varepsilon}^2}{4} + O(\varepsilon) = \frac{1}{4} + O(\varepsilon)
+\]
+by \eqref{eq:C-eps-asymp}, \eqref{eq:a-lip}, and Lemma~\ref{lem:drift-error}, while $\EE[|X_{2-\varepsilon, 2}(\tau_2)|\,\mathbf{1}_{\cG_{\varepsilon, 2}^c}] \le \|X_{2-\varepsilon, 2}(\tau_2)\|_{L^2} \PP(\cG_{\varepsilon, 2}^c)^{1/2} = O(\varepsilon^2)$. Combining this with \eqref{eq:Mloc-mean} at $c = 2$ proves the claim.
+\end{proof}
+
+To evaluate the baseline factor $e^{X_{2-\varepsilon, c}(\tau_c)}$ in Theorem~\ref{thm:piterbarg}, we use an exact Gaussian conditioning identity.
+
+\begin{lemma}[Baseline factor at the unperturbed vertex]\label{lem:baseline}
+Fix $c \ge 1$. If $c > 1$, take $K_0$ large enough that $(c - 1)c K_0^2 > 2$. Let $\rho_\varepsilon(t) \triangleq t + \vartheta_\varepsilon(t) = \Cov(B_{2-\varepsilon}(t), Z_\varepsilon)/\sigma_{Z,\varepsilon}^2$. For any Borel set $\cB \subset \R$,
+\begin{equation}\label{eq:baseline-exact}
+\EE\!\left[e^{X_{2-\varepsilon, c}(\tau_c)}\,\ind{\tau_c \in \cB}\right] = \frac{c}{\sqrt{\pi}\,\sigma_{Z,\varepsilon}} \int_{\cB} \exp\!\left(-\frac{\bigl(\sigma_{Z,\varepsilon}^2\,\rho_\varepsilon(t) - c t\bigr)^2}{\sigma_{Z,\varepsilon}^2} - (c - 1)|t|^{2-\varepsilon}\right) \dd t.
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For $c = 1 + b$ ($b > 0$), as $\varepsilon \downarrow 0$,
+\begin{align}
+\EE\!\left[e^{X_{2-\varepsilon, 1+b}(\tau_{1+b})}\,\ind{|\tau_{1+b}| \le L_\varepsilon}\right] &= \sqrt{\frac{1+b}{b}} + O_b(\varepsilon), \label{eq:base-P-two} \\
+\EE\!\left[e^{X_{2-\varepsilon, 1+b}(\tau_{1+b})}\,\ind{\varrho_\varepsilon < \tau_{1+b} \le L_\varepsilon}\right] &= \frac{1}{2}\sqrt{\frac{1+b}{b}} - \frac{1+b}{\sqrt{\pi}}\,\varrho_\varepsilon + O_b(\varepsilon + \varrho_\varepsilon^3). \label{eq:base-P-one}
+\end{align}
+\item For $c = 1$ and any fixed $T > 0$, as $\varepsilon \downarrow 0$,
+\begin{equation}\label{eq:base-HT}
+\EE\!\left[e^{X_{2-\varepsilon}(\tau_1)}\,\ind{\varrho_\varepsilon < \tau_1 < T - \varrho_\varepsilon}\right] = \frac{T - 2\varrho_\varepsilon}{\sqrt{\pi}} + O_T(\varepsilon).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any fixed $t \in \R$, decompose $B_{2-\varepsilon}(t) = \rho_\varepsilon(t) Z_\varepsilon + B_{2-\varepsilon}^\perp(t)$, where $B_{2-\varepsilon}^\perp(t)$ is centered Gaussian, independent of $Z_\varepsilon$, with variance $|t|^{2-\varepsilon} - \sigma_{Z,\varepsilon}^2\rho_\varepsilon(t)^2$. Evaluating at $t = \tau_c = z/(\sqrt{2}\,c)$ conditioned on $Z_\varepsilon = z$ gives
+\begin{align*}
+\EE\!\left[e^{X_{2-\varepsilon, c}(\tau_c)} \mid Z_\varepsilon = z\right]
+&= \exp\!\left(\sqrt{2}\,\rho_\varepsilon(t) z + \Var\bigl(B_{2-\varepsilon}^\perp(t)\bigr) - c|t|^{2-\varepsilon}\right) \\
+&= \exp\!\left(2 c t\,\rho_\varepsilon(t) - \sigma_{Z,\varepsilon}^2\rho_\varepsilon(t)^2 - (c - 1)|t|^{2-\varepsilon}\right).
+\end{align*}
+Multiplying by the density of $Z_\varepsilon \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2)$ and changing variables $z = \sqrt{2}\,c t$ ($\mathrm{d}z = \sqrt{2}\,c\dd t$) introduces the factor $\frac{c}{\sqrt{\pi}\,\sigma_{Z,\varepsilon}}\exp(-c^2 t^2/\sigma_{Z,\varepsilon}^2)$. Combining the quadratic terms yields
+\[
+2 c t\,\rho_\varepsilon(t) - \sigma_{Z,\varepsilon}^2\rho_\varepsilon(t)^2 - \frac{c^2 t^2}{\sigma_{Z,\varepsilon}^2} = -\frac{\bigl(\sigma_{Z,\varepsilon}^2\rho_\varepsilon(t) - c t\bigr)^2}{\sigma_{Z,\varepsilon}^2},
+\]
+which proves \eqref{eq:baseline-exact}.
+
+For (i), set $c = 1 + b$. By \eqref{eq:C-eps-asymp} and \eqref{eq:a-lip}, $\sigma_{Z,\varepsilon}^2\rho_\varepsilon(t) - (1+b)t = -b t + O(\varepsilon |t|(1 + \log_+|t|))$, while Lemma~\ref{lem:drift-error} with $y=0$ gives $\bigl||t|^{2-\varepsilon}-t^2\bigr|\le K_{\mathrm{dr}}\varepsilon |t|(1+|t|\log(2+|t|))$. Thus the exponent in \eqref{eq:baseline-exact} equals $-b(1+b)t^2+\upsilon_\varepsilon(t)$, with $|\upsilon_\varepsilon(t)|\le K_b\varepsilon(1+t^2)\log(2+|t|)$ on $|t|\le L_\varepsilon$. For $1 \le |t| \le L_\varepsilon$, this bound implies $\upsilon_\varepsilon(t)\le b(1+b)t^2/2$ for small $\varepsilon$, while for $|t|\le 1$ we have $|\upsilon_\varepsilon(t)|\le K_b\varepsilon$. Using $|e^{\upsilon_\varepsilon(t)} - 1| \le K_b'|\upsilon_\varepsilon(t)|e^{\frac{1}{2}b(1+b)t^2}$, $\sigma_{Z,\varepsilon}^{-1} = 1 + O(\varepsilon)$, and $\int_{|t| > L_\varepsilon} e^{-b(1+b)t^2}\dd t = O_b(\varepsilon^{b(1+b)K_0^2}) = O_b(\varepsilon^2)$, integrating over $|t| \le L_\varepsilon$ gives
+\[
+\EE\!\left[e^{X_{2-\varepsilon, 1+b}(\tau_{1+b})}\,\ind{|\tau_{1+b}| \le L_\varepsilon}\right] = \frac{1+b}{\sqrt{\pi}} \int_{-L_\varepsilon}^{L_\varepsilon} e^{-b(1+b)t^2}\dd t + O_b(\varepsilon) = \sqrt{\frac{1+b}{b}} + O_b(\varepsilon),
+\]
+proving \eqref{eq:base-P-two}. Integrating over $t \in (\varrho_\varepsilon, L_\varepsilon]$ instead removes $\frac{1+b}{\sqrt{\pi}}\int_0^{\varrho_\varepsilon} e^{-b(1+b)t^2}\dd t = \frac{1+b}{\sqrt{\pi}}\varrho_\varepsilon + O_b(\varrho_\varepsilon^3)$ (since $e^{-b(1+b)t^2} = 1 + O_b(t^2)$), proving \eqref{eq:base-P-one}. For (ii), when $c = 1$, the term $(c-1)|t|^{2-\varepsilon}$ vanishes and $|\sigma_{Z,\varepsilon}^2\rho_\varepsilon(t) - t| = O_T(\varepsilon)$ uniformly on $[0, T]$, so the integrand in \eqref{eq:baseline-exact} is $1 + O_T(\varepsilon^2)$, and $\sigma_{Z,\varepsilon}^{-1} = 1 + O(\varepsilon)$ gives \eqref{eq:base-HT}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:piterbarg}]
+We prove \eqref{eq:P-two-asymp}, \eqref{eq:P-one-asymp}, and \eqref{eq:HT-asymp} in order.
+
+\emph{Step 1: Two-sided Piterbarg constant \eqref{eq:P-two-asymp}.} Set $c = 1 + b$ and $q = 1 + b/2$, with conjugate exponent $p_1 \triangleq q/(q - 1) = 1 + 2/b$. Let $\cG_{\varepsilon, c}$ be given by Lemma~\ref{lem:localization} with $N_0 \ge 4 p_1$ (note that $K_0^2 c^2 / 4 \ge 4p_1 = 4(b+2)/b$ automatically implies $(c-1)c K_0^2 = b(1+b)K_0^2 \ge \frac{16(b+2)}{1+b} > 16 > 2$, as required by Lemma~\ref{lem:baseline}). Write $\Pi_\varepsilon \triangleq \Pi_{2-\varepsilon, b} = \sup_{t \in \R} e^{X_{2-\varepsilon, c}(t)}$. By Hölder's inequality, Lemma~\ref{lem:piterbarg-Lq}, and Lemma~\ref{lem:localization}(i),
+\begin{equation}\label{eq:Y-off-G}
+\EE\bigl[\Pi_\varepsilon\,\mathbf{1}_{\cG_{\varepsilon, c}^c}\bigr] \le \|\Pi_\varepsilon\|_{L^q}\,\PP(\cG_{\varepsilon, c}^c)^{1/p_1} = O_b(\varepsilon^4).
+\end{equation}
+On $\cG_{\varepsilon, c}$, Lemma~\ref{lem:localization}(ii) gives $\Pi_\varepsilon = e^{X_{2-\varepsilon, c}(\tau_c)} e^{M_{\mathrm{loc}, c}}$. Writing $e^{M_{\mathrm{loc}, c}} = 1 + M_{\mathrm{loc}, c} + (e^{M_{\mathrm{loc}, c}} - 1 - M_{\mathrm{loc}, c})$, we examine the three resulting terms:
+\begin{itemize}[leftmargin=2em]
+\item \emph{Base term:} Since $e^{X_{2-\varepsilon, c}(\tau_c)} \le \Pi_\varepsilon$ and $\cG_{\varepsilon, c} \subset \{|\tau_c| \le L_\varepsilon\}$, \eqref{eq:Y-off-G} and \eqref{eq:base-P-two} give
+\[
+\EE\bigl[e^{X_{2-\varepsilon, c}(\tau_c)}\,\mathbf{1}_{\cG_{\varepsilon, c}}\bigr] = \EE\bigl[e^{X_{2-\varepsilon, c}(\tau_c)}\,\ind{|\tau_c| \le L_\varepsilon}\bigr] + O_b(\varepsilon^4) = \sqrt{\frac{1+b}{b}} + O_b(\varepsilon).
+\]
+\item \emph{Quadratic remainder:} On $\cG_{\varepsilon, c}$, $0 \le M_{\mathrm{loc}, c} \le 1$ for small $\varepsilon$, so $0 \le e^{M_{\mathrm{loc}, c}} - 1 - M_{\mathrm{loc}, c} \le M_{\mathrm{loc}, c}^2$. By Hölder's inequality, Lemma~\ref{lem:piterbarg-Lq}, and \eqref{eq:Mloc-Lp},
+\[
+\EE\bigl[e^{X_{2-\varepsilon, c}(\tau_c)}\,M_{\mathrm{loc}, c}^2\,\mathbf{1}_{\cG_{\varepsilon, c}}\bigr] \le \|\Pi_\varepsilon\|_{L^q}\,\|M_{\mathrm{loc}, c}\mathbf{1}_{\cG_{\varepsilon, c}}\|_{L^{2p_1}}^2 = O_b\bigl(\varepsilon^2\log^2(1/\varepsilon)\bigr).
+\]
+\item \emph{Main linear term:} On $\cG_{\varepsilon, c}$, $|\Delta_{\varepsilon, c}(\tau_c)| = |X_{2-\varepsilon, c}(\tau_c) - c\tau_c^2| \le \frac{1}{2}$ by Lemma~\ref{lem:localization}(iii), so $|e^{\Delta_{\varepsilon, c}(\tau_c)} - 1| \le 2|\Delta_{\varepsilon, c}(\tau_c)|$. Writing
+\[
+e^{X_{2-\varepsilon, c}(\tau_c)} M_{\mathrm{loc}, c} = e^{c\tau_c^2} M_{\mathrm{loc}, c} + e^{c\tau_c^2}\bigl(e^{\Delta_{\varepsilon, c}(\tau_c)} - 1\bigr) M_{\mathrm{loc}, c},
+\]
+we bound the second term via Hölder's inequality: note that $e^{c\tau_c^2} = e^{Z_\varepsilon^2/(2c)}$ satisfies $\sup_{\varepsilon \in (0, \varepsilon_1)} \|e^{c\tau_c^2}\|_{L^q} < \infty$ (since $q\sigma_{Z,\varepsilon}^2/c \to (1 + b/2)/(1 + b) < 1$), and $\|\Delta_{\varepsilon, c}(\tau_c)\,\mathbf{1}_{\cG_{\varepsilon, c}}\|_{L^{2p_1}} = O_b(\sqrt{\varepsilon}\log(1/\varepsilon))$ (using Lemma~\ref{lem:band-bounds} and Lemma~\ref{lem:drift-error} on $|\tau_c| \le L_\varepsilon$). Thus
+\[
+\begin{aligned}
+\EE\bigl[e^{c\tau_c^2}\bigl|e^{\Delta_{\varepsilon, c}(\tau_c)} - 1\bigr|\,M_{\mathrm{loc}, c}\,\mathbf{1}_{\cG_{\varepsilon, c}}\bigr]
+&\le 2\|e^{c\tau_c^2}\|_{L^q}\,\|\Delta_{\varepsilon, c}(\tau_c)\mathbf{1}_{\cG_{\varepsilon, c}}\|_{L^{2p_1}}\,\|M_{\mathrm{loc}, c}\mathbf{1}_{\cG_{\varepsilon, c}}\|_{L^{2p_1}} \\
+&= O_b\bigl(\varepsilon^{3/2}\log^2(1/\varepsilon)\bigr).
+\end{aligned}
+\]
+For the first term $e^{c\tau_c^2} M_{\mathrm{loc}, c}\mathbf{1}_{\cG_{\varepsilon, c}}$, insert the sandwich \eqref{eq:Mloc-sandwich}. Because $S_\varepsilon$ is independent of $Z_\varepsilon$ (and hence of $e^{c\tau_c^2}$),
+\[
+\begin{aligned}
+\EE\!\left[e^{c\tau_c^2}\frac{S_\varepsilon^2}{2c}\right] &= \EE\bigl[e^{Z_\varepsilon^2/(2c)}\bigr]\cdot\frac{\sigma_{\mathrm{mid},\varepsilon}^2}{2c}  \\
+&= \left(\sqrt{\frac{1+b}{b}} + O_b(\varepsilon)\right)\left(\frac{1}{4(1+b)}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\bigl(\varepsilon\log\log(1/\varepsilon)\bigr)\right),
+\end{aligned}
+\]
+which equals $\frac{1}{4\sqrt{b(1+b)}}\varepsilon\log(1/\varepsilon) + O_b(\varepsilon\log\log(1/\varepsilon))$. Removing $\cG_{\varepsilon, c}^c$ costs $O_b(\varepsilon^3\log(1/\varepsilon))$ by Hölder's inequality with exponents $(q, 2p_1, 2p_1)$, since $\PP(\cG_{\varepsilon, c}^c)^{1/(2p_1)} = O_b(\varepsilon^2)$. Every remaining error term from \eqref{eq:Mloc-sandwich} multiplied by $e^{c\tau_c^2}$ is likewise bounded by Hölder's inequality with exponents $(q, 2p_1, 2p_1)$, giving $O_b(\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon))$.
+\end{itemize}
+Combining the three terms establishes \eqref{eq:P-two-asymp}.
+
+\emph{Step 2: One-sided Piterbarg constant \eqref{eq:P-one-asymp}.} Keep $c = 1 + b$ and $q = 1 + b/2$, and define $\Pi_\varepsilon^+ \triangleq \sup_{t \ge 0} e^{X_{2-\varepsilon, c}(t)} \le \Pi_\varepsilon$. Partition $\cG_{\varepsilon, c}$ into three regions according to $\tau_c$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+\item \emph{Interior region $\{\tau_c > \varrho_\varepsilon\} \cap \cG_{\varepsilon, c}$:} Here $[\tau_c - \varrho_\varepsilon, \tau_c + \varrho_\varepsilon] \subset (0, \infty)$, so by Lemma~\ref{lem:localization}(ii), $\Pi_\varepsilon^+ = \Pi_\varepsilon = e^{X_{2-\varepsilon, c}(\tau_c)} e^{M_{\mathrm{loc}, c}}$. Repeating Step~1 on $\{\tau_c > \varrho_\varepsilon\}$ using \eqref{eq:base-P-one} for the base term and $\EE[e^{c\tau_c^2}\ind{\tau_c > \varrho_\varepsilon}] = \frac{1}{2}\sqrt{(1+b)/b} + O_b(\varrho_\varepsilon)$ for the main linear term yields
+\[
+\begin{aligned}
+\EE\bigl[\Pi_\varepsilon^+\,\mathbf{1}_{\{\tau_c > \varrho_\varepsilon\} \cap \cG_{\varepsilon, c}}\bigr] &= \frac{1}{2}\sqrt{\frac{1+b}{b}} - \frac{1+b}{\sqrt{\pi}}\,\varrho_\varepsilon  \\
+&\quad + \frac{1}{8\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right).
+\end{aligned}
+\]
+\item \emph{Boundary strip $\{|\tau_c| \le \varrho_\varepsilon\} \cap \cG_{\varepsilon, c}$:} For $t \in [3\varrho_\varepsilon, R_{\mathrm{far}}]$, we have $2\tau_c t - t^2 \le 2\varrho_\varepsilon t - t^2 \le -\frac{1}{3} t^2$, and on events (c)--(d) and Lemma~\ref{lem:drift-error}, $|\Delta_{\varepsilon, c}(t)| \le \sqrt{2}\,t\cdot\frac{c}{16}\varrho_\varepsilon + 2\sqrt{2}\,M_{\mathrm{UV}} + c K_{\mathrm{dr}}\varepsilon t(1 + R_{\mathrm{far}}\log(2+R_{\mathrm{far}})) < \frac{c}{3} t^2$, so $X_{2-\varepsilon, c}(t) < 0 = X_{2-\varepsilon, c}(0)$. For $t > R_{\mathrm{far}}$, $X_{2-\varepsilon, c}(t) < 0$ by event (b). Hence $\Pi_\varepsilon^+ = \sup_{t \in [0, 3\varrho_\varepsilon]} e^{X_{2-\varepsilon, c}(t)}$. On $t \in [0, 3\varrho_\varepsilon]$, $|X_{2-\varepsilon, c}(t)| \le 2 c \varrho_\varepsilon \cdot 3\varrho_\varepsilon + c(3\varrho_\varepsilon)^2 + |\Delta_{\varepsilon, c}(t)| \le K_b\varrho_\varepsilon^2$, so $|\Pi_\varepsilon^+ - 1| \le K_b'\varrho_\varepsilon^2$. Since $\PP(|\tau_c| \le \varrho_\varepsilon) = O_b(\varrho_\varepsilon)$,
+\[
+\EE\bigl[(\Pi_\varepsilon^+ - 1)\,\mathbf{1}_{\{|\tau_c| \le \varrho_\varepsilon\} \cap \cG_{\varepsilon, c}}\bigr] = O_b(\varrho_\varepsilon^3) = O_b\bigl(\varepsilon^{3/2}(\log(1/\varepsilon))^{9/2}\bigr).
+\]
+\item \emph{Negative-slope region $\{\tau_c < -\varrho_\varepsilon\} \cap \cG_{\varepsilon, c}$:} For all $t \in (0, R_{\mathrm{far}}]$, $\sqrt{2}\,Z_\varepsilon t - c t^2 = 2c\tau_c t - c t^2 \le -2c\varrho_\varepsilon t - c t^2$, while on events (c)--(d) and Lemma~\ref{lem:drift-error}, $\Delta_{\varepsilon, c}(t) \le \sqrt{2}\,\frac{c}{16}\varrho_\varepsilon t + c K_{\mathrm{dr}}\varepsilon t(1 + R_{\mathrm{far}}\log(2+R_{\mathrm{far}})) + 2\sqrt{2}\,M_{\mathrm{UV}} \le c\varrho_\varepsilon t + 2\sqrt{2}\,M_{\mathrm{UV}}$. Hence $0 \le \sup_{t \ge 0} X_{2-\varepsilon, c}(t) \le 2\sqrt{2}\,M_{\mathrm{UV}}$, which implies
+\[
+0 \le \EE\bigl[(\Pi_\varepsilon^+ - 1)\,\mathbf{1}_{\{\tau_c < -\varrho_\varepsilon\} \cap \cG_{\varepsilon, c}}\bigr] \le 4\sqrt{2}\,\EE[M_{\mathrm{UV}}] = O\bigl(\varepsilon(\log(1/\varepsilon))^{-5/2}\bigr).
+\]
+\end{enumerate}
+Summing regions (2) and (3) adds the baseline mass $\PP(\tau_c \le \varrho_\varepsilon) = \Phi(\sqrt{2}(1+b)\varrho_\varepsilon/\sigma_{Z,\varepsilon}) = \frac{1}{2} + \frac{1+b}{\sqrt{\pi}}\varrho_\varepsilon + O_b(\varepsilon\varrho_\varepsilon + \varrho_\varepsilon^3)$ (since $\phi'(0) = 0$). The $\pm\frac{1+b}{\sqrt{\pi}}\varrho_\varepsilon$ terms cancel identically, and the off-$\cG_{\varepsilon, c}$ contribution is $O_b(\varepsilon^4)$ by \eqref{eq:Y-off-G}, yielding \eqref{eq:P-one-asymp}.
+
+\emph{Step 3: Finite-horizon Pickands constant \eqref{eq:HT-asymp}.} Take $c=1$ and $[A,B]=[0,T]$ in Theorem~\ref{thm:windows}, proved below, and use the exact value $\cH_2(T)=1+T/\sqrt\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+Write $X_\varepsilon=X_{2-\varepsilon,c}$, and let $\tau_c$ and $\cG_{\varepsilon,c}$ be from Lemma~\ref{lem:localization}, with $N_0=8$. Let $s$ be the projection of $\tau_c$ on $[A,B]$. We compare the maximum with $e^{X_\varepsilon(s)}$ before taking expectations.
+
+\emph{The two boundary regions.}
+By events (c)--(d) of Lemma~\ref{lem:localization} and Lemma~\ref{lem:drift-error}, on $\cG_{\varepsilon,c}$, for $t,s\in[A,B]$,
+\[
+X_\varepsilon(t)-X_\varepsilon(s)
+\le -c(t-s)^2-2c(s-\tau_c)(t-s)
+   +\frac{c}{8}\varrho_\varepsilon|t-s|+\zeta_\varepsilon .
+\]
+Here $\zeta_\varepsilon=2\sqrt{2}\,M_{\mathrm{UV}}$ as in Proposition~\ref{prop:local-max}. The drift discrepancy contributes $O_{A,B,c}(\varepsilon)|t-s|$, which is absorbed in $\frac{c}{8}\varrho_\varepsilon|t-s|$ for sufficiently small $\varepsilon$. The projection gives $(s-\tau_c)(t-s)\ge0$. If $\tau_c$ is outside the interval and at distance greater than $\varrho_\varepsilon$, the linear term in the quadratic part dominates the linear error. Thus the gain in the exponent is at most $\zeta_\varepsilon$. If $\tau_c$ is within $\varrho_\varepsilon$ of either endpoint, the gain is at most $O_c(\varrho_\varepsilon^2)$ by completing the square. In the latter region $\tau_c$ is bounded, so $e^{X_\varepsilon(s)}$ is uniformly bounded on the good event, and the region has probability $O_{A,B,c}(\varrho_\varepsilon)$. These two estimates bound the expected boundary contributions by $O_{A,B,c}(\varepsilon+\varrho_\varepsilon^3)$. For the first estimate we used $\zeta_\varepsilon\le 3\varepsilon(\log(1/\varepsilon))^{-2}$ on the good event and $\EE[e^{X_\varepsilon(A)}]+\EE[e^{X_\varepsilon(B)}]\le 2$.
+
+\emph{Interior.}
+If $A+\varrho_\varepsilon<\tau_c<B-\varrho_\varepsilon$, the window $[\tau_c-\varrho_\varepsilon,\tau_c+\varrho_\varepsilon]$ is contained in $[A,B]$. Lemma~\ref{lem:localization} identifies the maximum relative to the value at $\tau_c$ with $M_{\mathrm{loc},c}$. On this part of the good event $X_\varepsilon(\tau_c)=c\tau_c^2+O_{A,B,c}(\varrho_\varepsilon)$ by the same increment estimates from $0$. The sandwich in Proposition~\ref{prop:local-max} gives
+\[
+\EE\left[\left|M_{\mathrm{loc},c}-\frac{S_\varepsilon^2}{2c}\right|
+              \ind{\cG_{\varepsilon,c}}\right]
+=O_c\!\big(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\big).
+\]
+We may accordingly replace $e^{X_\varepsilon(\tau_c)}(e^{M_{\mathrm{loc},c}}-1)$ by $e^{c\tau_c^2}S_\varepsilon^2/(2c)$ in expectation up to the same error. The exponential remainder is controlled by \eqref{eq:Mloc-Lp} and the uniform bound on $M_{\mathrm{loc},c}$ on the good event. The $O(\varrho_\varepsilon)$ error from the weight is multiplied by $O(\varepsilon\log(1/\varepsilon))$. The conditional distribution of $S_\varepsilon$ given $\tau_c$ is centered Gaussian with variance $\sigma_{\mathrm{mid},\varepsilon}^2$, by independence of the bands and stationarity of $B_{\mathrm{mid}}'$. We may drop the good-event indicator here using Cauchy--Schwarz and the fourth moment of $S_\varepsilon$. The discarded strips have mass $O_{A,B,c}(\varrho_\varepsilon)$, so the interior contribution is
+\[
+\frac{\sigma_{\mathrm{mid},\varepsilon}^2}{2c}\,
+\EE\big[e^{c\tau_c^2}\ind{\tau_c\in[A,B]}\big]
++O_{A,B,c}\!\big(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\big).
+\]
+Since $\tau_c=Z_\varepsilon/(\sqrt{2}\,c)$ and $\sigma_{Z,\varepsilon}^2=1+O(\varepsilon)$, the weighted probability is
+$\frac{c}{\sqrt{\pi}}\int_A^B e^{-c(c-1)t^2}\dd t+O_{A,B,c}(\varepsilon)$.
+The contribution of $\cG_{\varepsilon,c}^{\,c}$ to the original maximum and to the value at $s$ is $O_{A,B,c}(\varepsilon^4)$, by the uniform $L^2$ bound on the exponential of the supremum on $[A,B]$ from Lemma~\ref{lem:dudley}.
+
+\emph{The value at the projected vertex.}
+The baseline $\EE[e^{X_\varepsilon(s)}]$ differs from its value at $\varepsilon=0$ by $O_{A,B,c}(\varepsilon)$. For $\tau_c\in[A,B]$, this follows directly from \eqref{eq:baseline-exact}, since $\sigma_{Z,\varepsilon}^2\rho_\varepsilon(t)=t+O_{A,B}(\varepsilon)$ and $|t|^{2-\varepsilon}=t^2+O_{A,B}(\varepsilon)$ on this compact interval. At $s=A$ and $\tau_c<A$, Gaussian tilting gives
+\[
+\EE[e^{X_\varepsilon(A)}\ind{\tau_c<A}]
+=e^{-(c-1)|A|^{2-\varepsilon}}\,
+ \Phi\left(\frac{\sqrt{2}\,(cA-\Cov(B_{2-\varepsilon}(A),Z_\varepsilon))}
+                 {\sigma_{Z,\varepsilon}}\right).
+\]
+At $s=B$ the formula has $B$ in place of $A$ and the opposite sign in the argument of $\Phi$. Both change by $O_{A,B,c}(\varepsilon)$ relative to $\varepsilon=0$. At $\varepsilon=0$ the projection gives the maximum of the parabola on the interval. Combining the estimates with \eqref{eq:sigma-mid} proves \eqref{eq:window-expansion}.
+\end{proof}
+
+\section{Continuous and Discrete Pickands Constants: Proof of Theorem~\ref{thm:pickands-uniform}}\label{sec:pickands}
+
+Throughout this section we set $c = 1$ and abbreviate $\tau \triangleq \tau_1 = Z_\varepsilon/\sqrt{2}$, $\Delta_\varepsilon(t) \triangleq \Delta_{\varepsilon, 1}(t)$, and $\cG_\varepsilon \triangleq \cG_{\varepsilon, 1}$ (chosen via Lemma~\ref{lem:localization} with $N_0 = 8$). By Proposition~\ref{prop:DY}(ii), for every $\delta \ge 0$,
+\begin{equation}\label{eq:DY-shifted}
+\cH_{2-\varepsilon}^\delta = \EE\bigl[Q_{2-\varepsilon}^\delta\bigr], \qquad
+Q_{2-\varepsilon}^\delta = \frac{\sup_{t \in \delta\Z} \exp\bigl(X_{2-\varepsilon}(t) - X_{2-\varepsilon}(\tau)\bigr)}{I_\varepsilon^\delta},
+\end{equation}
+where the denominator is
+\begin{equation}\label{eq:I-delta}
+I_\varepsilon^\delta \triangleq \int_{\delta\Z} \exp\bigl(X_{2-\varepsilon}(t) - X_{2-\varepsilon}(\tau)\bigr)\,\lambda_\delta(\mathrm{d}t) = \int_{\delta\Z} e^{-(t - \tau)^2 + \Upsilon_\varepsilon(t - \tau)}\,\lambda_\delta(\mathrm{d}t),
+\end{equation}
+and $\Upsilon_\varepsilon(u) \triangleq \Delta_\varepsilon(\tau + u) - \Delta_\varepsilon(\tau)$. Define the unperturbed ($\alpha = 2$) denominator
+\[
+I_0^\delta(\tau) \triangleq \int_{\delta\Z} e^{-(t - \tau)^2}\,\lambda_\delta(\mathrm{d}t),
+\]
+so $I_0^0(\tau) = \sqrt{\pi}$. We first collect two elementary Poisson summation facts needed for discrete grids.
+
+\begin{lemma}[Poisson summation for discrete grids]\label{lem:poisson}
+Let $\delta \in (0, 1]$ and $d_\delta(x) \triangleq \dist(x, \delta\Z)$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item For every $x \in \R$,
+\begin{equation}\label{eq:theta-poisson}
+I_0^\delta(x) = \delta \sum_{k \in \Z} e^{-(k\delta - x)^2} = \sqrt{\pi}\left(1 + 2\sum_{m=1}^\infty e^{-\pi^2 m^2 / \delta^2}\cos\!\left(\frac{2\pi m x}{\delta}\right)\right).
+\end{equation}
+In particular, $\bigl|I_0^\delta(x) - \sqrt{\pi}\bigr| \le 4\sqrt{\pi}\,e^{-\pi^2/\delta^2}$ and $I_0^\delta(x) \ge 1$ for all $x \in \R$ and $\delta \in (0, 1]$.
+\item Let $\tau \sim \mathcal{N}(0, \sigma^2/2)$ with $\sigma^2 \in [1/2, 2]$. For every deterministic $x_0 \in \R$, the random variable $y \triangleq (\tau + x_0) \bmod \delta \in [-\delta/2, \delta/2)$ has density $\phi_{\delta, x_0}$ on $[-\delta/2, \delta/2)$ satisfying
+\begin{equation}\label{eq:wrapped-density}
+\left|\phi_{\delta, x_0}(y) - \frac{1}{\delta}\right| \le \frac{4}{\delta}\,e^{-\pi^2/(2\delta^2)} \qquad \text{for all } y \in [-\delta/2, \delta/2),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:wrapped-exp}
+\Bigl|\EE\!\left[e^{-d_\delta(\tau + x_0)^2}\right] - \sqrt{\pi}\,\cH_2^\delta\Bigr| \le 4\,e^{-\pi^2/(2\delta^2)}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Identity \eqref{eq:theta-poisson} is the standard Poisson summation formula for the Gaussian $u \mapsto e^{-(u - x)^2}$, whose Fourier transform is $\int_{\R} e^{-(u-x)^2} e^{-2\pi i \xi u}\dd u = \sqrt{\pi}\,e^{-2\pi i \xi x - \pi^2 \xi^2}$. Since $\delta \le 1$, $\sum_{m=1}^\infty e^{-\pi^2 m^2/\delta^2} \le 2 e^{-\pi^2/\delta^2} \le 2 e^{-\pi^2} < 10^{-3}$, giving both bounds.
+
+\emph{(ii)} The wrapped density is $\phi_{\delta, x_0}(y) = \sum_{m \in \Z} \frac{1}{\sqrt{\pi}\sigma} e^{-(m\delta + y - x_0)^2/\sigma^2}$. Applying Poisson summation yields
+\[
+\phi_{\delta, x_0}(y) = \frac{1}{\delta} \sum_{m \in \Z} e^{2\pi i m(y - x_0)/\delta}\,e^{-\pi^2 m^2 \sigma^2 / \delta^2}.
+\]
+Since $\sigma^2 \ge 1/2$ and $\delta \le 1$, $\sum_{m \neq 0} e^{-\pi^2 m^2 \sigma^2/\delta^2} \le 4 e^{-\pi^2/(2\delta^2)}$, proving \eqref{eq:wrapped-density}. Multiplying by $e^{-y^2} \in (0, 1]$ and integrating over $y \in [-\delta/2, \delta/2)$ yields \eqref{eq:wrapped-exp}, because $\frac{1}{\delta}\int_{-\delta/2}^{\delta/2} e^{-y^2}\dd y = \sqrt{\pi}\,\cH_2^\delta$ by Proposition~\ref{prop:DY}(iii).
+\end{proof}
+
+Next, we control the relative denominator perturbation
+\[
+\Xi_\varepsilon^\delta \triangleq \frac{I_\varepsilon^\delta - I_0^\delta(\tau)}{I_0^\delta(\tau)} = \frac{1}{I_0^\delta(\tau)} \int_{\delta\Z} e^{-(t - \tau)^2}\bigl(e^{\Upsilon_\varepsilon(t - \tau)} - 1\bigr)\,\lambda_\delta(\mathrm{d}t).
+\]
+
+\begin{lemma}[Denominator control]\label{lem:denom}
+There exists a universal constant $K > 0$ such that for all $\varepsilon \in (0, \varepsilon_1)$ and all $\delta \in [0, 1]$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item On $\cG_\varepsilon$, $|\Xi_\varepsilon^\delta| \le \frac{1}{2}$ (so $(1 + \Xi_\varepsilon^\delta)^{-1} \le 2$).
+\item $\EE\bigl[(\Xi_\varepsilon^\delta)^2\,\mathbf{1}_{\cG_\varepsilon}\bigr] \le K\,\varepsilon$.
+\item $\bigl|\EE\bigl[\Xi_\varepsilon^\delta\,\mathbf{1}_{\cG_\varepsilon}\bigr]\bigr| \le K\,\varepsilon$, and for any $\sigma(Z_\varepsilon)$-measurable bounded random variable $U$ with $|U| \le 1$, $\bigl|\EE\bigl[U\,\Xi_\varepsilon^\delta\,\mathbf{1}_{\cG_\varepsilon}\bigr]\bigr| \le K\,\varepsilon$.
+\end{enumerate}
+Moreover, for any fixed $\delta > 1$, the same statements hold for all $\varepsilon \in (0, \varepsilon_1(\delta))$ with $K$ replaced by a constant $K_\delta > 0$.
+\end{lemma}
+
+\begin{proof}
+Set $R_\varepsilon \triangleq 2\sqrt{\log(1/\varepsilon)}$ (for fixed $\delta > 1$, choose $\varepsilon_1(\delta)$ small enough that $R_\varepsilon > \delta$), and split $\Xi_\varepsilon^\delta = \Xi_{\varepsilon, \mathrm{bulk}}^\delta + \Xi_{\varepsilon, \mathrm{tail}}^\delta$ according to $|t - \tau| \le R_\varepsilon$ versus $|t - \tau| > R_\varepsilon$.
+
+\emph{Tail part:} For $|t - \tau| > R_\varepsilon$, on $\cG_\varepsilon$ Lemma~\ref{lem:localization}(ii)--(iii) implies $X_{2-\varepsilon}(t) - X_{2-\varepsilon}(\tau) \le -\frac{1}{2}(t - \tau)^2$ when $|t| \le R_{\mathrm{far}}$, and $X_{2-\varepsilon}(t) - X_{2-\varepsilon}(\tau) \le \frac{1}{2} - \frac{1}{2}|t|^{2-\varepsilon}$ when $|t| > R_{\mathrm{far}}$ (since $X_{2-\varepsilon}(\tau) \ge \tau^2 - \frac{1}{2} \ge -\frac{1}{2}$). Since $I_0^\delta(\tau) \ge 1$ for $\delta \in [0, 1]$ by Lemma~\ref{lem:poisson}(i) (and $I_0^\delta(\tau) \ge \delta e^{-\delta^2/4} > 0$ for fixed $\delta > 1$) and $\int_{|t-\tau|>R_\varepsilon} e^{-(t-\tau)^2/2}\lambda_\delta(\mathrm{d}t) \le K e^{-R_\varepsilon^2/2} = K\varepsilon^2$ (with $K_\delta$ for $\delta > 1$), we have deterministically on $\cG_\varepsilon$ that
+\begin{equation}\label{eq:tail-denom}
+|\Xi_{\varepsilon, \mathrm{tail}}^\delta| \le K\,\varepsilon^2 \qquad (\text{or } K_\delta\,\varepsilon^2 \text{ for fixed } \delta > 1).
+\end{equation}
+
+\emph{Bulk part:} For $|t - \tau| \le R_\varepsilon$, Lemma~\ref{lem:localization}(iii) gives $|\Upsilon_\varepsilon(t - \tau)| \le \frac{1}{3}$ on $\cG_\varepsilon$, so $|e^{\Upsilon_\varepsilon(t-\tau)} - 1| \le e^{1/3} - 1 < \frac{2}{5}$. Hence $|\Xi_{\varepsilon, \mathrm{bulk}}^\delta| \le \frac{2}{5}$ on $\cG_\varepsilon$, which combined with \eqref{eq:tail-denom} proves (i) for small $\varepsilon$.
+
+For (ii) and (iii), recall from Lemma~\ref{lem:band-bounds}(i) the orthogonal decomposition of $\Upsilon_\varepsilon(u) = \Delta_\varepsilon(\tau + u) - \Delta_\varepsilon(\tau)$ into a $\sigma(Z_\varepsilon)$-measurable part and an independent centered Gaussian part:
+\[
+\Upsilon_\varepsilon(u) = \mu_\varepsilon(\tau, u) + G_\varepsilon^\perp(\tau, u),
+\]
+where
+\[
+\begin{aligned}
+\mu_\varepsilon(\tau, u) &\triangleq \sqrt{2}\,\bigl(\vartheta_\varepsilon(\tau + u) - \vartheta_\varepsilon(\tau)\bigr) Z_\varepsilon + D_{\varepsilon, 1}(u), \\
+G_\varepsilon^\perp(\tau, u) &\triangleq \sqrt{2}\,\bigl(\cR_{\mathrm{IR}}^\perp(\tau + u) - \cR_{\mathrm{IR}}^\perp(\tau) + B_{>1}(\tau + u) - B_{>1}(\tau)\bigr),
+\end{aligned}
+\]
+with $B_{>1} \triangleq B_{\mathrm{mid}} + B_{\mathrm{buf}} + B_{\mathrm{UV}}$ independent of $B_{\mathrm{IR}}$. Here $G_\varepsilon^\perp(\tau, u)$ is centered Gaussian conditioned on $Z_\varepsilon$ (since both $\cR_{\mathrm{IR}}^\perp$ and $B_{>1}$ are independent of $Z_\varepsilon$). By \eqref{eq:a-lip} and Lemma~\ref{lem:drift-error},
+\begin{equation}\label{eq:h-bound}
+|\mu_\varepsilon(\tau, u)| \le K\,\varepsilon\,(1 + |\tau| + |u|)^2\log(2 + |\tau| + |u|).
+\end{equation}
+By \eqref{eq:RIR-perp} and Lemma~\ref{lem:band-bounds}(ii)--(iv) (noting $\Var(Y_{>1}(0)) = 2 C_\varepsilon \int_1^\infty \omega^{\varepsilon - 3}\dd\omega \le 2\varepsilon$),
+\begin{equation}\label{eq:Gperp-var}
+\Var\bigl(G_\varepsilon^\perp(\tau, u) \mid Z_\varepsilon\bigr) \le K\,\varepsilon\Bigl(1 + u^2\bigl(1 + \log_+(|\tau| + |u|)\bigr)\Bigr).
+\end{equation}
+Therefore, $\EE[\Upsilon_\varepsilon(u)^2 \mid Z_\varepsilon] \le K\,\varepsilon\,(1 + \tau^4 + u^4)\log^2(2 + |\tau| + |u|)$. Applying Jensen's inequality with respect to the probability measure $\nu_{\delta, \tau}(\mathrm{d}t) \triangleq I_0^\delta(\tau)^{-1} e^{-(t-\tau)^2}\lambda_\delta(\mathrm{d}t)$ and using $|e^w - 1| \le 2|w|$ for $|w| \le \frac{1}{3}$,
+\[
+\EE\bigl[(\Xi_{\varepsilon, \mathrm{bulk}}^\delta)^2\,\mathbf{1}_{\cG_\varepsilon}\bigr] \le 4\,\EE\!\left[\int_{|t-\tau| \le R_\varepsilon} \Upsilon_\varepsilon(t - \tau)^2\,\nu_{\delta, \tau}(\mathrm{d}t)\right] \le K\,\varepsilon,
+\]
+since $\int_{\delta\Z} (1 + (t-\tau)^4)\log^2(2 + |\tau| + |t-\tau|)\,\nu_{\delta, \tau}(\mathrm{d}t) \le K(1 + \tau^4\log^2(2 + |\tau|))$ uniformly in $\delta \in [0, 1]$ (and with $K_\delta$ for fixed $\delta > 1$) and $\tau$ has bounded moments of all orders. Combining with \eqref{eq:tail-denom} yields (ii).
+
+For (iii), write $e^{\Upsilon_\varepsilon} - 1 = \Upsilon_\varepsilon + (e^{\Upsilon_\varepsilon} - 1 - \Upsilon_\varepsilon)$. On $\cG_\varepsilon$, $|\Upsilon_\varepsilon(t - \tau)| \le \frac{1}{3}$, so $|e^{\Upsilon_\varepsilon} - 1 - \Upsilon_\varepsilon| \le \Upsilon_\varepsilon^2$, whose contribution to $|\EE[U\,\Xi_{\varepsilon, \mathrm{bulk}}^\delta\,\mathbf{1}_{\cG_\varepsilon}]|$ is $O(\varepsilon)$ (or $O_\delta(\varepsilon)$) by the bound just proved. For the linear part $\Upsilon_\varepsilon = \mu_\varepsilon + G_\varepsilon^\perp$, \eqref{eq:h-bound} gives $\EE[\int |\mu_\varepsilon(\tau, t-\tau)|\,\nu_{\delta,\tau}(\mathrm{d}t)] \le K\varepsilon$, while for the centered Gaussian part $G_\varepsilon^\perp$, because $U$, $\tau$, and $\nu_{\delta, \tau}$ are $\sigma(Z_\varepsilon)$-measurable, Fubini's theorem gives
+\[
+\EE\!\left[U \int_{|t-\tau| \le R_\varepsilon} G_\varepsilon^\perp(\tau, t - \tau)\,\nu_{\delta, \tau}(\mathrm{d}t)\right] = 0.
+\]
+Hence
+\[
+\begin{aligned}
+\left|\EE\!\left[U\,\mathbf{1}_{\cG_\varepsilon} \int_{|t-\tau| \le R_\varepsilon} G_\varepsilon^\perp(\tau, t - \tau)\,\nu_{\delta, \tau}(\mathrm{d}t)\right]\right| &= \left|\EE\!\left[U\,\mathbf{1}_{\cG_\varepsilon^c} \int_{|t-\tau| \le R_\varepsilon} G_\varepsilon^\perp(\tau, t - \tau)\,\nu_{\delta, \tau}(\mathrm{d}t)\right]\right|  \\
+&\le K\sqrt{\varepsilon}\,\PP(\cG_\varepsilon^c)^{1/2} = O(\varepsilon^4),
+\end{aligned}
+\]
+using Cauchy--Schwarz and Lemma~\ref{lem:localization}(i) with $N_0 = 8$. Together with \eqref{eq:tail-denom}, this proves (iii).
+\end{proof}
+
+We are now ready to prove Theorem~\ref{thm:pickands-uniform} by treating the continuous case $\delta = 0$ and then partitioning $\delta \in (0, 1]$ into three regimes (plus fixed $\delta > 1$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:pickands-uniform}]
+By Proposition~\ref{prop:DY}(i) and Lemma~\ref{lem:localization}(i) ($N_0 = 8$), uniformly over $\delta \ge 0$,
+\begin{equation}\label{eq:Q-off-G}
+\EE\bigl[Q_{2-\varepsilon}^\delta\,\mathbf{1}_{\cG_\varepsilon^c}\bigr] \le \|Q_{2-\varepsilon}^\delta\|_{L^2}\,\PP(\cG_\varepsilon^c)^{1/2} = O(\varepsilon^4).
+\end{equation}
+
+\emph{Step 1: Continuous case $\delta = 0$.} On $\cG_\varepsilon$, Lemma~\ref{lem:localization}(ii) gives $Q_{2-\varepsilon}^0 = e^{M_{\mathrm{loc}, 1}} / (\sqrt{\pi}(1 + \Xi_\varepsilon^0))$. Decompose
+\begin{equation}\label{eq:ratio-decomp}
+\frac{e^{M_{\mathrm{loc}, 1}}}{1 + \Xi_\varepsilon^0} = 1 + M_{\mathrm{loc}, 1} + \bigl(e^{M_{\mathrm{loc}, 1}} - 1 - M_{\mathrm{loc}, 1}\bigr) - \Xi_\varepsilon^0 - \bigl(e^{M_{\mathrm{loc}, 1}} - 1\bigr)\Xi_\varepsilon^0 + \frac{e^{M_{\mathrm{loc}, 1}}(\Xi_\varepsilon^0)^2}{1 + \Xi_\varepsilon^0}.
+\end{equation}
+Multiply by $\mathbf{1}_{\cG_\varepsilon}$ and take expectations:
+\begin{itemize}[leftmargin=2em]
+\item $\EE[(1 + M_{\mathrm{loc}, 1})\mathbf{1}_{\cG_\varepsilon}] = 1 + \frac{1}{4}\varepsilon\log(1/\varepsilon) + O(\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon))$ by Proposition~\ref{prop:local-max} ($c = 1$) and $\PP(\cG_\varepsilon^c) = O(\varepsilon^8)$;
+\item $\EE[|e^{M_{\mathrm{loc}, 1}} - 1 - M_{\mathrm{loc}, 1}|\mathbf{1}_{\cG_\varepsilon}] \le \EE[M_{\mathrm{loc}, 1}^2\mathbf{1}_{\cG_\varepsilon}] = O(\varepsilon^2\log^2(1/\varepsilon))$ by \eqref{eq:Mloc-Lp};
+\item $|\EE[\Xi_\varepsilon^0\,\mathbf{1}_{\cG_\varepsilon}]| = O(\varepsilon)$ by Lemma~\ref{lem:denom}(iii);
+\item $\EE[|(e^{M_{\mathrm{loc}, 1}} - 1)\Xi_\varepsilon^0|\mathbf{1}_{\cG_\varepsilon}] \le 2\|M_{\mathrm{loc}, 1}\mathbf{1}_{\cG_\varepsilon}\|_{L^2}\|\Xi_\varepsilon^0\mathbf{1}_{\cG_\varepsilon}\|_{L^2} = O(\varepsilon^{3/2}\log(1/\varepsilon))$ by \eqref{eq:Mloc-Lp} and Lemma~\ref{lem:denom}(ii);
+\item $\EE\bigl[\frac{e^{M_{\mathrm{loc}, 1}}(\Xi_\varepsilon^0)^2}{1 + \Xi_\varepsilon^0}\mathbf{1}_{\cG_\varepsilon}\bigr] \le 2 e\,\EE[(\Xi_\varepsilon^0)^2\mathbf{1}_{\cG_\varepsilon}] = O(\varepsilon)$ by Lemma~\ref{lem:denom}(i)--(ii).
+\end{itemize}
+Dividing by $\sqrt{\pi}$ and adding \eqref{eq:Q-off-G} proves \eqref{eq:pickands-uniform} for $\delta = 0$.
+
+\emph{Step 2: Fine-grid regime $0 < \delta \le \varepsilon^{1/2}(\log(1/\varepsilon))^{1/4}$.} In this regime, $\log(1/\max(\delta, \sqrt{\varepsilon})) = \frac{1}{2}\log(1/\varepsilon) + O(\log\log(1/\varepsilon))$ and $\delta^2 \le \varepsilon(\log(1/\varepsilon))^{1/2}$. Using $1 - y^2 \le e^{-y^2} \le 1$ in $\cH_2^\delta = \frac{1}{\delta\sqrt{\pi}}\int_{-\delta/2}^{\delta/2} e^{-y^2}\dd y$ (Proposition~\ref{prop:DY}(iii)), we have
+\[
+0 \le \cH_2 - \cH_2^\delta \le \frac{\delta^2}{12\sqrt{\pi}} \le \frac{1}{12\sqrt{\pi}}\,\varepsilon(\log(1/\varepsilon))^{1/2}.
+\]
+Because the supremum over $[0, T] \cap \delta\Z$ is bounded above by the supremum over $[0, T]$, we have $\cH_{2-\varepsilon}^\delta \le \cH_{2-\varepsilon}$, which gives the immediate upper bound
+\[
+\cH_{2-\varepsilon}^\delta - \cH_2^\delta \le (\cH_{2-\varepsilon} - \cH_2) + (\cH_2 - \cH_2^\delta) \le \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + K\,\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon).
+\]
+For the lower bound, on $\cG_\varepsilon$, let $k_0\delta \in \delta\Z$ be a lattice point nearest to $\tau + u_0$, where $u_0 \triangleq S_\varepsilon/\sqrt{2}$, so that $u_0^\delta \triangleq k_0\delta - \tau$ satisfies $|u_0^\delta - u_0| \le \delta/2$ and $|u_0^\delta| \le |u_0| + \delta/2 < \varrho_\varepsilon$. Then
+\[
+-(u_0^\delta)^2 + \sqrt{2}\,S_\varepsilon u_0^\delta = \frac{S_\varepsilon^2}{2} - (u_0^\delta - u_0)^2 \ge \frac{S_\varepsilon^2}{2} - \frac{\delta^2}{4},
+\]
+and as in Proposition~\ref{prop:local-max}, on $\cG_\varepsilon$ the discrete maximum $M_{\mathrm{disc}}^\delta \triangleq \max_{k \in \Z}(X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(\tau))$ satisfies
+\[
+M_{\mathrm{disc}}^\delta \ge X_{2-\varepsilon}(k_0\delta) - X_{2-\varepsilon}(\tau) \ge \frac{S_\varepsilon^2}{2} - \frac{\delta^2}{4} - \eta_\varepsilon (u_0^\delta)^2 - A_\varepsilon |u_0^\delta| - \zeta_\varepsilon.
+\]
+Using $(u_0^\delta)^2 \le S_\varepsilon^2 + \frac{1}{2}\delta^2$ and $|u_0^\delta| \le |S_\varepsilon|/\sqrt{2} + \delta/2$, we obtain $\EE[M_{\mathrm{disc}}^\delta\mathbf{1}_{\cG_\varepsilon}] \ge \frac{1}{4}\varepsilon\log(1/\varepsilon) - K\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon)$. Moreover, on $\cG_\varepsilon$ we have
+\[
+-\frac{\delta^2}{4} - \eta_\varepsilon (u_0^\delta)^2 - A_\varepsilon |u_0^\delta| - \zeta_\varepsilon \;\le\; M_{\mathrm{disc}}^\delta \;\le\; M_{\mathrm{loc}, 1},
+\]
+so $|M_{\mathrm{disc}}^\delta| \le \frac{1}{2}$ on $\cG_\varepsilon$ and $\EE[(M_{\mathrm{disc}}^\delta)^2\mathbf{1}_{\cG_\varepsilon}] \le K(\varepsilon^2\log^2(1/\varepsilon) + \delta^4) = O(\varepsilon^2\log^2(1/\varepsilon))$, whence $|e^{M_{\mathrm{disc}}^\delta} - 1 - M_{\mathrm{disc}}^\delta| \le (M_{\mathrm{disc}}^\delta)^2$. By Lemma~\ref{lem:poisson}(i), $I_0^\delta(\tau) = \sqrt{\pi}(1 + O(e^{-\pi^2/\delta^2})) = \sqrt{\pi}(1 + O(\varepsilon^4))$. Expanding $e^{M_{\mathrm{disc}}^\delta}/(I_0^\delta(\tau)(1 + \Xi_\varepsilon^\delta))$ as in \eqref{eq:ratio-decomp} and applying Lemma~\ref{lem:denom} (with $U \triangleq 1/I_0^\delta(\tau) \in [0, 1]$ in part (iii)) yields the matching lower bound, proving \eqref{eq:pickands-uniform} in Step~2.
+
+\emph{Step 3: Mesoscopic-grid regime $\varepsilon^{1/2}(\log(1/\varepsilon))^{1/4} < \delta \le (\log(1/\varepsilon))^{-4}$.}
+In this regime, $\max(\delta, \sqrt{\varepsilon}) = \delta$ and $\log(1/\delta) \in [4\log\log(1/\varepsilon), \frac{1}{2}\log(1/\varepsilon)]$. We adapt the spectral cutoff to the grid scale by setting
+\[
+\widetilde{\Lambda}_1 \triangleq \delta^{-1}\bigl(\log(1/\varepsilon)\bigr)^{-3},
+\]
+noting that $1 < \widetilde{\Lambda}_1 < \Lambda_1$ throughout Step~3 (since $\delta > \varepsilon^{1/2}(\log(1/\varepsilon))^{1/4}$ and $\delta \le (\log(1/\varepsilon))^{-4}$). Split $B_{2-\varepsilon}(t) = t Z_\varepsilon + \cR_{\mathrm{IR}}(t) + \widetilde{B}_{\mathrm{mid}}(t) + B_{>\widetilde{\Lambda}_1}(t)$, where $\widetilde{B}_{\mathrm{mid}}$ is supported on $\{1 < |\omega| \le \widetilde{\Lambda}_1\}$ and $B_{>\widetilde{\Lambda}_1}$ is supported on $\{|\omega| > \widetilde{\Lambda}_1\}$. Let $\widetilde{S}_\varepsilon \triangleq \widetilde{B}_{\mathrm{mid}}'(\tau)$, which is independent of $B_{\mathrm{IR}}$ and centered Gaussian with variance
+\begin{equation}\label{eq:sigma-mid-tilde}
+\widetilde{\sigma}_{\mathrm{mid}}^2 \triangleq \Var\bigl(\widetilde{S}_\varepsilon\bigr) = \frac{2 C_\varepsilon}{\varepsilon}\bigl(\widetilde{\Lambda}_1^\varepsilon - 1\bigr) = \varepsilon\log\!\left(\frac{1}{\delta}\right) - 3\varepsilon\log\log\!\left(\frac{1}{\varepsilon}\right) + O\bigl(\varepsilon^2\log^2(1/\delta)\bigr).
+\end{equation}
+The second and third derivatives satisfy
+\[
+\begin{aligned}
+\Var(\widetilde{B}_{\mathrm{mid}}''(0))
+ &\le \frac{2 C_\varepsilon}{2+\varepsilon}\widetilde{\Lambda}_1^{2+\varepsilon}
+ \le 2\,\frac{\varepsilon}{\delta^2}\bigl(\log(1/\varepsilon)\bigr)^{-6},\\
+\Var(\widetilde{B}_{\mathrm{mid}}'''(0))
+ &\le 2\,\frac{\varepsilon}{\delta^4}\bigl(\log(1/\varepsilon)\bigr)^{-12}.
+\end{aligned}
+\]
+Setting $\widetilde{\varrho}_\varepsilon \triangleq \delta(\log(1/\varepsilon))^{3/2}$, we have $\varrho_\varepsilon \le \widetilde{\varrho}_\varepsilon \le (\log(1/\varepsilon))^{-5/2}$ and $\widetilde{\Lambda}_1\widetilde{\varrho}_\varepsilon = (\log(1/\varepsilon))^{-3/2} \le 1$, so by Lemma~\ref{lem:dudley} applied to $\widetilde{B}_{\mathrm{mid}}''(\tau + \cdot)$ on $[-\widetilde{\varrho}_\varepsilon, \widetilde{\varrho}_\varepsilon]$,
+\[
+\widetilde{M}_2 \triangleq \sup_{|s| \le \widetilde{\varrho}_\varepsilon} |\widetilde{B}_{\mathrm{mid}}''(\tau + s)|
+\]
+satisfies $\EE[\widetilde{M}_2] \le K\frac{\sqrt{\varepsilon}}{\delta}(\log(1/\varepsilon))^{-3}$ and $\PP\bigl(\widetilde{M}_2 > \frac{\sqrt{\varepsilon}}{\delta}(\log(1/\varepsilon))^{-2}\bigr) \le 2\exp(-\kappa(\log(1/\varepsilon))^2) \ll \varepsilon^8$. Likewise, since $\widetilde{\Lambda}_1 < \Lambda_1$, $\widetilde{B}_{\mathrm{mid}}'$ satisfies the same bound as $B_{\mathrm{mid}}'$ in Lemma~\ref{lem:localization}(c), so $\PP(\sup_{|t|\le 2 R_{\mathrm{far}}} |\widetilde{B}_{\mathrm{mid}}'(t)| > \frac{1}{16}\varrho_\varepsilon) \ll \varepsilon^8$. Define $\widetilde{\cG}_\varepsilon$ to be the intersection of $\cG_\varepsilon$ with
+\[
+\left\{|\widetilde{S}_\varepsilon| \le \frac{1}{2}\varrho_\varepsilon,\; \widetilde{M}_2 \le \frac{\sqrt{\varepsilon}}{\delta}\bigl(\log(1/\varepsilon)\bigr)^{-2},\; \sup_{|t| \le 2 R_{\mathrm{far}}} |\widetilde{B}_{\mathrm{mid}}'(t)| \le \frac{1}{16}\varrho_\varepsilon\right\};
+\]
+then $\PP(\widetilde{\cG}_\varepsilon^c) = O(\varepsilon^8)$.
+
+Define the shifted vertex $\hat{\tau} \triangleq \tau + \hat{u}$, where $\hat{u} \triangleq \widetilde{S}_\varepsilon/\sqrt{2}$, let $k_0 \in \Z$ be the (almost surely unique) integer minimizing $|k\delta - \hat{\tau}|$, and set $y \triangleq \hat{\tau} - k_0\delta \in [-\delta/2, \delta/2]$ and $u_0^\delta \triangleq k_0\delta - \tau = \hat{u} - y$. Completing the square yields the exact identity
+\[
+\mathfrak{q}(k) \triangleq -(k\delta - \tau)^2 + \sqrt{2}\,\widetilde{S}_\varepsilon(k\delta - \tau) = \frac{\widetilde{S}_\varepsilon^2}{2} - (k\delta - \hat{\tau})^2, \qquad \mathfrak{q}(k_0) = \frac{\widetilde{S}_\varepsilon^2}{2} - d_\delta(\hat{\tau})^2.
+\]
+Write $X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(\tau) = \mathfrak{q}(k) + \cE_{\mathrm{disc}}(k)$, where
+\[
+\cE_{\mathrm{disc}}(k) \triangleq \widetilde{\cE}_{\mathrm{mid}}(k\delta - \tau) + \sqrt{2}\bigl(\cR_{\mathrm{IR}}(k\delta) - \cR_{\mathrm{IR}}(\tau)\bigr) + \sqrt{2}\bigl(B_{>\widetilde{\Lambda}_1}(k\delta) - B_{>\widetilde{\Lambda}_1}(\tau)\bigr) + D_{\varepsilon, 1}(k\delta - \tau),
+\]
+and $\widetilde{\cE}_{\mathrm{mid}}(u) \triangleq \sqrt{2}(\widetilde{B}_{\mathrm{mid}}(\tau + u) - \widetilde{B}_{\mathrm{mid}}(\tau) - u\widetilde{B}_{\mathrm{mid}}'(\tau))$. Then
+\begin{equation}\label{eq:Mdisc-decomp}
+M_{\mathrm{disc}}^\delta = \mathfrak{q}(k_0) + \cE_{\mathrm{disc}}(k_0) + \cE_{\mathrm{flip}}, \qquad \cE_{\mathrm{flip}} \triangleq \max_{k \in \Z} \bigl(X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(k_0\delta)\bigr) \ge 0.
+\end{equation}
+On $\widetilde{\cG}_\varepsilon$, we have $|u_0^\delta| \le \frac{1}{2}\varrho_\varepsilon + \delta/2 \le \delta(\log(1/\varepsilon))^{5/4} < \widetilde{\varrho}_\varepsilon$, and for every $k \in \Z$ with $|k\delta - \tau| \le \widetilde{\varrho}_\varepsilon$, writing $B_{>\widetilde{\Lambda}_1} = (B_{\mathrm{mid}} + B_{\mathrm{buf}} + B_{\mathrm{UV}}) - \widetilde{B}_{\mathrm{mid}}$ and applying event (c), event (d), Lemma~\ref{lem:drift-error}, and the definition of $\widetilde{\cG}_\varepsilon$ gives
+\begin{equation}\label{eq:Rk-unif}
+|\cE_{\mathrm{disc}}(k)| \le \frac{1}{\sqrt{2}}\,\widetilde{\varrho}_\varepsilon^2 \widetilde{M}_2 + \frac{\sqrt{2}}{8}\,\widetilde{\varrho}_\varepsilon\varrho_\varepsilon + 2\sqrt{2}\,M_{\mathrm{UV}} + K\varepsilon\widetilde{\varrho}_\varepsilon\log(1/\varepsilon)\log\log(1/\varepsilon) \le \bigl(\log(1/\varepsilon)\bigr)^{-2}
+\end{equation}
+for all sufficiently small $\varepsilon$, because $\widetilde{\varrho}_\varepsilon^2\widetilde{M}_2 \le \delta\sqrt{\varepsilon}\log(1/\varepsilon)$ and $\widetilde{\varrho}_\varepsilon\varrho_\varepsilon \le \sqrt{\varepsilon}/\log(1/\varepsilon)$. Moreover, for any $k \in \Z$ with $|k\delta - \tau| \ge \widetilde{\varrho}_\varepsilon \ge \varrho_\varepsilon$, if $|k\delta| \le R_{\mathrm{far}}$ then \eqref{eq:outside-window} implies $X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(\tau) \le -\frac{1}{2}\widetilde{\varrho}_\varepsilon^2$, while if $|k\delta| > R_{\mathrm{far}}$ then Lemma~\ref{lem:localization}(ii)--(iii) give $X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(\tau) \le \frac{1}{2} - \frac{1}{2}R_{\mathrm{far}}^{2-\varepsilon} \ll -\frac{1}{2}\widetilde{\varrho}_\varepsilon^2$. On the other hand, since $|u_0^\delta| \le \delta(\log(1/\varepsilon))^{5/4}$ and $\varepsilon^{1/2} < \delta(\log(1/\varepsilon))^{-1/4}$,
+\[
+\begin{aligned}
+|\cE_{\mathrm{disc}}(k_0)|
+&\le \frac{1}{\sqrt{2}}\,(u_0^\delta)^2\widetilde{M}_2 + \frac{\sqrt{2}}{8}\,|u_0^\delta|\varrho_\varepsilon + 2\sqrt{2}\,M_{\mathrm{UV}} + K\varepsilon|u_0^\delta|\log(1/\varepsilon)\log\log(1/\varepsilon) \\
+&\le K\,\delta^2\bigl(\log(1/\varepsilon)\bigr)^{5/2},
+\end{aligned}
+\]
+so $X_{2-\varepsilon}(k_0\delta) - X_{2-\varepsilon}(\tau) = \mathfrak{q}(k_0) + \cE_{\mathrm{disc}}(k_0) \ge -\frac{\delta^2}{4} - K\delta^2(\log(1/\varepsilon))^{5/2} > -\frac{1}{2}\delta^2(\log(1/\varepsilon))^3 = -\frac{1}{2}\widetilde{\varrho}_\varepsilon^2$ for all small $\varepsilon$. Hence $X_{2-\varepsilon}(k\delta) < X_{2-\varepsilon}(k_0\delta)$ for all $|k\delta - \tau| \ge \widetilde{\varrho}_\varepsilon$, so the maximum in $\cE_{\mathrm{flip}}$ is attained within $|k\delta - \tau| < \widetilde{\varrho}_\varepsilon$ (hence $|k - k_0|\delta < 2\widetilde{\varrho}_\varepsilon$), where \eqref{eq:Rk-unif} and $\mathfrak{q}(k) \le \mathfrak{q}(k_0)$ give
+\begin{equation}\label{eq:Eflip-det}
+0 \le \cE_{\mathrm{flip}} \le \max_{|k\delta - \tau| \le \widetilde{\varrho}_\varepsilon} \bigl(\cE_{\mathrm{disc}}(k) - \cE_{\mathrm{disc}}(k_0)\bigr) \le 2\bigl(\log(1/\varepsilon)\bigr)^{-2} \qquad \text{on } \widetilde{\cG}_\varepsilon.
+\end{equation}
+
+We now evaluate the four components of $\EE[Q_{2-\varepsilon}^\delta\mathbf{1}_{\widetilde{\cG}_\varepsilon}]$:
+
+\begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
+\item \emph{Main term $e^{\mathfrak{q}(k_0)} / I_0^\delta(\tau)$:} By Lemma~\ref{lem:poisson}(i), $I_0^\delta(\tau) = \sqrt{\pi}(1 + O(e^{-\pi^2/\delta^2})) = \sqrt{\pi}(1 + O(\varepsilon^8))$ uniformly in $\tau$ since $\delta \le (\log(1/\varepsilon))^{-4}$. Because $\tau$ and $\widetilde{S}_\varepsilon$ are independent, Lemma~\ref{lem:poisson}(ii) conditioned on $\widetilde{S}_\varepsilon$ gives
+\[
+\EE\!\left[e^{\widetilde{S}_\varepsilon^2 / 2}\,e^{-d_\delta(\tau + \widetilde{S}_\varepsilon/\sqrt{2})^2}\,\ind{|\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}\right] = \sqrt{\pi}\,\cH_2^\delta\,\EE\!\left[e^{\widetilde{S}_\varepsilon^2/2}\,\ind{|\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}\right] + O(\varepsilon^8).
+\]
+By \eqref{eq:sigma-mid-tilde}, $\EE[e^{\widetilde{S}_\varepsilon^2/2}\ind{|\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}] = 1 + \frac{1}{2}\widetilde{\sigma}_{\mathrm{mid}}^2 + O(\widetilde{\sigma}_{\mathrm{mid}}^4) = 1 + \frac{1}{2}\varepsilon\log(1/\delta) + O(\varepsilon\log\log(1/\varepsilon))$. Since $\cH_2^\delta = \frac{1}{\sqrt{\pi}} + O(\delta^2) = \frac{1}{\sqrt{\pi}}(1 + O((\log(1/\varepsilon))^{-8}))$, dividing by $\sqrt{\pi}$ gives
+\[
+\EE\!\left[\frac{e^{\mathfrak{q}(k_0)}}{I_0^\delta(\tau)}\,\mathbf{1}_{\widetilde{\cG}_\varepsilon}\right] = \cH_2^\delta + \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\delta}\right) + O\bigl(\varepsilon\log\log(1/\varepsilon)\bigr).
+\]
+
+\item \emph{Residual $\cE_{\mathrm{disc}}(k_0)$ at $k_0$:} We bound the $L^2$ norm of each of the four summands of $\cE_{\mathrm{disc}}(k_0)$ on $\widetilde{\cG}_\varepsilon$ (using $|u_0^\delta| \le |\widetilde{S}_\varepsilon|/\sqrt{2} + \delta/2$):
+\begin{itemize}[leftmargin=1.5em]
+\item By Taylor's theorem, $|\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)| \le \frac{1}{\sqrt{2}}\,(u_0^\delta)^2\,\widetilde{M}_2$. On $\widetilde{\cG}_\varepsilon$, $\widetilde{M}_2^2 \le \frac{\varepsilon}{\delta^2}(\log(1/\varepsilon))^{-4}$, while $\EE[(u_0^\delta)^4] \le K(\varepsilon^2\log^2(1/\varepsilon) + \delta^4)$, so $\EE[\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)^2\mathbf{1}_{\widetilde{\cG}_\varepsilon}] \le K(\varepsilon^3\delta^{-2}(\log(1/\varepsilon))^{-2} + \varepsilon\delta^2(\log(1/\varepsilon))^{-4}) \le K\varepsilon(\log(1/\varepsilon))^{-12} = o(\varepsilon)$.
+\item $B_{>\widetilde{\Lambda}_1}(k_0\delta) - B_{>\widetilde{\Lambda}_1}(\tau)$ is independent of $(\tau, \widetilde{S}_\varepsilon)$ (and hence of $k_0\delta$), with conditional mean $0$ and variance at most $4\Var(Y_{>\widetilde{\Lambda}_1}(0)) \le 8\varepsilon\widetilde{\Lambda}_1^{-2} = 8\varepsilon\delta^2(\log(1/\varepsilon))^6 \le 8\varepsilon(\log(1/\varepsilon))^{-2}$.
+\item $\cR_{\mathrm{IR}}(k_0\delta) - \cR_{\mathrm{IR}}(\tau) = (\vartheta_\varepsilon(k_0\delta) - \vartheta_\varepsilon(\tau))Z_\varepsilon + (\cR_{\mathrm{IR}}^\perp(k_0\delta) - \cR_{\mathrm{IR}}^\perp(\tau))$, where the process $\cR_{\mathrm{IR}}^\perp$ is independent of $(\tau,\widetilde{S}_\varepsilon)$, so the increment at these random arguments has conditional mean $0$ and variance $\le K\varepsilon (u_0^\delta)^2(1 + \log_+(|\tau| + |u_0^\delta|))$ by \eqref{eq:RIR-perp}, while $|(\vartheta_\varepsilon(k_0\delta) - \vartheta_\varepsilon(\tau))Z_\varepsilon| \le K\varepsilon|u_0^\delta||\tau|(1 + \log_+(|\tau| + |u_0^\delta|))$ by \eqref{eq:a-lip}.
+\item $|D_{\varepsilon, 1}(u_0^\delta)| \le K\varepsilon|u_0^\delta|(1 + (|\tau| + |u_0^\delta|)\log(2 + |\tau| + |u_0^\delta|))$ by Lemma~\ref{lem:drift-error}.
+\end{itemize}
+Summing these gives $\EE[\cE_{\mathrm{disc}}(k_0)^2\mathbf{1}_{\widetilde{\cG}_\varepsilon}] \le K\varepsilon(\log(1/\varepsilon))^{-2} = o(\varepsilon)$, so $\EE[|e^{\cE_{\mathrm{disc}}(k_0)} - 1 - \cE_{\mathrm{disc}}(k_0)|\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = o(\varepsilon)$, and all terms of $\EE[e^{\mathfrak{q}(k_0)}\cE_{\mathrm{disc}}(k_0)\mathbf{1}_{\widetilde{\cG}_\varepsilon}]$ except $\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)$ have expectation $O(\varepsilon)$ (the zero-mean pieces restricted to $\widetilde{\cG}_\varepsilon^c$ contribute $O(\varepsilon^4)$).
+
+For the remaining piece $\EE[e^{\mathfrak{q}(k_0)}\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)\mathbf{1}_{\widetilde{\cG}_\varepsilon}]$, condition on $(\tau, \widetilde{S}_\varepsilon)$ (which fixes $u_0^\delta$, $y$, and $\mathfrak{q}(k_0)$). Since $(\widetilde{\cE}_{\mathrm{mid}}(u), \widetilde{S}_\varepsilon)$ is jointly centered Gaussian independent of $\tau$,
+\[
+\EE\bigl[\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta) \mid \tau, \widetilde{S}_\varepsilon\bigr] = \chi_\varepsilon(u_0^\delta)\,\widetilde{S}_\varepsilon, \qquad
+\chi_\varepsilon(u) \triangleq \frac{2\sqrt{2}\,C_\varepsilon}{\widetilde{\sigma}_{\mathrm{mid}}^2} \int_1^{\widetilde{\Lambda}_1} \frac{\sin(\omega u) - \omega u}{\omega^{2-\varepsilon}}\dd\omega.
+\]
+Observe that $\chi_\varepsilon$ is an odd $C^\infty$ function satisfying $|\chi_\varepsilon(u)| \le K\frac{|u|^3 \widetilde{\Lambda}_1^2}{\log(1/\delta)}$ and $|\chi_\varepsilon'''(u)| = \frac{2\sqrt{2}C_\varepsilon}{\widetilde{\sigma}_{\mathrm{mid}}^2}\bigl|\int_1^{\widetilde{\Lambda}_1}\omega^{1+\varepsilon}\cos(\omega u)\dd\omega\bigr| \le K\frac{\widetilde{\Lambda}_1^2}{\log(1/\delta)}$ for all $u \in \R$. Since $u_0^\delta = \hat{u} - y$ and both $\chi_\varepsilon$ and $\chi_\varepsilon''$ are odd, Taylor's formula around $\hat{u}$ gives
+\[
+\begin{aligned}
+\bigl|\chi_\varepsilon(\hat{u} - y) + \chi_\varepsilon(\hat{u} + y)\bigr| &= \left|2\chi_\varepsilon(\hat{u}) + \int_0^y (y - r)\bigl(\chi_\varepsilon''(\hat{u} + r) + \chi_\varepsilon''(\hat{u} - r)\bigr)\dd r\right|  \\
+&\le 2|\chi_\varepsilon(\hat{u})| + y^2 |\hat{u}|\sup_{v \in \R} |\chi_\varepsilon'''(v)|,
+\end{aligned}
+\]
+because $\chi_\varepsilon''(\hat{u} + r) + \chi_\varepsilon''(\hat{u} - r) = \chi_\varepsilon''(\hat{u} + r) - \chi_\varepsilon''(r - \hat{u})$ has magnitude at most $2|\hat{u}|\sup|\chi_\varepsilon'''|$. By \eqref{eq:wrapped-density}, conditioned on $\widetilde{S}_\varepsilon$ the density of $y$ on $[-\delta/2, \delta/2)$ is even up to $O(\delta^{-1} e^{-\pi^2/(2\delta^2)}) = O(\varepsilon^8)$. Pairing $y$ with $-y$ (noting $e^{-y^2}$ is even) therefore gives
+\begin{align*}
+\Bigl|\EE\!\left[e^{\widetilde{S}_\varepsilon^2/2 - y^2}\chi_\varepsilon(\hat{u} - y)\widetilde{S}_\varepsilon\,\ind{|\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}\right]\Bigr|
+&\le \frac{K\widetilde{\Lambda}_1^2}{\log(1/\delta)}
+      \EE\!\left[\widetilde{S}_\varepsilon^4+\delta^2\widetilde{S}_\varepsilon^2\right]
+      +O(\varepsilon^7)\\
+&\le K\!\left(
+       \frac{\varepsilon^2}{\delta^2(\log(1/\varepsilon))^4}
+       +\frac{\varepsilon}{(\log(1/\varepsilon))^6}\right)\\
+&= O\bigl(\varepsilon(\log(1/\varepsilon))^{-9/2}\bigr).
+\end{align*}
+Since removing $\widetilde{\cG}_\varepsilon^c$ costs $O(\varepsilon^4)$ and replacing $I_0^\delta(\tau)^{-1}$ by $\pi^{-1/2}$ costs $O(\varepsilon^8)$ by Lemma~\ref{lem:poisson}(i), we conclude that $|\EE[I_0^\delta(\tau)^{-1}e^{\mathfrak{q}(k_0)}(e^{\cE_{\mathrm{disc}}(k_0)} - 1)\mathbf{1}_{\widetilde{\cG}_\varepsilon}]| = O(\varepsilon)$.
+
+\item \emph{Grid-flipping excess $\cE_{\mathrm{flip}}$:} Writing $k = k_0 + m$ ($m \in \Z \setminus \{0\}$) and $\mathfrak{d}_m \triangleq m^2\delta^2 - 2 m\delta y$, we have $(k\delta - \hat{\tau})^2 - (k_0\delta - \hat{\tau})^2 = \mathfrak{d}_m$, and since the maximum in $\cE_{\mathrm{flip}}$ is attained on $|u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon$ on $\widetilde{\cG}_\varepsilon$,
+\begin{equation}\label{eq:Eflip-sum}
+0 \le \cE_{\mathrm{flip}} \le \sum_{0 < |m| \le 2\widetilde{\varrho}_\varepsilon/\delta} \ind{|u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon}\,\Bigl(\cE_{\mathrm{disc}}(k_0 + m) - \cE_{\mathrm{disc}}(k_0) - \mathfrak{d}_m\Bigr)_+.
+\end{equation}
+Decompose $\cE_{\mathrm{disc}}(k_0 + m) - \cE_{\mathrm{disc}}(k_0) = \cJ_m^{(1)} + \cJ_m^{(2)} + \cJ_m^{(3)} + \cJ_m^{(4)}$ into the increments of $\sqrt{2}\,B_{>\widetilde{\Lambda}_1}$, $\sqrt{2}\,\cR_{\mathrm{IR}}^\perp$, $\widetilde{\cE}_{\mathrm{mid}}$, and the remaining mean/drift piece $\sqrt{2}(\vartheta_\varepsilon((k_0+m)\delta) - \vartheta_\varepsilon(k_0\delta))Z_\varepsilon + (D_{\varepsilon, 1}(u_0^\delta + m\delta) - D_{\varepsilon, 1}(u_0^\delta))$. Using $(x_1 + x_2 + x_3 + x_4 - \mathfrak{d}_m)_+ \le \sum_{j=1}^4 (x_j - \mathfrak{d}_m/4)_+$, we bound each of the four pieces in \eqref{eq:Eflip-sum} separately:
+\begin{itemize}[leftmargin=1.5em]
+\item For $\cJ_m^{(1)} = \sqrt{2}(B_{>\widetilde{\Lambda}_1}((k_0+m)\delta) - B_{>\widetilde{\Lambda}_1}(k_0\delta))$, we drop the indicator $\ind{|u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon} \le 1$. Conditioned on $(\tau, \widetilde{S}_\varepsilon)$, $\cJ_m^{(1)}$ is centered Gaussian with variance
+\[
+\sigma_{1, m}^2 \triangleq 8 C_\varepsilon \int_{\widetilde{\Lambda}_1}^\infty \frac{1 - \cos(\omega m\delta)}{\omega^{3-\varepsilon}}\dd\omega.
+\]
+Splitting the integral at $1/\delta > \widetilde{\Lambda}_1$ and using $1 - \cos(\omega m\delta) \le \frac{1}{2}\omega^2 m^2\delta^2$ on $[\widetilde{\Lambda}_1, 1/\delta]$ gives
+\begin{equation}\label{eq:sigma1m}
+\sigma_{1, m}^2 \le 4 C_\varepsilon m^2\delta^2\,\frac{\delta^{-\varepsilon} - \widetilde{\Lambda}_1^\varepsilon}{\varepsilon} + \frac{16 C_\varepsilon}{2 - \varepsilon}\delta^{2-\varepsilon} \le K_6\,\varepsilon\,m^2\delta^2\log\log(1/\varepsilon)
+\end{equation}
+for all $m \neq 0$, because $\delta^{-\varepsilon} - \widetilde{\Lambda}_1^\varepsilon = \delta^{-\varepsilon}(1 - (\log(1/\varepsilon))^{-3\varepsilon}) \le 6\varepsilon\log\log(1/\varepsilon)$.
+\begin{itemize}[leftmargin=1.2em]
+\item When $m = \pm 1$: $\mathfrak{d}_{\pm 1} = \delta(\delta \mp 2y) \ge 0$. Integrating against the density $\phi_{\delta, \hat{u}}(y) \le \frac{2}{\delta}$ (Lemma~\ref{lem:poisson}(ii)) and substituting $v = \frac{1}{4}\delta(\delta \mp 2y) \in [0, \delta^2/2]$ gives
+\[
+\begin{aligned}
+\EE\!\left[\left(\cJ_{\pm 1}^{(1)} - \frac{1}{4}\delta(\delta \mp 2y)\right)_+\right] &\le \frac{2}{\delta}\cdot\frac{2}{\delta} \int_0^\infty \EE\bigl[(\cJ_{\pm 1}^{(1)} - v)_+\bigr]\dd v  \\
+&= \frac{2\,\EE[(\cJ_{\pm 1}^{(1)})_+^2]}{\delta^2} = \frac{\sigma_{1, 1}^2}{\delta^2} \le K_6\,\varepsilon\log\log(1/\varepsilon).
+\end{aligned}
+\]
+\item When $|m| \ge 2$: $\mathfrak{d}_m/4 \ge \frac{1}{8} m^2\delta^2$. For any centered Gaussian $G \sim \mathcal{N}(0, \sigma^2)$ and any $v > 0$, setting $x \triangleq v/\sigma > 0$, integration by parts yields $\phi(x) - x\bar{\Phi}(x) = x\int_x^\infty z^{-2}\phi(z)\dd z \le x\int_x^\infty x^{-3}z\phi(z)\dd z = x^{-2}\phi(x)$; combining this with the trivial bound $\phi(x) - x\bar{\Phi}(x) \le \phi(x)$ gives $\phi(x) - x\bar{\Phi}(x) \le \min(1, x^{-2})\phi(x) \le x^{-1}\phi(x)$ for all $x > 0$, and hence
+\begin{equation}\label{eq:gauss-excess}
+\EE\bigl[(G - v)_+\bigr] = \sigma\bigl(\phi(x) - x\bar{\Phi}(x)\bigr) \le \frac{\sigma^2}{v}\,\phi(v/\sigma).
+\end{equation}
+Applying \eqref{eq:gauss-excess} with $v = \mathfrak{d}_m/4 \ge \frac{1}{8}m^2\delta^2$ and \eqref{eq:sigma1m} cancels $m^2\delta^2$ in the prefactor:
+\[
+\begin{aligned}
+\frac{\sigma_{1, m}^2}{\mathfrak{d}_m/4} &\le 8 K_6\,\varepsilon\log\log(1/\varepsilon), \\
+\frac{(\mathfrak{d}_m/4)^2}{2\sigma_{1, m}^2} &\ge \frac{m^2\delta^2}{128 K_6\,\varepsilon\log\log(1/\varepsilon)} \ge \frac{m^2 (\log(1/\varepsilon))^{1/2}}{128 K_6\log\log(1/\varepsilon)},
+\end{aligned}
+\]
+where the last inequality uses $\delta > \varepsilon^{1/2}(\log(1/\varepsilon))^{1/4}$. Summing over $|m| \ge 2$ gives $O(\varepsilon\log\log(1/\varepsilon)\exp(-\kappa_{11}(\log(1/\varepsilon))^{1/2}/\log\log(1/\varepsilon))) = o(\varepsilon)$.
+\end{itemize}
+\item For $\cJ_m^{(2)} = \sqrt{2}(\cR_{\mathrm{IR}}^\perp((k_0+m)\delta) - \cR_{\mathrm{IR}}^\perp(k_0\delta))$, bound $\mathbf{1}_{\widetilde{\cG}_\varepsilon} \le \ind{|\tau| \le L_\varepsilon,\, |\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}$, which is $\sigma(\tau, \widetilde{S}_\varepsilon)$-measurable. Conditioned on $(\tau, \widetilde{S}_\varepsilon)$, on the event $\{|\tau| \le L_\varepsilon,\, |\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2,\, |u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon\}$, we have $\max(|k_0\delta|, |(k_0+m)\delta|) \le 2 L_\varepsilon$, so $\cJ_m^{(2)}$ is centered Gaussian with conditional variance at most $\bar{\sigma}_{2, m}^2 \triangleq K\varepsilon m^2\delta^2\log\log(1/\varepsilon)$ by \eqref{eq:RIR-perp}. Since $\sigma \mapsto \EE[(\mathcal{N}(0, \sigma^2) - v)_+]$ is increasing in $\sigma > 0$, we upper-bound the conditional expectation by that of an independent $\mathcal{N}(0, \bar{\sigma}_{2, m}^2)$ variable, drop the indicator $\le 1$, and repeat the calculation for $\cJ_m^{(1)}$ verbatim to obtain $O(\varepsilon\log\log(1/\varepsilon))$ for $m = \pm 1$ and $o(\varepsilon)$ for $|m| \ge 2$.
+\item For $\cJ_m^{(3)} = \widetilde{\cE}_{\mathrm{mid}}(u_0^\delta + m\delta) - \widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)$, on $\widetilde{\cG}_\varepsilon \cap \{|u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon\}$ both $u_0^\delta$ and $u_0^\delta + m\delta$ lie in $(-\widetilde{\varrho}_\varepsilon, \widetilde{\varrho}_\varepsilon)$, so every $r$ between them satisfies $|r| < \widetilde{\varrho}_\varepsilon$. Hence Taylor's theorem gives
+\[
+|\cJ_m^{(3)}| = \sqrt{2}\left|\int_{u_0^\delta}^{u_0^\delta + m\delta} \bigl(\widetilde{B}_{\mathrm{mid}}'(\tau + r) - \widetilde{B}_{\mathrm{mid}}'(\tau)\bigr)\dd r\right| \le \sqrt{2}\,|m|\delta\bigl(|u_0^\delta| + |m|\delta\bigr)\widetilde{M}_2.
+\]
+Using $\widetilde{M}_2 \le \frac{\sqrt{\varepsilon}}{\delta}(\log(1/\varepsilon))^{-2}$ and $|u_0^\delta| \le |\widetilde{S}_\varepsilon|/\sqrt{2} + \delta/2$:
+\begin{itemize}[leftmargin=1.2em]
+\item When $|m| \ge 2$:
+\[
+|\cJ_m^{(3)}| \le K |m|\varepsilon^{1/2}\bigl(|\widetilde{S}_\varepsilon| + |m|\delta\bigr)\bigl(\log(1/\varepsilon)\bigr)^{-2}.
+\]
+Since $|\widetilde{S}_\varepsilon| \le \varepsilon^{1/2}(\log(1/\varepsilon))^{3/2}$ and $\delta > \varepsilon^{1/2}(\log(1/\varepsilon))^{1/4}$, we have $|\cJ_m^{(3)}| / (m^2\delta^2) \le K(\log(1/\varepsilon))^{-1} \to 0$, so $(\cJ_m^{(3)} - \mathfrak{d}_m/4)_+ = 0$ identically on $\widetilde{\cG}_\varepsilon$ for small $\varepsilon$.
+\item When $m = \pm 1$: $|\cJ_{\pm 1}^{(3)}| \le \bar{\cJ}_1^{(3)} \triangleq K\sqrt{\varepsilon}(|\widetilde{S}_\varepsilon| + \delta)(\log(1/\varepsilon))^{-2}$. Integrating $(\bar{\cJ}_1^{(3)} - \frac{1}{4}\delta(\delta \mp 2y))_+$ over $y$ with density $\le 2/\delta$ gives at most $\frac{4(\bar{\cJ}_1^{(3)})^2}{\delta^2} \le K'\varepsilon(\widetilde{S}_\varepsilon^2/\delta^2 + 1)(\log(1/\varepsilon))^{-4}$, whose expectation is $O(\varepsilon(\log(1/\varepsilon))^{-7/2}) = o(\varepsilon)$.
+\end{itemize}
+\item For $\cJ_m^{(4)}$, on $\widetilde{\cG}_\varepsilon \cap \{|u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon\}$, Lemma~\ref{lem:drift-error} and \eqref{eq:a-lip} give $|\cJ_m^{(4)}| \le K\varepsilon |m|\delta\log(1/\varepsilon)$, which is strictly less than $\mathfrak{d}_m/4 \ge \frac{1}{8}m^2\delta^2$ for $|m| \ge 2$ (ratio $O(\varepsilon^{1/2}(\log(1/\varepsilon))^{3/4}) \to 0$), and for $m = \pm 1$ integrates over $y$ to $O(\varepsilon^2\log^2(1/\varepsilon)) = o(\varepsilon)$.
+\end{itemize}
+Combining all four pieces yields $\EE[\cE_{\mathrm{flip}}\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = O(\varepsilon\log\log(1/\varepsilon))$. By \eqref{eq:Eflip-det}, $0 \le e^{\cE_{\mathrm{flip}}} - 1 \le 2 \cE_{\mathrm{flip}}$ and $\EE[\cE_{\mathrm{flip}}^2\mathbf{1}_{\widetilde{\cG}_\varepsilon}] \le 2(\log(1/\varepsilon))^{-2} \EE[\cE_{\mathrm{flip}}\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = O(\varepsilon(\log(1/\varepsilon))^{-2}\log\log(1/\varepsilon))$, so $\EE[I_0^\delta(\tau)^{-1} e^{\mathfrak{q}(k_0) + \cE_{\mathrm{disc}}(k_0)}(e^{\cE_{\mathrm{flip}}} - 1)\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = O(\varepsilon\log\log(1/\varepsilon))$.
+
+\item \emph{Denominator perturbation $\Xi_\varepsilon^\delta$:} Writing
+\[
+Q_{2-\varepsilon}^\delta = \frac{e^{M_{\mathrm{disc}}^\delta}}{I_0^\delta(\tau)} - \frac{e^{M_{\mathrm{disc}}^\delta}\,\Xi_\varepsilon^\delta}{I_0^\delta(\tau)} + \frac{e^{M_{\mathrm{disc}}^\delta}(\Xi_\varepsilon^\delta)^2}{I_0^\delta(\tau)(1 + \Xi_\varepsilon^\delta)},
+\]
+the third term has expectation $O(\varepsilon)$ on $\widetilde{\cG}_\varepsilon$ by Lemma~\ref{lem:denom}(i)--(ii). For the second term, decompose the numerator around the $\sigma(Z_\varepsilon)$-measurable factor $e^{-d_\delta(\tau)^2}$:
+\[
+e^{M_{\mathrm{disc}}^\delta} = e^{-d_\delta(\tau)^2} + \bigl(e^{-d_\delta(\hat{\tau})^2} - e^{-d_\delta(\tau)^2}\bigr) + e^{-d_\delta(\hat{\tau})^2}\bigl(e^{\widetilde{S}_\varepsilon^2/2 + \cE_{\mathrm{disc}}(k_0) + \cE_{\mathrm{flip}}} - 1\bigr).
+\]
+We bound the expectation of each of these three pieces multiplied by $\Xi_\varepsilon^\delta / I_0^\delta(\tau)$ on $\widetilde{\cG}_\varepsilon$:
+\begin{itemize}[leftmargin=1.5em]
+\item The first piece has $U \triangleq e^{-d_\delta(\tau)^2}/I_0^\delta(\tau) \in [0, 1]$ $\sigma(Z_\varepsilon)$-measurable, so $|\EE[U\,\Xi_\varepsilon^\delta\,\mathbf{1}_{\cG_\varepsilon}]| \le K\varepsilon$ by Lemma~\ref{lem:denom}(iii); since $\widetilde{\cG}_\varepsilon \subset \cG_\varepsilon$, $|U\Xi_\varepsilon^\delta| \le \frac{1}{2}$ on $\cG_\varepsilon$, and $\PP(\widetilde{\cG}_\varepsilon^c) = O(\varepsilon^8)$, we also obtain $|\EE[U\,\Xi_\varepsilon^\delta\,\mathbf{1}_{\widetilde{\cG}_\varepsilon}]| \le K\varepsilon + O(\varepsilon^8)$.
+\item For the second piece, $x \mapsto e^{-d_\delta(x)^2}$ is Lipschitz on $\R$ with Lipschitz constant at most $\delta$ (since $|\frac{\mathrm{d}}{\mathrm{d}x}e^{-x^2}| = 2|x|e^{-x^2} \le \delta$ on $[-\delta/2, \delta/2]$), so $|e^{-d_\delta(\hat{\tau})^2} - e^{-d_\delta(\tau)^2}| \le \delta|\hat{\tau} - \tau| = \frac{\delta}{\sqrt{2}}|\widetilde{S}_\varepsilon|$. By Cauchy--Schwarz and Lemma~\ref{lem:denom}(ii),
+\[
+\EE\bigl[\bigl|e^{-d_\delta(\hat{\tau})^2} - e^{-d_\delta(\tau)^2}\bigr|\,|\Xi_\varepsilon^\delta|\,\mathbf{1}_{\widetilde{\cG}_\varepsilon}\bigr] \le K\,\delta\sqrt{\varepsilon\log(1/\delta)}\cdot\sqrt{\varepsilon} = K\,\varepsilon\,\delta\sqrt{\log(1/\delta)} = o(\varepsilon).
+\]
+\item For the third piece, on $\widetilde{\cG}_\varepsilon$ we have $|e^{\widetilde{S}_\varepsilon^2/2 + \cE_{\mathrm{disc}}(k_0) + \cE_{\mathrm{flip}}} - 1| \le K(\widetilde{S}_\varepsilon^2 + |\cE_{\mathrm{disc}}(k_0)| + \cE_{\mathrm{flip}})$, whose $L^2$ norm on $\widetilde{\cG}_\varepsilon$ is $O(\varepsilon\log(1/\varepsilon) + \sqrt{\varepsilon}(\log(1/\varepsilon))^{-1}\sqrt{\log\log(1/\varepsilon)}) = O(\sqrt{\varepsilon}(\log(1/\varepsilon))^{-1}\sqrt{\log\log(1/\varepsilon)})$ by (2) and (3). Multiplying by $\|\Xi_\varepsilon^\delta\mathbf{1}_{\widetilde{\cG}_\varepsilon}\|_{L^2} \le K\sqrt{\varepsilon}$ yields $O(\varepsilon(\log(1/\varepsilon))^{-1}\sqrt{\log\log(1/\varepsilon)}) = o(\varepsilon)$.
+\end{itemize}
+\end{enumerate}
+By Proposition~\ref{prop:DY}(i) and Cauchy--Schwarz, $\EE[Q_{2-\varepsilon}^\delta\,\mathbf{1}_{\widetilde{\cG}_\varepsilon^c}] \le \|Q_{2-\varepsilon}^\delta\|_{L^2}\,\PP(\widetilde{\cG}_\varepsilon^c)^{1/2} = O(\varepsilon^4)$. Combining this with (1)--(4) proves \eqref{eq:pickands-uniform} throughout Step~3 (with the sharper remainder $O(\varepsilon\log\log(1/\varepsilon))$).
+
+\emph{Step 4: Coarse regime $(\log(1/\varepsilon))^{-4} < \delta \le 1$ and fixed $\delta > 0$.}
+Fix any $\delta > 0$ (either in $((\log(1/\varepsilon))^{-4}, 1]$ or held constant as $\varepsilon \downarrow 0$). We omit the mesoscopic band and split $B_{2-\varepsilon}(t) = t Z_\varepsilon + \cR_{\mathrm{IR}}(t) + B_{>1}(t)$, where $B_{>1}$ is supported on $\{|\omega| > 1\}$ and independent of $B_{\mathrm{IR}}$. Let $k_0 \in \Z$ minimize $|k\delta - \tau|$, so $X_{2-\varepsilon}(k_0\delta) - X_{2-\varepsilon}(\tau) = -d_\delta(\tau)^2 + \Upsilon_\varepsilon(k_0\delta - \tau)$ and
+\[
+M_{\mathrm{disc}}^\delta = -d_\delta(\tau)^2 + \Upsilon_\varepsilon(k_0\delta - \tau) + \cE_{\mathrm{flip}}^{(0)}, \qquad \cE_{\mathrm{flip}}^{(0)} \triangleq \max_{k \in \Z}\bigl(X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(k_0\delta)\bigr) \ge 0.
+\]
+Let $\bar{Q}_2^\delta(\tau) \triangleq e^{-d_\delta(\tau)^2} / I_0^\delta(\tau)$. Because $I_0^\delta(x) \ge \delta e^{-d_\delta(x)^2}$ for every $\delta > 0$ and $I_0^\delta(x) \ge 1$ for $\delta \in (0, 1]$ by Lemma~\ref{lem:poisson}(i), we have $0 \le \bar{Q}_2^\delta(x) \le \min(1, \delta^{-1}) \le 1$ for all $x \in \R$ and all $\delta > 0$. By Proposition~\ref{prop:DY}(iii), when $\tau_0 \sim \mathcal{N}(0, 1/2)$ we have $\EE[\bar{Q}_2^\delta(\tau_0)] = \cH_2^\delta$. Since $\tau \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2/2)$ with $|\sigma_{Z,\varepsilon}^2 - 1| = O(\varepsilon)$, the total variation distance between $\tau$ and $\tau_0$ is $O(\varepsilon)$, whence
+\[
+\bigl|\EE[\bar{Q}_2^\delta(\tau)] - \cH_2^\delta\bigr| \le \|\bar{Q}_2^\delta\|_\infty\,O(\varepsilon) \le \min(1, \delta^{-1})\,O(\varepsilon) = O(\varepsilon).
+\]
+Set $\mathcal{A}_\varepsilon^\delta \triangleq \Upsilon_\varepsilon(k_0\delta - \tau) + \cE_{\mathrm{flip}}^{(0)}$. On $\cG_\varepsilon$ we have
+\[
+\begin{aligned}
+Q_{2-\varepsilon}^\delta - \bar{Q}_2^\delta(\tau)
+&= \bar{Q}_2^\delta(\tau)\bigl(e^{\mathcal{A}_\varepsilon^\delta} - 1 - \Xi_\varepsilon^\delta\bigr)\\
+&\quad - \bar{Q}_2^\delta(\tau)\bigl(e^{\mathcal{A}_\varepsilon^\delta} - 1\bigr)\Xi_\varepsilon^\delta
+      + \frac{\bar{Q}_2^\delta(\tau)e^{\mathcal{A}_\varepsilon^\delta}(\Xi_\varepsilon^\delta)^2}{1 + \Xi_\varepsilon^\delta}.
+\end{aligned}
+\]
+Take $\varepsilon$ small enough that $R_\varepsilon > \delta$ (which holds uniformly for $\delta \le 1$, and for $\varepsilon \in (0, \varepsilon_0(\delta))$ when $\delta > 1$ is fixed). On $\cG_\varepsilon$, by definition of $k_0$ we have $-(k\delta - \tau)^2 + (k_0\delta - \tau)^2 \le 0$ for all $k \in \Z$, while grid points with $|k\delta - \tau| > R_\varepsilon$ have smaller values than $k_0\delta$ by the localization argument detailed below. Thus $0 \le \cE_{\mathrm{flip}}^{(0)} \le \max_{|k\delta - \tau| \le R_\varepsilon}(\Upsilon_\varepsilon(k\delta - \tau) - \Upsilon_\varepsilon(k_0\delta - \tau)) \le \frac{2}{3}$ deterministically on $\cG_\varepsilon$. We now bound each term on $\cG_\varepsilon$ (uniformly for $\delta \in ((\log(1/\varepsilon))^{-4}, 1]$, and with $\delta$-dependent constants for fixed $\delta > 1$):
+\begin{itemize}[leftmargin=2em]
+\item Since $\bar{Q}_2^\delta(\tau) \in [0, 1]$ is $\sigma(Z_\varepsilon)$-measurable, $|\EE[\bar{Q}_2^\delta(\tau)\,\Xi_\varepsilon^\delta\,\mathbf{1}_{\cG_\varepsilon}]| \le K\varepsilon$ (or $K_\delta\varepsilon$) by Lemma~\ref{lem:denom}(iii), and the $(\Xi_\varepsilon^\delta)^2$ term has expectation $O(\varepsilon)$ (or $O_\delta(\varepsilon)$) by Lemma~\ref{lem:denom}(i)--(ii).
+\item For $\Upsilon_\varepsilon(k_0\delta - \tau) = \mu_\varepsilon(\tau, k_0\delta - \tau) + G_\varepsilon^\perp(\tau, k_0\delta - \tau)$, both $\bar{Q}_2^\delta(\tau)$ and $k_0\delta - \tau$ are $\sigma(Z_\varepsilon)$-measurable with $|k_0\delta - \tau| \le \delta/2$, so $\EE[\bar{Q}_2^\delta(\tau)\,G_\varepsilon^\perp(\tau, k_0\delta - \tau)] = 0$, while \eqref{eq:h-bound} and \eqref{eq:Gperp-var} give $\EE[|\mu_\varepsilon(\tau, k_0\delta - \tau)|] \le K\varepsilon$ and $\EE[\Upsilon_\varepsilon(k_0\delta - \tau)^2] \le K\varepsilon$ (or $K_\delta\varepsilon$). Hence $|\EE[\bar{Q}_2^\delta(\tau)(e^{\Upsilon_\varepsilon(k_0\delta-\tau)} - 1)\mathbf{1}_{\cG_\varepsilon}]| \le K\varepsilon$ and $\|\Upsilon_\varepsilon(k_0\delta - \tau)\mathbf{1}_{\cG_\varepsilon}\|_{L^2} \le K\sqrt{\varepsilon}$ (or $K_\delta\varepsilon, K_\delta\sqrt{\varepsilon}$).
+\item For $\cE_{\mathrm{flip}}^{(0)}$, write $k = k_0 + m$ ($m \in \Z \setminus \{0\}$) and $y_0 \triangleq \tau - k_0\delta \in [-\delta/2, \delta/2]$. Put $\mathfrak{d}_m^{(0)} \triangleq m^2\delta^2 - 2m\delta y_0$. With $\mu_\varepsilon$ and $G_\varepsilon^\perp$ as in Lemma~\ref{lem:denom}, the difference between the values at $k\delta$ and $k_0\delta$ is
+\[
+X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(k_0\delta)
+  = -\mathfrak{d}_m^{(0)} + \mu_m + G_m,
+\]
+where $\mu_m$ and $G_m$ are the increments of $\mu_\varepsilon$ and $G_\varepsilon^\perp$ between $u = -y_0$ and $u = m\delta - y_0$. Conditionally on $\tau$, $G_m$ is centered Gaussian. On $\cG_\varepsilon$, only $|k\delta - \tau| \le R_\varepsilon$ can maximize the process on the lattice. Indeed, at $k_0\delta$ the increment relative to $X_{2-\varepsilon}(\tau)$ is at least $-\delta^2/4 - 1/3$ by Lemma~\ref{lem:localization}(iii). For $|k\delta| \le R_{\mathrm{far}}$ and $|k\delta - \tau| > R_\varepsilon$ it is at most $-R_\varepsilon^2/2$ by \eqref{eq:outside-window}, and for $|k\delta| > R_{\mathrm{far}}$ it is at most $\frac{1}{2} - \frac{1}{2}|k\delta|^{2-\varepsilon}$. Both upper bounds are strictly smaller than $-\delta^2/4 - 1/3$ for sufficiently small $\varepsilon$.
+
+Let $\ell \triangleq \log(1/\varepsilon)$ and $\bar{\delta} \triangleq \max(1, \delta)$. The constants below are uniform for $\delta \le 1$ and may depend on $\bar{\delta}$ for fixed $\delta > 1$. By \eqref{eq:a-lip} and Lemma~\ref{lem:drift-error},
+\[
+|\mu_m| \le K\varepsilon |m|\delta
+    \bigl(1 + |\tau| + |m|\delta + \bar{\delta}\bigr)\log\bigl(2 + |\tau| + |m|\delta + \bar{\delta}\bigr).
+\]
+Splitting the spectral integral for the high-frequency increment at $1/\delta$ when $\delta < 1$ (using $1 - \cos x \le x^2/2$ up to $1/\delta$ and $1 - \cos x \le 2$ above it, and without splitting when $\delta \ge 1$), and using \eqref{eq:RIR-perp} for its independent low-frequency counterpart, gives
+\[
+\Var(G_m \mid \tau)
+\le K\varepsilon m^2\delta^2
+ \Bigl(1 + \log_+(1/\delta) + \log\bigl(2 + |\tau| + |m|\delta + \bar{\delta}\bigr)\Bigr).
+\]
+This bound is uniform for $\delta \in (\ell^{-4}, 1]$ because $\delta > \ell^{-4}$ implies $\delta^{-\varepsilon} \le 2$ for small $\varepsilon$.
+
+For $|m| \ge 2$, $\mathfrak{d}_m^{(0)} \ge \frac{1}{2}m^2\delta^2$. On $|\tau| \le L_\varepsilon$ and $|m|\delta \le R_\varepsilon + \delta/2$, the bound for $\mu_m$ implies $|\mu_m| \le \mathfrak{d}_m^{(0)}/2$ for small $\varepsilon$. The conditional variance is at most $K_{\bar{\delta}}\varepsilon m^2\delta^2(1 + \log\ell)$, so the Gaussian excess estimate \eqref{eq:gauss-excess} gives
+\[
+\EE\bigl[(G_m - \mathfrak{d}_m^{(0)}/2)_+ \mid \tau\bigr]
+ \le K_{\bar{\delta}}\varepsilon(1 + \log\ell)
+ \exp\!\left(-\kappa_{\bar{\delta}}\frac{m^2\delta^2}{\varepsilon(1 + \log\ell)}\right).
+\]
+Summing over $|m| \ge 2$ costs $o(\varepsilon)$, since $\delta^2 \ge \ell^{-8}$ in this regime. Because the upper bounds depend only on $\tau$ and the deterministic candidate range, any other restrictions from $\cG_\varepsilon$ can be dropped in this expectation.
+
+For $m = \pm 1$, split $\R$ into lattice cells $\tau = j\delta + y_0$ ($j \in \Z$, $y_0 \in [-\delta/2, \delta/2)$). In cell $j$, the index $k_0 = j$ is deterministic, so $G_{\pm 1}$ is centered Gaussian independent of $\tau$ with variance at most $\sigma_{(j)}^2$ and $|\mu_{\pm 1}| \le \bar{\mu}_j$, where
+\[
+\begin{aligned}
+\sigma_{(j)}^2 &\triangleq K_{\bar{\delta}}\varepsilon\delta^2
+        \bigl(1 + \log_+(1/\delta) + \log(2 + |j\delta|)\bigr),\\
+\bar{\mu}_j &\triangleq K_{\bar{\delta}}\varepsilon\delta(1 + |j\delta|)\log(2 + |j\delta|).
+\end{aligned}
+\]
+Because $(j\delta + y_0)^2 \ge \frac{1}{2}(j\delta)^2 - \frac{1}{4}\delta^2$ and $\sigma_{Z,\varepsilon}^2 \in [1/2, 2]$, the density of $\tau$ on cell $j$ is bounded by $K_{\bar{\delta}} e^{-\kappa(j\delta)^2}$ for a universal $\kappa > 0$ (e.g.\ $\kappa = 1/4$). Using $(G_m + \mu_m - \mathfrak{d}_m^{(0)})_+ \le (G_m - \mathfrak{d}_m^{(0)}/2)_+ + (\bar{\mu}_j - \mathfrak{d}_m^{(0)}/2)_+$, replacing $G_m$ by a centered Gaussian with standard deviation $\sigma_{(j)}$, and substituting $v \triangleq \mathfrak{d}_{\pm 1}^{(0)}/2 = \frac{1}{2}\delta(\delta \mp 2y_0) \in [0, \delta^2]$ (so $|\mathrm{d}y_0/\mathrm{d}v| = 1/\delta$), the integrals over $v \ge 0$ yield at most $\sigma_{(j)}^2/4$ and $\bar{\mu}_j^2/2$. Hence the contribution of cell $j$ is bounded by
+\[
+K_{\bar{\delta}} e^{-\kappa(j\delta)^2}\frac{\sigma_{(j)}^2 + \bar{\mu}_j^2}{\delta}
+\le K_{\bar{\delta}}' \varepsilon\,\delta\,e^{-\kappa(j\delta)^2}\Bigl(1 + \log_+(1/\delta) + (1 + |j\delta|)^2\log^2(2 + |j\delta|)\Bigr).
+\]
+Summing this Riemann sum over $j \in \Z$ yields $O_{\bar{\delta}}(\varepsilon(1 + \log_+(1/\delta)))$, uniformly over $\delta \in (0, 1]$ and with $\delta$-dependent constants for fixed $\delta > 1$. We have thus shown
+\[
+\EE\bigl[\cE_{\mathrm{flip}}^{(0)}\,\mathbf{1}_{\cG_\varepsilon}\bigr]
+\le K_{\bar{\delta}}\varepsilon\bigl(1 + \log_+(1/\delta)\bigr).
+\]
+The deterministic bound $\cE_{\mathrm{flip}}^{(0)} \le 2/3$ on $\cG_\varepsilon$ gives the same order for its second moment on $\cG_\varepsilon$.
+\item Finally, by Cauchy--Schwarz and Lemma~\ref{lem:denom}(ii), $\EE[|(e^{\mathcal{A}_\varepsilon^\delta} - 1)\Xi_\varepsilon^\delta|\mathbf{1}_{\cG_\varepsilon}] \le K\varepsilon\sqrt{1 + \log_+(1/\delta)}$ (or $K_\delta\varepsilon$).
+\end{itemize}
+Combining these bounds with \eqref{eq:Q-off-G} proves $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| \le K\varepsilon(1 + \log(1/\delta))$ uniformly for $\delta \in ((\log(1/\varepsilon))^{-4}, 1]$ (which is $O(\varepsilon\log\log(1/\varepsilon))$ and matches \eqref{eq:pickands-uniform}, since $\log(1/\max(\delta, \sqrt{\varepsilon})) = \log(1/\delta) \le 4\log\log(1/\varepsilon)$ in Step~4), and proves \eqref{eq:pickands-fixed-delta} for every fixed $\delta > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:continuous} and~\ref{cor:joint}]
+Setting $\delta = 0$ in \eqref{eq:pickands-uniform} gives \eqref{eq:H-alpha-2} and Corollary~\ref{cor:continuous}(i). For Corollary~\ref{cor:continuous}(ii), let $F_\Gamma(\alpha) \triangleq 1/\Gamma(1/\alpha)$. Since $\Gamma$ is smooth and nonvanishing on $(0, \infty)$, $F_\Gamma$ is $C^\infty$ at $\alpha = 2$ with $F_\Gamma(2) = 1/\Gamma(1/2) = 1/\sqrt{\pi}$ and
+\[
+F_\Gamma'(2) = \left.\frac{\psi(1/\alpha)}{\alpha^2\,\Gamma(1/\alpha)}\right|_{\alpha=2} = -\frac{\gamma_{\mathrm{E}} + 2\log 2}{4\sqrt{\pi}},
+\]
+where $\psi \triangleq \Gamma'/\Gamma$ is the digamma function and $\psi(1/2) = -\gamma_{\mathrm{E}} - 2\log 2$. Hence $F_\Gamma(2 - \varepsilon) = \frac{1}{\sqrt{\pi}} + \frac{\gamma_{\mathrm{E}} + 2\log 2}{4\sqrt{\pi}}\varepsilon + O(\varepsilon^2)$. Comparing with \eqref{eq:H-alpha-2} yields
+\[
+\cH_{2-\varepsilon} - \frac{1}{\Gamma(1/(2-\varepsilon))} = \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right) > 0
+\]
+for all sufficiently small $\varepsilon > 0$, establishing Corollary~\ref{cor:continuous}(ii).
+
+For Corollary~\ref{cor:joint}, dividing \eqref{eq:pickands-uniform} by $\varepsilon\log(1/\varepsilon)$ gives
+\[
+\frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{1}{2\sqrt{\pi}}\,\min\!\left(\frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)},\,\frac{1}{2}\right) + O\!\left(\frac{\log\log(1/\varepsilon)}{\sqrt{\log(1/\varepsilon)}}\right) \longrightarrow \frac{\min(2\theta, 1)}{4\sqrt{\pi}},
+\]
+proving \eqref{eq:joint-limit}. The non-commutativity of limits follows immediately from \eqref{eq:pickands-fixed-delta} (which gives $\lim_{\varepsilon\downarrow 0} |\cH_{2-\varepsilon}^\delta - \cH_2^\delta|/(\varepsilon\log(1/\varepsilon)) = 0$ for each fixed $\delta > 0$) versus $\lim_{\delta\downarrow 0} \cH_\alpha^\delta = \cH_\alpha$ \cite{DebickiHashorvaMichna2022} combined with Corollary~\ref{cor:continuous}(i).
+\end{proof}
+
+\section*{Declarations}
+
+\paragraph{Data.}
+The simulated values in Table~\ref{tab:values} and Figure~\ref{fig:values} are taken from \cite{DiekerYakir2014, Choi2015}. The proofs use no numerical computation.
+
+\paragraph{Funding.}
+This work received no external funding.
+
+\paragraph{Use of AI tools.}
+Claude Opus 5.5 (Anthropic) was used to explore proof strategies, check intermediate calculations and edit the text. The author reviewed the manuscript and takes full responsibility for its content.
+
+\begin{thebibliography}{99}
+
+\bibitem{AdlerTaylor2007}
+Adler, R.~J. and Taylor, J.~E. (2007).
+\emph{Random Fields and Geometry}.
+Springer Monographs in Mathematics, Springer, New York.
+
+\bibitem{Bai2022}
+Bai, L. (2022).
+Estimation of change-point models.
+\emph{Journal of Mathematical Sciences}, 262, 425--441.
+
+\bibitem{BisewskiDebickiRolski2022a}
+Bisewski, K., D\k{e}bicki, K., and Rolski, T. (2022a).
+Derivatives of sup-functionals of fractional Brownian motion evaluated at $H = 1/2$.
+\emph{Electronic Journal of Probability}, 27, paper no.~129, 1--35.
+
+\bibitem{BisewskiDebickiRolski2022b}
+Bisewski, K., D\k{e}bicki, K., and Rolski, T. (2022b).
+Derivative of the expected supremum of fractional Brownian motion at $H = 1$.
+\emph{Queueing Systems}, 102, 53--68.
+
+\bibitem{BisewskiJasnovidov2025}
+Bisewski, K. and Jasnovidov, G. (2025).
+On the speed of convergence of discrete Pickands constants to continuous ones.
+\emph{Journal of Applied Probability}, 62(1), 111--135.
+
+\bibitem{Choi2015}
+Choi, H. (2015).
+On numerical computation of Pickands constants.
+\emph{Communications for Statistical Applications and Methods}, 22(3), 277--283.
+
+\bibitem{Debicki2006}
+D\k{e}bicki, K. (2006).
+Some properties of generalized Pickands constants.
+\emph{Theory of Probability and Its Applications}, 50(2), 290--298.
+
+\bibitem{DebickiEngelkeHashorva2017}
+D\k{e}bicki, K., Engelke, S., and Hashorva, E. (2017).
+Generalized Pickands constants and stationary max-stable processes.
+\emph{Extremes}, 20(3), 493--517.
+
+\bibitem{DebickiHashorvaMichna2022}
+D\k{e}bicki, K., Hashorva, E., and Michna, Z. (2022).
+On the continuity of Pickands constants.
+\emph{Journal of Applied Probability}, 59(1), 187--201.
+
+\bibitem{DebickiKisowski2008}
+D\k{e}bicki, K. and Kisowski, P. (2008).
+A note on upper estimates for Pickands constants.
+\emph{Statistics \& Probability Letters}, 78(14), 2046--2051.
+
+\bibitem{DebickiMandjes2011}
+D\k{e}bicki, K. and Mandjes, M. (2011).
+Open problems in Gaussian fluid queueing theory.
+\emph{Queueing Systems}, 68(3), 267--273.
+
+\bibitem{DelormeRossoWiese2017}
+Delorme, M., Rosso, A., and Wiese, K.~J. (2017).
+Pickands' constant at first order in an expansion around Brownian motion.
+\emph{Journal of Physics A: Mathematical and Theoretical}, 50(16), 16LT04.
+
+\bibitem{DiekerYakir2014}
+Dieker, A.~B. and Yakir, B. (2014).
+On asymptotic constants in the theory of extremes for Gaussian processes.
+\emph{Bernoulli}, 20(3), 1600--1619.
+
+\bibitem{Harper2017}
+Harper, A.~J. (2017).
+Pickands' constant $H_\alpha$ does not equal $1/\Gamma(1/\alpha)$, for small $\alpha$.
+\emph{Bernoulli}, 23(1), 582--602.
+
+\bibitem{HuslerPiterbarg1999}
+H\"usler, J. and Piterbarg, V. (1999).
+Extremes of a certain class of Gaussian processes.
+\emph{Stochastic Processes and their Applications}, 83(2), 257--271.
+
+\bibitem{MandelbrotVanNess1968}
+Mandelbrot, B.~B. and Van Ness, J.~W. (1968).
+Fractional Brownian motions, fractional noises and applications.
+\emph{SIAM Review}, 10(4), 422--437.
+
+\bibitem{Michna2017}
+Michna, Z. (2017).
+Remarks on Pickands theorem.
+\emph{Probability and Mathematical Statistics}, 37(2), 373--393.
+
+\bibitem{Pickands1969a}
+Pickands, J., III (1969a).
+Upcrossing probabilities for stationary Gaussian processes.
+\emph{Transactions of the American Mathematical Society}, 145, 51--73.
+
+\bibitem{Pickands1969b}
+Pickands, J., III (1969b).
+Asymptotic properties of the maximum in a stationary Gaussian process.
+\emph{Transactions of the American Mathematical Society}, 145, 75--86.
+
+\bibitem{Piterbarg1996}
+Piterbarg, V.~I. (1996).
+\emph{Asymptotic Methods in the Theory of Gaussian Processes and Fields}.
+Translations of Mathematical Monographs, Vol.~148, American Mathematical Society, Providence, RI.
+
+\bibitem{PortierBounds2026}
+Portier, A. (2026).
+Explicit non-asymptotic two-sided bounds for Pickands' constants via Gaussian comparison, parabolic Airy suprema, and Hunter--Worsley inequalities.
+Companion manuscript.
+
+\bibitem{SamorodnitskyTaqqu1994}
+Samorodnitsky, G. and Taqqu, M.~S. (1994).
+\emph{Stable Non-Gaussian Random Processes: Stochastic Models with Infinite Variance}.
+Chapman \& Hall, New York.
+
+\bibitem{Shao1996}
+Shao, Q.-M. (1996).
+Bounds and estimators of a basic constant in extreme value theory of Gaussian processes.
+\emph{Statistica Sinica}, 6(1), 245--257.
+
+\end{thebibliography}
+
+\end{document}
