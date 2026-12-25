@@ -1,4 +1,4 @@
-"""Figure of the README on the vertical tangent at alpha = 2 and on the range of the two-term expansion.
+"""Figure of the README on the vertical tangent at alpha = 2 and on the accuracy of the expansion.
 
 Reads the published estimates of Dieker and Yakir (2014) from dieker_yakir.csv; no simulation is run.
 Usage: python concept_figure.py [output folder]   (default: ../assets)
@@ -15,7 +15,7 @@ plt.rcParams.update({'font.family': 'serif', 'font.size': 13, 'text.usetex': Tru
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'assets')
 INK, GREY, BLUE, ORANGE = '#1f2328', '#6e7781', '#1f6feb', '#bc4c00'
-H2, K = 1 / np.sqrt(np.pi), 1 / (4 * np.sqrt(np.pi))
+H2, K, KAPPA = 1 / np.sqrt(np.pi), 1 / (4 * np.sqrt(np.pi)), 0.291   # KAPPA is simulated (folder simulation)
 
 rows = [r for r in csv.DictReader(open(os.path.join(HERE, 'dieker_yakir.csv'))) if float(r['alpha']) >= 1.84]
 a = np.array([float(r['alpha']) for r in rows]); est = np.array([float(r['estimate']) for r in rows])
@@ -25,7 +25,7 @@ fig, (ax, bx) = plt.subplots(2, 1, figsize=(10.6, 9.2))
 al = np.linspace(1.84, 2, 2000)[:-1]; eps = 2 - al
 two = H2 + K * eps * np.log(1 / eps)
 ax.plot(al, two, color=BLUE, lw=2.2, label=r'two terms: $\frac{1}{\sqrt\pi}+\frac{1}{4\sqrt\pi}(2-\alpha)\log\frac{1}{2-\alpha}$ (proved)')
-ax.plot(al, two + 0.2 * eps, color=GREY, lw=1.4, ls=(0, (1, 1.6)), label=r'two terms $+\,0.2\,(2-\alpha)$ (suggested by the estimates, not proved)')
+ax.plot(al, two + KAPPA * H2 * eps, color=GREY, lw=1.6, ls=(0, (1, 1.6)), label=r'same $+\,\frac{\kappa}{\sqrt\pi}(2-\alpha)$ (proved), with the simulated value $\kappa=0.291$')
 ax.plot(al, 1 / gamma(1 / al), color=ORANGE, lw=1.5, ls='--', label=r'$1/\Gamma(1/\alpha)$, former conjecture, finite slope')
 ax.errorbar(a, est, yerr=[est - lo, hi - est], fmt='o', color=INK, ms=5, capsize=3, lw=1.1,
             label='Dieker--Yakir (2014): estimate and bounds')

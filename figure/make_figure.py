@@ -18,6 +18,7 @@ with (HERE / "dieker_yakir.csv").open(encoding="utf-8", newline="") as file:
     rows = list(csv.DictReader(file))
 number = lambda key: np.array([float(r[key]) if r[key] else np.nan for r in rows])
 alpha, dy, low, high = map(number, ("alpha", "estimate", "lower", "upper"))
+KAPPA = 0.291  # simulated, see kappa.py
 ENDS = ([1, 2], [1, np.pi ** -.5])
 
 
@@ -45,6 +46,8 @@ def law_figure():
     e = 2 - x
     b.plot(x, np.pi ** -.5 * (1 + e * np.log(1 / e) / 4), color=BLUE, lw=2,
            label=r"$\frac{1}{\sqrt{\pi}}+\frac{1}{4\sqrt{\pi}}(2-\alpha)\log\frac{1}{2-\alpha}$")
+    b.plot(x, np.pi ** -.5 * (1 + e * np.log(1 / e) / 4 + KAPPA * e), color=BLUE, lw=2, ls=(0, (5, 2)),
+           label=r"same, plus $\kappa(2-\alpha)/\sqrt{\pi}$")
     b.set(xlim=(1.843, 2.005), ylim=(.555, .655), xticks=[1.85, 1.9, 1.95, 2])
     b.set_title(r"(b) Near $\alpha=2$", loc="left", fontsize=10)
     handles = {l: h for ax in (a, b) for h, l in zip(*ax.get_legend_handles_labels())}
