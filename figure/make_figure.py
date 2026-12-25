@@ -1,60 +1,26 @@
-"""Figure 1 of the paper: exact and simulated values of the Pickands constant."""
+"""Figure 1 of the paper: simulated Pickands constants near alpha = 2 and the expansion."""
 import csv
 from pathlib import Path
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy.special import gamma
-
-HERE = Path(__file__).resolve().parent
-BLUE, ORANGE, AQUA, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#191919", "#666666"
-plt.rcParams.update({"font.size": 10, "mathtext.fontset": "cm", "font.family": "serif",
-                     "font.serif": ["Latin Modern Roman", "cmr10", "DejaVu Serif"], "axes.formatter.use_mathtext": True,
-                     "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
-                     "axes.edgecolor": MUTED, "text.color": INK})
-with (HERE / "dieker_yakir.csv").open(encoding="utf-8", newline="") as file:
-    rows = list(csv.DictReader(file))
-number = lambda key: np.array([float(r[key]) if r[key] else np.nan for r in rows])
-alpha, dy, low, high = map(number, ("alpha", "estimate", "lower", "upper"))
-KAPPA = 0.291  # simulated, see kappa.py
-ENDS = ([1, 2], [1, np.pi ** -.5])
-
-
-def draw(ax, x, ends=8, marks=4):
-    ax.plot(x, 1 / gamma(1 / x), color=ORANGE, lw=1.6, ls=(0, (4, 2)), label=r"$1/\Gamma(1/\alpha)$ (disproved)")
-    inside = ~np.isnan(low)
-    ax.errorbar(alpha[inside], dy[inside], [(dy - low)[inside], (high - dy)[inside]], fmt="o", color=INK,
-                ms=marks - .6, elinewidth=.9, capsize=1.8, label="Simulation, with interval")
-    ax.plot(alpha[alpha < 1], dy[alpha < 1], "o", mfc="white", mec=INK, ms=marks, label="Simulation, no interval")
-    ax.plot(*ENDS, "D", color=AQUA, mec="white", ms=ends, zorder=2.5 if ends < 8 else 6, label="Exact value")
-    ax.grid(axis="y", color="#e4e4e4", lw=.6)
-    ax.set_axisbelow(True)
-    ax.set_xlabel(r"$\alpha$")
-
-
-def law_figure():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.5), layout="constrained")
-    draw(a, np.linspace(.68, 2, 300))
-    a.set(ylim=(.5, 1.25), xlim=(.66, 2.04), ylabel=r"$\mathcal{H}_\alpha$")
-    a.set_title("(a) Known values", loc="left", fontsize=10)
-    a.annotate(r"$\mathcal{H}_1=1$", (1, 1), (1.05, 1.03))
-    a.annotate(r"$\mathcal{H}_2=1/\sqrt{\pi}$", (2, .564), (1.98, .515), ha="right")
-    x = 2 - np.geomspace(1e-7, .155, 400)[::-1]
-    draw(b, x, ends=5.5)
-    e = 2 - x
-    b.plot(x, np.pi ** -.5 * (1 + e * np.log(1 / e) / 4), color=BLUE, lw=2,
-           label=r"$\frac{1}{\sqrt{\pi}}+\frac{1}{4\sqrt{\pi}}(2-\alpha)\log\frac{1}{2-\alpha}$")
-    b.plot(x, np.pi ** -.5 * (1 + e * np.log(1 / e) / 4 + KAPPA * e), color=BLUE, lw=2, ls=(0, (5, 2)),
-           label=r"same, plus $\kappa(2-\alpha)/\sqrt{\pi}$")
-    b.set(xlim=(1.843, 2.005), ylim=(.555, .655), xticks=[1.85, 1.9, 1.95, 2])
-    b.set_title(r"(b) Near $\alpha=2$", loc="left", fontsize=10)
-    handles = {l: h for ax in (a, b) for h, l in zip(*ax.get_legend_handles_labels())}
-    fig.legend(handles.values(), handles.keys(), loc="outside lower center", ncols=3, frameon=False, fontsize=9)
-    fig.savefig(HERE.parent / "paper" / "figures" / "known-values-near-2.pdf")
-    fig.savefig(HERE.parent / "assets" / "known-values-near-2.png", dpi=200)
-
-
-if __name__ == "__main__":
-    law_figure()
+plt.rcParams.update({'font.family':'serif','mathtext.fontset':'cm','font.size':9})
+HERE=Path(__file__).resolve().parent
+with (HERE/'dieker_yakir.csv').open(encoding='utf-8',newline='') as file: rows=[r for r in csv.DictReader(file) if float(r['alpha'])>=1.8]
+a,H,lo,hi=(np.array([float(r[k]) for r in rows]) for k in ('alpha','estimate','lower','upper'))
+k=.291; r=np.pi**-.5
+fig,ax=plt.subplots(1,2,figsize=(7.2,3.05))
+e=np.linspace(1e-6,.21,800); x=2-e
+kw=[dict(color='#1f5fa8',ls='-',lw=1.6),dict(color='#1f5fa8',ls=':',lw=1.6),dict(color='0.45',ls='--',lw=1.3)]
+lab=['expansion with $\\kappa$','logarithmic part','$1/\\Gamma(1/\\alpha)$']
+c=[r*(1+e/4*np.log(1/e)+k*e),r*(1+e/4*np.log(1/e)),1/gamma(1/x)]
+for y,s,l in zip(c,kw,lab): ax[0].plot(x,y,label=l,**s)
+ax[0].errorbar(a,H,yerr=[H-lo,hi-H],fmt='o',ms=4,color='k',capsize=2,lw=.8,label='simulation')
+ax[0].plot([2],[r],'D',ms=4.5,mfc='w',mec='k',label='exact value'); ax[0].set_xlabel(r'$\alpha$'); ax[0].set_ylabel(r'$\mathcal{H}_\alpha$'); ax[0].set_title('(a)',fontsize=9); ax[0].legend(frameon=False,fontsize=7.8)
+L=np.linspace(1.4,9,300); e=np.exp(-L)
+c=[L/4+k,L/4,(1/gamma(1/(2-e))/r-1)/e]
+for y,s in zip(c,kw): ax[1].plot(L,y,**s)
+e=2-a; n=lambda h:(h/r-1)/e
+ax[1].errorbar(np.log(1/e),n(H),yerr=[n(H)-n(lo),n(hi)-n(H)],fmt='o',ms=4,color='k',capsize=2,lw=.8)
+ax[1].set_xlabel(r'$\log(1/\varepsilon)$'); ax[1].set_ylabel(r'$(\sqrt{\pi}\,\mathcal{H}_\alpha-1)/\varepsilon$'); ax[1].set_title('(b)',fontsize=9); ax[1].set_ylim(0,2.7)
+for q in ax: q.grid(color='0.92'); q.spines[['top','right']].set_visible(False)
+fig.tight_layout(); fig.savefig(HERE.parent/'paper'/'figures'/'known-values-near-2.pdf'); fig.savefig(HERE.parent/'assets'/'known-values-near-2.png',dpi=200)

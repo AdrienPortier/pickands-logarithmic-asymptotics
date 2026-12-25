@@ -21,15 +21,15 @@ Here $\kappa$ is the renormalized expected maximum of a logarithmically correlat
 
 | Constant | Asymptotic expansion as <i>ε</i> = 2 − <i>α</i> ↓ 0 | Reference |
 | :--- | :--- | :--- |
-| Discrete ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup>, uniformly in <i>δ</i> ∈ [0, 1] (<i>δ</i> = 0 is the continuous constant) | ℋ<sub>2</sub><sup><i>δ</i></sup> + <i>ε</i> log(1/max(<i>δ</i>, √<i>ε</i>))/(2√π) + <i>O</i>(<i>ε</i> (log(1/<i>ε</i>))<sup>1/2</sup> log log(1/<i>ε</i>)); at fixed <i>δ</i> > 0 the correction is <i>O</i><sub><i>δ</i></sub>(<i>ε</i>) | Theorem&nbsp;1.2 |
-| Continuous ℋ<sub>2−<i>ε</i></sub> | the first two terms displayed above; infinite left slope at <i>α</i> = 2, and ℋ<sub><i>α</i></sub> > 1/Γ(1/<i>α</i>) for all <i>α</i> < 2 close enough to 2 | Corollary&nbsp;1.3 |
-| Discrete, with a mesh <i>δ</i>(<i>ε</i>) → 0 | (ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup> − ℋ<sub>2</sub><sup><i>δ</i></sup>)/(<i>ε</i> log(1/<i>ε</i>)) → min(2<i>θ</i>, 1)/(4√π), where <i>θ</i> = lim log(1/<i>δ</i>)/log(1/<i>ε</i>); the limits in <i>δ</i> and in <i>ε</i> do not commute | Corollary&nbsp;1.4 |
-| Finite horizon ℋ<sub>2−<i>ε</i></sub>(<i>T</i>), Piterbarg constants 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i>,ℝ</sup> and 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i></sup> | correction <i>κ</i> <i>ε</i> log(1/<i>ε</i>) with <i>κ</i> = <i>T</i>/(4√π), 1/(4√(<i>b</i>(1 + <i>b</i>))), and 1/(8√(<i>b</i>(1 + <i>b</i>))) | Theorem&nbsp;1.5 |
-| Supremum of exp(√2 <i>B</i><sub><i>α</i></sub>(<i>t</i>) − <i>c</i> &#124;<i>t</i>&#124;<sup><i>α</i></sup>) over a fixed interval [<i>A</i>, <i>B</i>], <i>c</i> ≥ 1 | correction <i>ε</i> log(1/<i>ε</i>)/(4√π) · ∫<sub><i>A</i></sub><sup><i>B</i></sup> e<sup>−<i>c</i>(<i>c</i>−1)<i>t</i><sup>2</sup></sup> d<i>t</i> | Theorem&nbsp;1.6 |
-| All the constants above, including the discrete ones with the mesh <i>δ</i> = <i>θ</i>√<i>ε</i> | expansion up to <i>o</i>(<i>ε</i>); the only constant that is not explicit is <i>κ</i>, or <i>κ</i>(<i>θ</i>) on the grid | Theorem&nbsp;1.7 |
-| ℋ<sub><i>α</i></sub> − 1/Γ(1/<i>α</i>) | <i>ε</i>/√π · (log(1/<i>ε</i>)/4 + <i>κ</i> − (<i>γ</i><sub>E</sub> + 2 log 2)/4) + <i>o</i>(<i>ε</i>) | Corollary&nbsp;1.8 |
+| Discrete ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup>, uniformly in <i>δ</i> ∈ [0, 1] (<i>δ</i> = 0 is the continuous constant) | ℋ<sub>2</sub><sup><i>δ</i></sup> + <i>ε</i> log(1/max(<i>δ</i>, √<i>ε</i>))/(2√π) + <i>O</i>(<i>ε</i> (log(1/<i>ε</i>))<sup>1/2</sup> log log(1/<i>ε</i>)); at fixed <i>δ</i> > 0 the correction is <i>O</i><sub><i>δ</i></sub>(<i>ε</i>) | Theorem&nbsp;1.4 |
+| Continuous ℋ<sub>2−<i>ε</i></sub> | the first two terms displayed above; infinite left slope at <i>α</i> = 2, and ℋ<sub><i>α</i></sub> > 1/Γ(1/<i>α</i>) for all <i>α</i> < 2 close enough to 2 | Corollary&nbsp;1.5 |
+| Discrete, with a mesh <i>δ</i>(<i>ε</i>) → 0 | (ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup> − ℋ<sub>2</sub><sup><i>δ</i></sup>)/(<i>ε</i> log(1/<i>ε</i>)) → min(2<i>θ</i>, 1)/(4√π), where <i>θ</i> = lim log(1/<i>δ</i>)/log(1/<i>ε</i>); the limits in <i>δ</i> and in <i>ε</i> do not commute | Corollary&nbsp;1.6 |
+| Finite horizon ℋ<sub>2−<i>ε</i></sub>(<i>T</i>), Piterbarg constants 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i>,ℝ</sup> and 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i></sup> | correction <i>κ</i> <i>ε</i> log(1/<i>ε</i>) with <i>κ</i> = <i>T</i>/(4√π), 1/(4√(<i>b</i>(1 + <i>b</i>))), and 1/(8√(<i>b</i>(1 + <i>b</i>))) | Theorem&nbsp;1.7 |
+| Supremum of exp(√2 <i>B</i><sub><i>α</i></sub>(<i>t</i>) − <i>c</i> &#124;<i>t</i>&#124;<sup><i>α</i></sup>) over a fixed interval [<i>A</i>, <i>B</i>], <i>c</i> ≥ 1 | correction <i>ε</i> log(1/<i>ε</i>)/(4√π) · ∫<sub><i>A</i></sub><sup><i>B</i></sup> e<sup>−<i>c</i>(<i>c</i>−1)<i>t</i><sup>2</sup></sup> d<i>t</i> | Theorem&nbsp;1.8 |
+| All the constants above, including the discrete ones with the mesh <i>δ</i> = <i>θ</i>√<i>ε</i> | expansion up to <i>o</i>(<i>ε</i>); the only constant that is not explicit is <i>κ</i>, or <i>κ</i>(<i>θ</i>) on the grid | Theorem&nbsp;1.2 |
+| ℋ<sub><i>α</i></sub> − 1/Γ(1/<i>α</i>) | <i>ε</i>/√π · (log(1/<i>ε</i>)/4 + <i>κ</i> − (<i>γ</i><sub>E</sub> + 2 log 2)/4) + <i>o</i>(<i>ε</i>) | Corollary&nbsp;1.3 |
 
-**Vertical tangent at $\alpha=2$ (Corollary 1.3).** The derivative of $\varepsilon\log(1/\varepsilon)$ is $\log(1/\varepsilon)-1$, which tends to infinity. The function $\alpha\mapsto\mathcal{H}_\alpha$ therefore has no finite derivative at $\alpha=2$: its graph reaches the point $(2,1/\sqrt{\pi})$ with a vertical tangent. Whether the left derivative at $\alpha=2$ is finite was an open question. The answer also rules out, near $\alpha=2$, every candidate formula with a finite slope there, such as the former conjecture $1/\Gamma(1/\alpha)$, whose slope at $\alpha=2$ is $-0.277$. The slope grows only like a logarithm: by the two-term formula it reaches $1$ at $2-\alpha\approx3\times10^{-4}$ and $3.8$ at $2-\alpha=10^{-12}$.
+**Vertical tangent at $\alpha=2$ (Corollary 1.5).** The derivative of $\varepsilon\log(1/\varepsilon)$ is $\log(1/\varepsilon)-1$, which tends to infinity. The function $\alpha\mapsto\mathcal{H}_\alpha$ therefore has no finite derivative at $\alpha=2$: its graph reaches the point $(2,1/\sqrt{\pi})$ with a vertical tangent. Whether the left derivative at $\alpha=2$ is finite was an open question. The answer also rules out, near $\alpha=2$, every candidate formula with a finite slope there, such as the former conjecture $1/\Gamma(1/\alpha)$, whose slope at $\alpha=2$ is $-0.277$. The slope grows only like a logarithm: by the two-term formula it reaches $1$ at $2-\alpha\approx3\times10^{-4}$ and $3.8$ at $2-\alpha=10^{-12}$.
 
 ![The vertical tangent at alpha = 2](assets/vertical-tangent.png)
 
@@ -45,13 +45,17 @@ This figure complements the manuscript. It compares the expansion with published
 
 ![Known values and the expansion near 2](assets/known-values-near-2.png)
 
-> Figure 1 of the manuscript. Left: exact values at $\alpha=1$ and $\alpha=2$, simulated values of Dieker and Yakir (2014), and the disproved curve $1/\Gamma(1/\alpha)$. Right: detail near $\alpha=2$ with the two-term expansion (solid) and the expansion up to the term of order $2-\alpha$ (dashed).
+> Figure 1 of the manuscript. (a) Simulated values of Dieker and Yakir (2014) near $\alpha=2$, the exact value at $\alpha=2$, the expansion with the simulated value $\kappa=0.291$, its logarithmic part alone, and the former conjecture $1/\Gamma(1/\alpha)$. (b) The same quantities after subtraction of $1/\sqrt\pi$ and division by $\varepsilon/\sqrt\pi$, as functions of $\log(1/\varepsilon)$. The expansion becomes a line of slope $1/4$, while the former conjecture tends to a constant.
+
+![The constant of the grid as a function of the mesh](assets/grid-constant.png)
+
+> Figure 2 of the manuscript. The constant $\kappa(\theta)$ for a grid of mesh $\theta\sqrt\varepsilon$ (dots, simulated). The value at $\theta=0$ is $\kappa$, the constant of the continuous case. The dashed curve is a heuristic formula for large $\theta$.
 
 **What the simulated values are.**
 
 - The points are Monte Carlo estimates published by Dieker and Yakir (2014): 1500 simulated paths for each value of $\alpha$, on a grid of mesh $2^{-18}$ over $[-128,128]$, about three days of computation per value. They estimate a constant on a grid and on a finite horizon, not $\mathcal{H}_\alpha$ itself.
 - The bars are neither confidence intervals nor certified enclosures. They are the authors' deterministic bounds on the errors of discretization and truncation, evaluated at the Monte Carlo estimate. The authors state that these bounds rest on Monte Carlo experiments, so nothing guarantees that the exact value lies inside. They give no bars below $\alpha=1$. At $\alpha=1$, where the exact value $1$ is known, it lies inside the bar.
-- These are all the published values between $\alpha=1.85$ and $\alpha=2$: Dieker and Yakir used a step of $0.05$, plus the index $1.998$. The manuscript runs no simulation. Near $\alpha=2$, a simulation of the continuous constant needs a mesh much finer than $\sqrt{2-\alpha}$ (Theorem 1.2): on a coarser grid it estimates the discrete constant, whose correction is smaller (Example 1.1).
+- These are all the published values between $\alpha=1.85$ and $\alpha=2$: Dieker and Yakir used a step of $0.05$, plus the index $1.998$. Near $\alpha=2$, a simulation of the continuous constant needs a mesh much finer than $\sqrt{2-\alpha}$ (Theorem 1.4): on a coarser grid it estimates the discrete constant, whose correction is smaller: with the mesh $1/4$, the grid keeps only about $60\\%$ of the increase at $\alpha=1.95$ (Example 1.1).
 
 **How far the expansion can be trusted.** The expansion is a statement about the limit $\alpha\to2$. The term of order $\varepsilon$ is smaller than the logarithmic term only by the factor $4\kappa/\log(1/\varepsilon)$, which tends to zero slowly, so it matters for every value of $\alpha$ that has been simulated. Against the published values:
 
@@ -72,6 +76,7 @@ In parentheses: relative difference from the estimate. The existence of the thir
 | [`concept_figure.py`](figure/concept_figure.py) | Draws the figure of the vertical tangent on this page from the same values. |
 | [`kappa.py`](simulation/kappa.py) | Simulates <i>κ</i> and the grid function <i>κ</i>(<i>θ</i>). |
 | [`kappa_pickands.py`](simulation/kappa_pickands.py) | Covariance functions used by the previous program. |
+| [`grids.py`](simulation/grids.py) | Simulates the constants on a grid of mesh 1/4 (Example&nbsp;1.1) and <i>κ</i>(<i>θ</i>) for large <i>θ</i>. |
 | [`direct_simulation.py`](simulation/direct_simulation.py) | Simulates the supremum with a fractional Brownian motion and compares it with the expansion. |
 
 ```sh
@@ -82,6 +87,8 @@ python concept_figure.py
 cd ../simulation
 python kappa.py
 python direct_simulation.py
+python grids.py H 1
+python grids.py kappa 1
 ```
 
 The two simulations use eight processes and take several minutes. The proofs use no numerical computation.

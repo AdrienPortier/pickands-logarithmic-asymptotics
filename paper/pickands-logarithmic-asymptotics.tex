@@ -96,10 +96,10 @@ The Pickands constants $\cH_\alpha$, $0<\alpha\le2$, govern the asymptotic tail 
 \[
 \cH_{2-\varepsilon} = \frac{1}{\sqrt{\pi}}\left(1 + \frac{\varepsilon}{4}\log\!\left(\frac{1}{\varepsilon}\right) + \kappa\,\varepsilon\right) + o(\varepsilon),
 \]
-where $\kappa$ is the renormalized expected maximum of a logarithmically correlated Gaussian perturbation of a parabola. Its simulated value is $0.291\pm0.002$.
+where $\kappa$ is the renormalized expected maximum of a logarithmically correlated Gaussian perturbation of a parabola. Its simulated value is $0.291$, with a statistical error of $0.002$.
 In particular, $\alpha \mapsto \cH_\alpha$ has no finite left derivative at $\alpha=2$, and $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha<2$ sufficiently close to $2$. The conjectured formula $\cH_\alpha = 1/\Gamma(1/\alpha)$, matching the two exact values and disproved by Harper for small $\alpha$, therefore also fails near $2$.
 
-For the discrete constants $\cH_\alpha^\delta$ defined on a lattice of mesh $\delta$, we prove the analogous expansion around $\cH_2^\delta$, uniformly over $\delta\in[0,1]$, with $\varepsilon\log(1/\varepsilon)$ replaced by $2\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$. Hence the perturbation is at most $O_\delta(\varepsilon)$ for any fixed mesh $\delta>0$, and the crossover to the continuous logarithmic regime occurs at the critical scale $\delta\asymp\sqrt{\varepsilon}$. At this scale, for $\delta=\theta\sqrt\varepsilon$, the expansion holds up to $o(\varepsilon)$ with $\kappa$ replaced by a function $\kappa(\theta)$. We also obtain the corresponding expansions up to $o(\varepsilon)$ for the finite-horizon constants $\cH_\alpha(T)$, fixed-window suprema, and the two-sided and one-sided Piterbarg constants. In all of them, $\kappa$ is the only constant that is not explicit. The proofs combine the limit-free expectation formula of Dieker and Yakir with decompositions of the spectrum of fractional Brownian motion into independent frequency bands.
+For the discrete constants $\cH_\alpha^\delta$ defined on a lattice of mesh $\delta$, we prove that $\cH_{2-\varepsilon}^\delta-\cH_2^\delta$ equals $\frac1{2\sqrt\pi}\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$ up to $O(\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon))$, uniformly over $\delta\in[0,1]$. Hence the perturbation is at most $O_\delta(\varepsilon)$ for any fixed mesh $\delta>0$, and the crossover to the continuous logarithmic regime occurs at the critical scale $\delta\asymp\sqrt{\varepsilon}$. At this scale, for $\delta=\theta\sqrt\varepsilon$, the first expansion holds up to $o(\varepsilon)$ with $\kappa$ replaced by a function $\kappa(\theta)$. We also obtain the corresponding expansions up to $o(\varepsilon)$ for the finite-horizon constants $\cH_\alpha(T)$, fixed-window suprema, and the two-sided and one-sided Piterbarg constants. In all of them, $\kappa$ is the only constant that is not explicit. The proofs combine the limit-free expectation formula of Dieker and Yakir with decompositions of the spectrum of fractional Brownian motion into independent frequency bands.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, fractional Brownian motion, extremes of Gaussian processes, spectral decomposition.
@@ -208,7 +208,7 @@ $1.35$ & $0.8323$ & $[0.8264,0.8501]$ & --- & $2$ & \multicolumn{3}{l}{exact val
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{figures/known-values-near-2.pdf}
-\caption{(a) Exact values of $\cH_\alpha$ at $\alpha \in \{1, 2\}$ and simulated values from \cite{DiekerYakir2014}, compared with the former conjecture $1/\Gamma(1/\alpha)$. (b) Detail near $\alpha = 2$, showing the two explicit terms of \eqref{eq:H-alpha-2} (solid blue curve). The dashed blue curve adds the term $\kappa(2-\alpha)/\sqrt\pi$ of Theorem~\ref{thm:second-order} with the simulated value $\kappa=0.291$. The expansion captures the vertical left tangent at $\alpha = 2$, in contrast with the finite slope of $1/\Gamma(1/\alpha)$.}
+\caption{(a) Simulated values of $\cH_\alpha$ from \cite{DiekerYakir2014} near $\alpha=2$, the exact value at $\alpha=2$, the expansion of Theorem~\ref{thm:second-order} with the simulated value $\kappa=0.291$, its logarithmic part alone, and the former conjecture $1/\Gamma(1/\alpha)$. (b) The same quantities after subtraction of $1/\sqrt\pi$ and division by $\varepsilon/\sqrt\pi$, as functions of $\log(1/\varepsilon)$ with $\varepsilon=2-\alpha$. The expansion becomes a line of slope $\frac14$. The former conjecture tends to the constant $\frac14(\gamma_{\mathrm{E}}+2\log2)\approx0.491$, so the two curves separate as $\varepsilon\downarrow0$. The bars show the bounds of Dieker and Yakir in Table~\ref{tab:values}.}
 \label{fig:values}
 \end{figure}
 
@@ -216,7 +216,7 @@ $1.35$ & $0.8323$ & $[0.8264,0.8501]$ & --- & $2$ & \multicolumn{3}{l}{exact val
 \noindent\emph{The conjecture $\cH_\alpha = 1/\Gamma(1/\alpha)$.} Because $1/\Gamma(1/\alpha)$ reproduces both exact values $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$, and even shares the first derivative $-\gamma_{\mathrm{E}}$ at $\alpha = 1$ found in \cite{DelormeRossoWiese2017}, it was long conjectured to hold for all $\alpha \in \ocinterval{0}{2}$. Numerical evidence from \cite{DiekerYakir2014} contradicted this formula, most noticeably for $\alpha \in [1.5, 1.9]$, and Harper \cite{Harper2017} rigorously disproved it for small $\alpha$ by showing that $\cH_\alpha \ge \kappa_0\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for all $\alpha \in \ocinterval{0}{2}$ and an absolute constant $\kappa_0 > 0$.
 
 \smallskip
-By contrast, the asymptotic behavior of $\cH_\alpha$, $\cH_\alpha^\delta$, $\cH_\alpha(T)$, $\cP_\alpha^{b,\R}$, and $\cP_\alpha^b$ as $\alpha \uparrow 2$, and in particular the existence of a finite left derivative of $\cH_\alpha$ at $\alpha = 2$, had not been determined, to our knowledge. For a related functional with linear drift, Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b} proved that $H \mapsto \EE[\sup_{t \in [0, T]} (B_H(t) - a t)]$ ($a \in \R$) has a finite left derivative at $H = 1$. As the heuristic below and Remark~\ref{rem:consistency}(iii) explain, the quadratic curvature around an interior maximum produces a qualitatively different, logarithmic singularity.
+By contrast, the asymptotic behavior of $\cH_\alpha$, $\cH_\alpha^\delta$, $\cH_\alpha(T)$, $\cP_\alpha^{b,\R}$, and $\cP_\alpha^b$ as $\alpha \uparrow 2$, and in particular the existence of a finite left derivative of $\cH_\alpha$ at $\alpha = 2$, had not been determined, to our knowledge. For a related functional with linear drift, Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022b} proved that $H \mapsto \EE[\sup_{t \in [0, T]} (B_H(t) - a t)]$ ($a \in \R$) has a finite left derivative at $H = 1$. Their formula contains a constant with a probabilistic form, whose value is known only by simulation, and they also prove a limit theorem for the fractional Brownian bridge as $H\uparrow1$. Our constant $\kappa$ plays a similar role for a parabola, after the subtraction of a divergent term. Bisewski and Jasnovidov \cite{BisewskiJasnovidov2023,BisewskiJasnovidov2025} study the difference between the discrete and the continuous constants for fixed $\alpha$ as $\delta\downarrow0$. We consider the joint limit $\alpha\uparrow2$, $\delta\downarrow0$. As the heuristic below and Remark~\ref{rem:consistency}(iii) explain, the quadratic curvature around an interior maximum produces a qualitatively different, logarithmic singularity.
 
 \subsection{Main results}
 
@@ -226,82 +226,9 @@ Near the unperturbed vertex $\tau_c = Z_\varepsilon/(\sqrt{2}\,c)$, a mode of fr
 \[
 \max_{u\in\R}\bigl(-u^2+\sqrt2\,S_\varepsilon u\bigr)=\frac{S_\varepsilon^2}2,\qquad \EE\Bigl[\frac{S_\varepsilon^2}2\Bigr]=\frac{\Var(S_\varepsilon)}2\sim\frac14\,\varepsilon\log\frac1\varepsilon ,
 \]
-and this is the origin of the coefficient $\frac14$ in the theorems below. On a discrete lattice $\delta\Z$, however, displacements cannot be resolved below scale $\delta$; when $\delta \gg \sqrt{\varepsilon}$, linear coherence breaks down already at the coarser frequency cutoff $\omega \lesssim \delta^{-1}$, capping the coherent tilt variance at $\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ and suppressing the logarithmic singularity altogether for any fixed $\delta > 0$. Sections~\ref{sec:prelim}--\ref{sec:pickands} prove these statements with a decomposition of the spectrum into four bands.
+and this is the origin of the coefficient $\frac14$ in the theorems below. On a discrete lattice $\delta\Z$, however, displacements cannot be resolved below scale $\delta$; when $\delta \gg \sqrt{\varepsilon}$, linear coherence breaks down already at the coarser frequency cutoff $\omega \lesssim \delta^{-1}$, capping the coherent tilt variance at $\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ and suppressing the logarithmic singularity altogether for any fixed $\delta > 0$. Sections~\ref{sec:prelim}--\ref{sec:pickands} prove these statements for all meshes with a decomposition of the spectrum into four bands. Section~\ref{sec:second-order} obtains the more precise expansions with two bands only.
 
-\begin{mainresult}
-\begin{theorem}[Continuous and discrete Pickands constants]\label{thm:pickands-uniform}
-There exist universal constants $\varepsilon_0 \in\oointerval{0}{e^{-10}}$ and $K > 0$ such that, for all $\varepsilon \in \oointerval{0}{\varepsilon_0}$ and all $\delta \in [0, 1]$,
-\begin{equation}\label{eq:pickands-uniform}
-\left| \cH_{2-\varepsilon}^\delta - \cH_2^\delta - \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\max(\delta, \sqrt{\varepsilon})}\right) \right| \le K\,\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon),
-\end{equation}
-where $\cH_2^0 = 1/\sqrt{\pi}$ and $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ for $\delta > 0$. Moreover, for every fixed $\delta > 0$, there exist $\varepsilon_0(\delta) > 0$ and $K_\delta > 0$ such that
-\begin{equation}\label{eq:pickands-fixed-delta}
-\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr| \le K_\delta\,\varepsilon \qquad \text{for all } \varepsilon \in\oointerval{0}{\varepsilon_0(\delta)}.
-\end{equation}
-\end{theorem}
-\end{mainresult}
-
-Specializing \eqref{eq:pickands-uniform} to $\delta = 0$ yields the exact logarithmic asymptotic of the continuous Pickands constant at $\alpha = 2$, together with its consequences for differentiability and the gamma conjecture.
-
-\begin{corollary}[Behavior of $\cH_\alpha$ at $\alpha = 2$]\label{cor:continuous}
-As $\alpha \uparrow 2$,
-\begin{equation}\label{eq:H-alpha-2}
-\cH_\alpha = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,(2 - \alpha)\log\!\left(\frac{1}{2 - \alpha}\right) + O\!\left((2-\alpha)\sqrt{\log\frac{1}{2-\alpha}}\,\log\log\frac{1}{2-\alpha}\right).
-\end{equation}
-In particular:
-\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
-\item $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{(2-\alpha)\log\frac{1}{2-\alpha}} = \frac{1}{4\sqrt{\pi}}$, and consequently $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{\alpha - 2} = -\infty$; thus $\alpha \mapsto \cH_\alpha$ is not left-differentiable and not Lipschitz continuous at $\alpha = 2$.
-\item There exists $\alpha_0 \in \oointerval{1}{2}$ such that $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha \in \oointerval{\alpha_0}{2}$.
-\end{enumerate}
-\end{corollary}
-
-Theorem~\ref{thm:pickands-uniform} also governs the simultaneous limit $\alpha \uparrow 2$ and $\delta \downarrow 0$, with a change of regime at $\delta \asymp \sqrt{\varepsilon}$.
-
-\begin{corollary}[Joint limit]\label{cor:joint}
-Let $\delta = \delta(\varepsilon) \in \ocinterval{0}{1}$ satisfy $\delta(\varepsilon) \to 0$ as $\varepsilon \downarrow 0$ and $\lim_{\varepsilon \downarrow 0} \frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} = \theta \in [0, \infty]$. Then
-\begin{equation}\label{eq:joint-limit}
-\lim_{\varepsilon \downarrow 0} \frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{\min(2\theta, 1)}{4\sqrt{\pi}}.
-\end{equation}
-In particular, at the scale $\varepsilon\log(1/\varepsilon)$, the limits $\delta \downarrow 0$ and $\varepsilon \downarrow 0$ do not commute:
-\[
-\lim_{\delta \downarrow 0} \limsup_{\varepsilon \downarrow 0} \frac{\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr|}{\varepsilon\log(1/\varepsilon)} = 0 \neq \frac{1}{4\sqrt{\pi}} = \lim_{\varepsilon \downarrow 0} \lim_{\delta \downarrow 0} \frac{\cH_{2-\varepsilon}^\delta - \cH_2^\delta}{\varepsilon\log(1/\varepsilon)}.
-\]
-\end{corollary}
-
-The same spectral localization method applies directly to the finite-horizon Pickands constants, the Piterbarg constants, and fixed observation windows.
-
-\begin{mainresult}
-\begin{theorem}[Finite-horizon Pickands constants and Piterbarg constants]\label{thm:piterbarg}
-For every $T > 0$ and every $b > 0$, as $\varepsilon \triangleq 2 - \alpha \downarrow 0$:
-\begin{align}
-\cH_{2-\varepsilon}(T) &= 1 + \frac{T}{\sqrt{\pi}} + \frac{T}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_T\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:HT-asymp} \\
-\cP_{2-\varepsilon}^{b,\R} &= \sqrt{\frac{1+b}{b}} + \frac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:P-two-asymp} \\
-\cP_{2-\varepsilon}^b &= \frac{1}{2}\!\left(1 + \sqrt{\frac{1+b}{b}}\right) + \frac{1}{8\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right). \label{eq:P-one-asymp}
-\end{align}
-\end{theorem}
-\end{mainresult}
-
-\begin{theorem}[A fixed observation interval]\label{thm:windows}
-Let $A<B$ be finite and $c\ge1$. Define
-\[
-V_{\alpha,c}(A,B)\triangleq
-\EE\!\left[\sup_{A\le t\le B}\exp(\sqrt{2}B_\alpha(t)-c|t|^\alpha)\right].
-\]
-Then, as $\varepsilon=2-\alpha\downarrow0$,
-\begin{equation}\label{eq:window-expansion}
-\begin{aligned}
-V_{2-\varepsilon,c}(A,B)-V_{2,c}(A,B)
-&=\frac{\varepsilon\log(1/\varepsilon)}{4\sqrt{\pi}}\,
-   \int_A^B e^{-c(c-1)t^2}\dd t\\
-&\quad+O_{A,B,c}\!\big(\varepsilon\sqrt{\log(1/\varepsilon)}\,
-                     \log\log(1/\varepsilon)\big).
-\end{aligned}
-\end{equation}
-\end{theorem}
-
-When $c = 1$, the leading coefficient in \eqref{eq:window-expansion} depends solely on the interval length $B - A$, reflecting the translation invariance of the unperturbed peak weight; for $c > 1$, it integrates a centered Gaussian weight over the observed window $[A, B]$.
-
-The remainders in Theorems~\ref{thm:pickands-uniform}--\ref{thm:windows} are larger than $\varepsilon$. The next theorem identifies the term of order $\varepsilon$. It involves one new constant, which comes from the local problem at the vertex of the parabola. At distance of order $\sqrt\varepsilon$ from the vertex, the problem becomes the maximum of the parabola $-y^2$ perturbed by a Gaussian process. The variance of the slope of this process grows logarithmically at small scales. If the frequencies below $w$ are removed, the mean of the maximum grows like $\frac12\log(1/w)$ as $w\downarrow0$. The constant $\kappa$ is what remains after this divergent term is subtracted. The precise definition is as follows. For $0<w\le1$, let
+The logarithmic term comes from the frequencies between $1$ and $\varepsilon^{-1/2}$. The term of order $\varepsilon$ comes from the vertex itself, and it involves one new constant $\kappa$. At distance of order $\sqrt\varepsilon$ from the vertex, the problem becomes the maximum of the parabola $-y^2$ perturbed by a Gaussian process. The variance of the slope of this process grows logarithmically at small scales. If the frequencies below $w$ are removed, the mean of the maximum grows like $\frac12\log(1/w)$ as $w\downarrow0$. The constant $\kappa$ is what remains after this divergent term is subtracted. The precise definition is as follows. For $0<w\le1$, let
 \begin{equation}\label{eq:g-w}
 g_w(y)\triangleq2\int_w^\infty\frac{1-\cos(\omega y)}{\omega^3}\dd\omega
 =y^2\Bigl(\log\frac1w+\frac32-\gamma_{\mathrm{E}}-\log|y|\Bigr)+O(w^2y^4),
@@ -310,7 +237,7 @@ and let $G_w$ be the centered Gaussian process with $G_w(0)=0$ and $\EE[(G_w(y)-
 \begin{equation}\label{eq:G-spectral}
 G_w(y)\triangleq\frac1{\sqrt2}\int_{|\omega|>w}\frac{e^{i\omega y}-1}{|\omega|^{3/2}}\dd W(\omega),
 \end{equation}
-where $W$ is the white noise of Section~\ref{sec:spectral}. The increments of $G_w$ are stationary, and its slope at scale $|y|$ has variance of order $\log(1/|y|)$. Let $U$ be uniform on $[0,1]$ and independent of $G_w$. Set $\Gamma_0\triangleq\R$ and $\Gamma_\theta\triangleq\{\theta(j+U):j\in\Z\}$ for $\theta>0$. Lemma~\ref{lem:kappa} shows that the limit
+where $W$ is a complex Gaussian white noise on $\R$ with $W(-\mathrm{d}\omega)=\overline{W(\mathrm{d}\omega)}$. The increments of $G_w$ are stationary, and its slope at scale $|y|$ has variance of order $\log(1/|y|)$. For a grid of mesh $\theta$ on this scale, the vertex falls at a uniform position between two grid points. Let therefore $U$ be uniform on $[0,1]$ and independent of $G_w$. Set $\Gamma_0\triangleq\R$ and $\Gamma_\theta\triangleq\{\theta(j+U):j\in\Z\}$ for $\theta>0$. Lemma~\ref{lem:kappa} shows that the limit
 \begin{equation}\label{eq:kappa-def}
 \kappa(\theta)\triangleq\lim_{w\downarrow0}\Bigl\{\EE\Bigl[\sup_{y\in\Gamma_\theta}\bigl(\sqrt2\,G_w(y)-y^2\bigr)\Bigr]-\frac12\Bigl(\log\frac1w+\frac32-\gamma_{\mathrm{E}}\Bigr)\Bigr\}
 \end{equation}
@@ -355,9 +282,7 @@ where $\beta_c(x)\triangleq x^2\log|x|\,e^{-(c-1)x^2}\Phi(\sqrt2(c-1)x)$ and $\b
 \end{theorem}
 \end{mainresult}
 
-Parts~(ii), (iii), and~(iv) contain Theorems~\ref{thm:piterbarg} and~\ref{thm:windows}, with a smaller remainder. These two theorems are stated separately because their proof uses the same four bands as the uniform estimate of Theorem~\ref{thm:pickands-uniform}. We do not give a rate for the remainder $o(\varepsilon)$.
-
-The theorem is proved in Section~\ref{sec:second-order}. The terms of order $\varepsilon\log\log(1/\varepsilon)$ that appear in intermediate estimates cancel, and the term after the logarithmic one is exactly linear. A Monte Carlo computation gives $\kappa=0.291\pm0.002$ (Section~\ref{subsec:kappa-numerics}). The comparison with the former conjecture becomes quantitative.
+The theorem is proved in Section~\ref{sec:second-order}. We do not give a rate for the remainder $o(\varepsilon)$. The terms of order $\varepsilon\log\log(1/\varepsilon)$ that appear in intermediate estimates cancel, and the term after the logarithmic one is exactly linear. A Monte Carlo computation gives $\kappa=0.291\pm0.002$ (Section~\ref{subsec:kappa-numerics}). The comparison with the former conjecture becomes quantitative.
 
 \begin{corollary}[Comparison with $1/\Gamma(1/\alpha)$]\label{cor:gamma-second}
 As $\alpha=2-\varepsilon\uparrow2$,
@@ -370,9 +295,90 @@ As $\alpha=2-\varepsilon\uparrow2$,
 Subtract the expansion $1/\Gamma(1/(2-\varepsilon))=\frac1{\sqrt\pi}(1+\frac14(\gamma_{\mathrm{E}}+2\log2)\varepsilon)+O(\varepsilon^2)$, computed in the proof of Corollary~\ref{cor:continuous}, from \eqref{eq:second-H} with $\theta=0$.
 \end{proof}
 
+Part~(i) treats grids of mesh $\theta\sqrt\varepsilon$ for fixed $\theta$. The next theorem holds uniformly over all meshes in $[0,1]$, with a larger remainder.
+
+\begin{mainresult}
+\begin{theorem}[Continuous and discrete Pickands constants]\label{thm:pickands-uniform}
+There exist universal constants $\varepsilon_0 \in\oointerval{0}{e^{-10}}$ (so that $\log\log(1/\varepsilon)>2$) and $K > 0$ such that, for all $\varepsilon \in \oointerval{0}{\varepsilon_0}$ and all $\delta \in [0, 1]$,
+\begin{equation}\label{eq:pickands-uniform}
+\left| \cH_{2-\varepsilon}^\delta - \cH_2^\delta - \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\max(\delta, \sqrt{\varepsilon})}\right) \right| \le K\,\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon),
+\end{equation}
+where $\cH_2^0 = 1/\sqrt{\pi}$ and $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ for $\delta > 0$. Moreover, for every fixed $\delta > 0$, there exist $\varepsilon_0(\delta) > 0$ and $K_\delta > 0$ such that
+\begin{equation}\label{eq:pickands-fixed-delta}
+\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr| \le K_\delta\,\varepsilon \qquad \text{for all } \varepsilon \in\oointerval{0}{\varepsilon_0(\delta)}.
+\end{equation}
+\end{theorem}
+\end{mainresult}
+
+For $\delta=0$, the expansions give the behavior of the continuous Pickands constant at $\alpha = 2$, with consequences for differentiability and for the gamma conjecture.
+
+\begin{corollary}[Behavior of $\cH_\alpha$ at $\alpha = 2$]\label{cor:continuous}
+As $\alpha \uparrow 2$,
+\begin{equation}\label{eq:H-alpha-2}
+\cH_\alpha = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,(2 - \alpha)\log\!\left(\frac{1}{2 - \alpha}\right) + O(2-\alpha).
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
+\item $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{(2-\alpha)\log\frac{1}{2-\alpha}} = \frac{1}{4\sqrt{\pi}}$, and consequently $\lim_{\alpha \uparrow 2} \frac{\cH_\alpha - \cH_2}{\alpha - 2} = -\infty$; thus $\alpha \mapsto \cH_\alpha$ is not left-differentiable and not Lipschitz continuous at $\alpha = 2$.
+\item There exists $\alpha_0 \in \oointerval{1}{2}$ such that $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha \in \oointerval{\alpha_0}{2}$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:pickands-uniform} also governs the simultaneous limit $\alpha \uparrow 2$ and $\delta \downarrow 0$, with a change of regime at $\delta \asymp \sqrt{\varepsilon}$.
+
+\begin{corollary}[Joint limit]\label{cor:joint}
+Let $\delta = \delta(\varepsilon) \in \ocinterval{0}{1}$ satisfy $\delta(\varepsilon) \to 0$ as $\varepsilon \downarrow 0$ and $\lim_{\varepsilon \downarrow 0} \frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} = \theta \in [0, \infty]$. Then
+\begin{equation}\label{eq:joint-limit}
+\lim_{\varepsilon \downarrow 0} \frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{\min(2\theta, 1)}{4\sqrt{\pi}}.
+\end{equation}
+In particular, at the scale $\varepsilon\log(1/\varepsilon)$, the limits $\delta \downarrow 0$ and $\varepsilon \downarrow 0$ do not commute:
+\[
+\lim_{\delta \downarrow 0} \limsup_{\varepsilon \downarrow 0} \frac{\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr|}{\varepsilon\log(1/\varepsilon)} = 0 \neq \frac{1}{4\sqrt{\pi}} = \lim_{\varepsilon \downarrow 0} \lim_{\delta \downarrow 0} \frac{\cH_{2-\varepsilon}^\delta - \cH_2^\delta}{\varepsilon\log(1/\varepsilon)}.
+\]
+\end{corollary}
+
+The four bands also apply to the finite-horizon Pickands constants, the Piterbarg constants, and fixed observation windows. The next two theorems are contained in parts~(ii), (iii), and~(iv) of Theorem~\ref{thm:second-order}, which have a smaller remainder. We state them because their proof in Section~\ref{sec:piterbarg} is shorter and gives an explicit rate for the remainder.
+
+\begin{mainresult}
+\begin{theorem}[Finite-horizon Pickands constants and Piterbarg constants]\label{thm:piterbarg}
+For every $T > 0$ and every $b > 0$, as $\varepsilon \triangleq 2 - \alpha \downarrow 0$:
+\begin{align}
+\cH_{2-\varepsilon}(T) &= 1 + \frac{T}{\sqrt{\pi}} + \frac{T}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_T\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:HT-asymp} \\
+\cP_{2-\varepsilon}^{b,\R} &= \sqrt{\frac{1+b}{b}} + \frac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right), \label{eq:P-two-asymp} \\
+\cP_{2-\varepsilon}^b &= \frac{1}{2}\!\left(1 + \sqrt{\frac{1+b}{b}}\right) + \frac{1}{8\sqrt{b(1+b)}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O_b\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right). \label{eq:P-one-asymp}
+\end{align}
+\end{theorem}
+\end{mainresult}
+
+\begin{theorem}[A fixed observation interval]\label{thm:windows}
+Let $A<B$ be finite and $c\ge1$. Define
+\[
+V_{\alpha,c}(A,B)\triangleq
+\EE\!\left[\sup_{A\le t\le B}\exp(\sqrt{2}B_\alpha(t)-c|t|^\alpha)\right].
+\]
+Then, as $\varepsilon=2-\alpha\downarrow0$,
+\begin{equation}\label{eq:window-expansion}
+\begin{aligned}
+V_{2-\varepsilon,c}(A,B)-V_{2,c}(A,B)
+&=\frac{\varepsilon\log(1/\varepsilon)}{4\sqrt{\pi}}\,
+   \int_A^B e^{-c(c-1)t^2}\dd t\\
+&\quad+O_{A,B,c}\!\big(\varepsilon\sqrt{\log(1/\varepsilon)}\,
+                     \log\log(1/\varepsilon)\big).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+When $c = 1$, the leading coefficient in \eqref{eq:window-expansion} depends solely on the interval length $B - A$, reflecting the translation invariance of the unperturbed peak weight; for $c > 1$, it integrates a centered Gaussian weight over the observed window $[A, B]$.
+
 \subsection{Numerical value of \texorpdfstring{$\kappa$}{kappa} and accuracy of the expansion}\label{subsec:kappa-numerics}
 
-The values below are simulated and are not used in any proof. We simulated $G_w$ on $[-5,5]$ with $w=0.1$ and $w=0.03$, on nested grids of mesh $0.01$, $0.02$, and $0.04$, with $1.28\times10^6$ paths for each $w$. Half the squared mean slope on $[-1,1]$, whose expectation is known, serves as a control variate. The loss due to the grid is expected to be linear in the mesh, because the second differences of $G_w$ over a step $y$ have standard deviation of order $y$. This argument is heuristic, and the error of the extrapolation is not included in the standard errors. Linear extrapolation to mesh $0$ gives $0.2917\pm0.0012$ for $w=0.1$ and $0.2912\pm0.0017$ for $w=0.03$, where the errors are standard errors. Table~\ref{tab:kappa} gives values of $\kappa(\theta)$. They show the cost of a grid at the critical scale: $\kappa(\theta)$ decreases almost linearly for small $\theta$ and becomes negative for $\theta$ between $0.6$ and $0.8$.
+The values below are simulated and are not used in any proof. We simulated $G_w$ on $[-5,5]$ with $w=0.1$ and $w=0.03$, on nested grids of mesh $0.01$, $0.02$, and $0.04$, with $1.28\times10^6$ paths for each $w$. Half the squared mean slope on $[-1,1]$, whose expectation is known, serves as a control variate. The loss due to the grid is expected to be linear in the mesh, because the second differences of $G_w$ over a step $y$ have standard deviation of order $y$. This argument is heuristic, and the error of the extrapolation is not included in the standard errors, here and in the abstract. Linear extrapolation to mesh $0$ gives $0.2917\pm0.0012$ for $w=0.1$ and $0.2912\pm0.0017$ for $w=0.03$, where the errors are standard errors. Table~\ref{tab:kappa} gives values of $\kappa(\theta)$. They show the cost of a grid at the critical scale: $\kappa(\theta)$ decreases almost linearly for small $\theta$ and becomes negative for $\theta$ between $0.6$ and $0.8$.
+
+For large $\theta$, only the two grid points next to the vertex matter. A heuristic computation with these two points gives
+\begin{equation}\label{eq:kappa-large}
+\kappa(\theta)=-\frac{\theta^2}{12}-\frac12\log\theta+o(1)\qquad(\theta\to\infty).
+\end{equation}
+We do not prove this formula. The simulation supports it (Figure~\ref{fig:kappa-theta}): for $\theta=4,5,6$, the simulated values are $-2.026$, $-2.885$, and $-3.898$, and the two explicit terms give $-2.026$, $-2.888$, and $-3.896$. With $\delta=\theta\sqrt\varepsilon$, the first term is the difference $\sqrt\pi\cH_2^\delta-1=-\delta^2/12+O(\delta^4)$, and the second one is the difference between the logarithmic terms of Theorem~\ref{thm:pickands-uniform} for the meshes $\delta$ and $\sqrt\varepsilon$. The formula thus connects Theorem~\ref{thm:second-order}(i) with Theorem~\ref{thm:pickands-uniform}.
 
 \begin{table}[!ht]
 \centering\small
@@ -457,94 +463,34 @@ $\cP_\alpha^{b,\R}$, $\cP_\alpha^b$ as $\alpha \uparrow 2$ & $\cP_2^{b,\R} = \sq
 \end{tabular}
 \end{table}
 
-The following example gives numerical values on both sides of the critical mesh $\delta \asymp \sqrt{\varepsilon}$ of Theorem~\ref{thm:pickands-uniform} and Corollary~\ref{cor:joint}. Figure~\ref{fig:asymptotic-profiles} shows the same comparison.
+The following example gives numerical values on both sides of the critical mesh $\delta \asymp \sqrt{\varepsilon}$. It shows that the term of order $\varepsilon$ cannot be neglected for these values of $\alpha$.
 
 \begin{example}[Mesh resolution near $\alpha = 2$]\label{ex:mesh-crossover}
-Consider the two indices closest to $2$ in Table~\ref{tab:values}: $\alpha = 1.95$ ($\varepsilon = 0.05$, critical scale $\sqrt{\varepsilon} \approx 0.2236$) and $\alpha = 1.998$ ($\varepsilon = 0.002$, critical scale $\sqrt{\varepsilon} \approx 0.0447$). Compare the continuous leading term $\frac{1}{4\sqrt{\pi}}\varepsilon\log(1/\varepsilon)$ with the discrete leading term $\frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ on two lattices: a moderate mesh $\delta = 0.25$ (whose crossover lies at $\alpha = 2 - \delta^2 = 1.9375$, marked by a hollow circle in Figure~\ref{fig:asymptotic-profiles}(a)) and the fine simulation mesh $\delta_{\mathrm{DY}} = 2^{-18} \approx 3.81 \times 10^{-6}$ employed by Dieker and Yakir \cite{DiekerYakir2014}.
+Consider the two indices closest to $2$ in Table~\ref{tab:values} and the mesh $\delta=0.25$, for which $\cH_2^{0.25}\approx0.56126$. We compare the increase $\cH_{2-\varepsilon}^{0.25}-\cH_2^{0.25}$ due to $\varepsilon$ with the increase $\cH_{2-\varepsilon}-\cH_2$ in continuous time. The values of $\cH_{2-\varepsilon}^{0.25}$ come from a simulation of the ratio in Proposition~\ref{prop:DY} with $2\times10^6$ paths, whose standard error is at most $5\times10^{-5}$.
 \begin{itemize}[leftmargin=2em]
-\item At $\alpha = 1.95$, the mesh $\delta = 0.25$ sits only slightly above $\sqrt{\varepsilon} \approx 0.2236$: the continuous leading logarithmic correction is $0.02113$, while on $\delta = 0.25$ it equals $0.01955$, still capturing $\log(1/\delta)/\log(1/\sqrt{\varepsilon}) \approx 92.6\,\%$ of the continuous lift (with a baseline shift $\cH_2 - \cH_2^{0.25} \approx 0.56419 - 0.56126 = 0.00292$).
-\item At $\alpha = 1.998$, the same mesh $\delta = 0.25$ exceeds $\sqrt{\varepsilon} \approx 0.0447$ by more than a factor of five. The discrete leading correction falls to $0.00078$ compared with $0.00175$ in continuous time (retaining only $44.6\,\%$ of the continuous logarithmic lift), and the baseline discretization deficit $0.00292$ outweighs the entire continuous logarithmic term, leaving $\cH_2^{0.25} + 0.00078 \approx 0.5620$ strictly below $\cH_2 \approx 0.5642$.
-\item By contrast, for Dieker and Yakir's grid $\delta_{\mathrm{DY}} = 2^{-18}$, the crossover $\varepsilon = \delta_{\mathrm{DY}}^2 = 2^{-36} \approx 1.46 \times 10^{-11}$ is orders of magnitude smaller than $0.002$. At both $\alpha = 1.95$ and $\alpha = 1.998$, $\delta_{\mathrm{DY}} \ll \sqrt{\varepsilon}$, the baseline shift $\cH_2 - \cH_2^{\delta_{\mathrm{DY}}} \approx \delta_{\mathrm{DY}}^2/(12\sqrt{\pi}) \approx 6.84 \times 10^{-13}$ is negligible, and the grid resolves the full continuous logarithmic correction.
+\item For $\alpha=1.95$, $\varepsilon=0.05$ and $\sqrt\varepsilon\approx0.224$, so the mesh is slightly larger than the critical scale, with $\theta\approx1.12$. The simulation gives $\cH_{1.95}^{0.25}\approx0.5789$, an increase of $0.0177$. In continuous time, Theorem~\ref{thm:second-order} gives an increase of $0.0293$ and the simulated value of Table~\ref{tab:values} an increase of $0.0302$. The grid thus keeps about $60\,\%$ of the increase. The logarithmic terms alone would give $93\,\%$.
+\item For $\alpha=1.998$, $\varepsilon=0.002$ and $\sqrt\varepsilon\approx0.045$, so $\theta\approx5.6$. The simulation gives $\cH_{1.998}^{0.25}\approx0.56203$, an increase of $0.00076$, whereas Theorem~\ref{thm:second-order} gives $0.00208$ in continuous time. The grid keeps about $37\,\%$ of the increase, and $\cH_{1.998}^{0.25}$ is smaller than $\cH_2\approx0.56419$.
+\item Dieker and Yakir \cite{DiekerYakir2014} use the mesh $2^{-18}\approx3.8\times10^{-6}$, which is much smaller than $\sqrt\varepsilon$ in both cases. Here $\theta\le10^{-4}$, and the values of Table~\ref{tab:kappa} for small $\theta$ suggest that the loss due to the grid is negligible.
 \end{itemize}
-Although these leading terms omit the term of order $\varepsilon$, given by $\kappa(\theta)$ at the scale $\delta=\theta\sqrt\varepsilon$, this comparison agrees with Theorem~\ref{thm:pickands-uniform}: a numerical scheme for the continuous Pickands constant near $\alpha = 2$ needs a mesh $\delta \ll \sqrt{2 - \alpha}$.
+A numerical scheme for the continuous Pickands constant near $\alpha = 2$ thus needs a mesh $\delta \ll \sqrt{2 - \alpha}$.
 \end{example}
 
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[
-  group style={
-    group size=2 by 1,
-    horizontal sep=1.9cm,
-  },
-  width=7.3cm,
-  height=6.4cm,
-  tick label style={font=\footnotesize},
-  label style={font=\small},
-  title style={font=\small, yshift=1pt},
-  legend style={font=\scriptsize, fill=white, fill opacity=0.94, draw=black!25, rounded corners=1pt, inner sep=2pt, row sep=-0.5pt},
-  grid=major,
-  major grid style={black!8},
-  axis lines=left, axis line style={-},
-]
-
-\nextgroupplot[
-  title={(a) Leading terms for $\cH_\alpha^\delta$},
-  xlabel={$\alpha$},
-  ylabel={},
-  xmin=1.795, xmax=2.006,
-  ymin=0.540, ymax=0.655,
-  xtick={1.80,1.85,1.90,1.95,2.00},
-  ytick={0.56,0.58,0.60,0.62,0.64},
-  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
-  legend style={at={(0.99,1.02)}, anchor=north east, draw=none, fill=none},
-  legend cell align=left,
-]
-\addplot[figBlue, very thick] coordinates {(1.800000,0.609591) (1.805509,0.609107) (1.810927,0.608609) (1.816252,0.608098) (1.821487,0.607575) (1.826631,0.607040) (1.831685,0.606493) (1.836650,0.605935) (1.841526,0.605366) (1.846313,0.604787) (1.851013,0.604199) (1.855625,0.603600) (1.860151,0.602993) (1.864590,0.602377) (1.868944,0.601754) (1.873212,0.601122) (1.877396,0.600484) (1.881497,0.599839) (1.885513,0.599187) (1.889447,0.598530) (1.893299,0.597867) (1.897069,0.597199) (1.900758,0.596527) (1.904366,0.595851) (1.907895,0.595171) (1.911344,0.594488) (1.914715,0.593803) (1.918007,0.593115) (1.921222,0.592425) (1.924361,0.591734) (1.927423,0.591042) (1.930409,0.590349) (1.933320,0.589657) (1.936157,0.588965) (1.938921,0.588274) (1.941611,0.587584) (1.944229,0.586896) (1.946775,0.586210) (1.949250,0.585527) (1.951655,0.584847) (1.953990,0.584170) (1.956256,0.583498) (1.958454,0.582830) (1.960584,0.582167) (1.962648,0.581509) (1.964645,0.580857) (1.966576,0.580211) (1.968443,0.579572) (1.970246,0.578940) (1.971985,0.578316) (1.973663,0.577700) (1.975278,0.577092) (1.976832,0.576493) (1.978327,0.575903) (1.979761,0.575323) (1.981138,0.574753) (1.982456,0.574194) (1.983718,0.573646) (1.984924,0.573109) (1.986074,0.572585) (1.987170,0.572072) (1.988213,0.571573) (1.989203,0.571086) (1.990141,0.570613) (1.991029,0.570154) (1.991867,0.569710) (1.992656,0.569280) (1.993397,0.568865) (1.994091,0.568466) (1.994740,0.568083) (1.995344,0.567716) (1.995904,0.567365) (1.996422,0.567032) (1.996899,0.566716) (1.997335,0.566418) (1.997732,0.566137) (1.998091,0.565875) (1.998414,0.565632) (1.998702,0.565407) (1.998956,0.565201) (1.999177,0.565014) (1.999368,0.564847) (1.999529,0.564699) (1.999663,0.564570) (1.999770,0.564461) (1.999855,0.564371) (1.999917,0.564300) (1.999959,0.564247) (1.999985,0.564213) (1.999997,0.564194) (2.000000,0.564190)};
-\addlegendentry{$\delta = 0$ (continuous)}
-\addplot[figTeal, thick] coordinates {(1.800000,0.606666) (1.805509,0.606182) (1.810927,0.605684) (1.816252,0.605173) (1.821487,0.604650) (1.826631,0.604115) (1.831685,0.603568) (1.836650,0.603010) (1.841526,0.602442) (1.846313,0.601863) (1.851013,0.601274) (1.855625,0.600676) (1.860151,0.600068) (1.864590,0.599453) (1.868944,0.598829) (1.873212,0.598198) (1.877396,0.597559) (1.881497,0.596914) (1.885513,0.596262) (1.889447,0.595605) (1.893299,0.594942) (1.897069,0.594275) (1.900758,0.593603) (1.904366,0.592926) (1.907895,0.592247) (1.911344,0.591564) (1.914715,0.590878) (1.918007,0.590190) (1.921222,0.589500) (1.924361,0.588809) (1.927423,0.588117) (1.930409,0.587425) (1.933320,0.586732) (1.936157,0.586040) (1.937500,0.585706) (1.938921,0.585151) (1.941611,0.584099) (1.944229,0.583075) (1.946775,0.582079) (1.949250,0.581111) (1.951655,0.580171) (1.953990,0.579258) (1.956256,0.578371) (1.958454,0.577512) (1.960584,0.576679) (1.962648,0.575872) (1.964645,0.575091) (1.966576,0.574336) (1.968443,0.573606) (1.970246,0.572901) (1.971985,0.572220) (1.973663,0.571565) (1.975278,0.570933) (1.976832,0.570325) (1.978327,0.569741) (1.979761,0.569179) (1.981138,0.568641) (1.982456,0.568126) (1.983718,0.567632) (1.984924,0.567161) (1.986074,0.566711) (1.987170,0.566282) (1.988213,0.565874) (1.989203,0.565487) (1.990141,0.565120) (1.991029,0.564773) (1.991867,0.564446) (1.992656,0.564137) (1.993397,0.563847) (1.994091,0.563575) (1.994740,0.563322) (1.995344,0.563086) (1.995904,0.562866) (1.996422,0.562664) (1.996899,0.562478) (1.997335,0.562307) (1.997732,0.562152) (1.998091,0.562011) (1.998414,0.561885) (1.998702,0.561773) (1.998956,0.561673) (1.999177,0.561587) (1.999368,0.561512) (1.999529,0.561449) (1.999663,0.561397) (1.999770,0.561355) (1.999855,0.561322) (1.999917,0.561297) (1.999959,0.561281) (1.999985,0.561271) (1.999997,0.561266) (2.000000,0.561265)};
-\addlegendentry{$\delta = 0.25$}
-\addplot[figOrange, thick, densely dashed] coordinates {(1.800000,0.602158) (1.805509,0.601673) (1.810927,0.601176) (1.816252,0.600665) (1.821487,0.600142) (1.826631,0.599607) (1.831685,0.599060) (1.836650,0.598502) (1.840000,0.598113) (1.841526,0.597719) (1.846313,0.596482) (1.851013,0.595267) (1.855625,0.594075) (1.860151,0.592905) (1.864590,0.591757) (1.868944,0.590632) (1.873212,0.589529) (1.877396,0.588447) (1.881497,0.587387) (1.885513,0.586349) (1.889447,0.585332) (1.893299,0.584337) (1.897069,0.583362) (1.900758,0.582409) (1.904366,0.581476) (1.907895,0.580564) (1.911344,0.579672) (1.914715,0.578801) (1.918007,0.577950) (1.921222,0.577119) (1.924361,0.576308) (1.927423,0.575516) (1.930409,0.574744) (1.933320,0.573992) (1.936157,0.573259) (1.938921,0.572544) (1.941611,0.571849) (1.944229,0.571172) (1.946775,0.570514) (1.949250,0.569874) (1.951655,0.569253) (1.953990,0.568649) (1.956256,0.568063) (1.958454,0.567495) (1.960584,0.566945) (1.962648,0.566411) (1.964645,0.565895) (1.966576,0.565396) (1.968443,0.564913) (1.970246,0.564447) (1.971985,0.563998) (1.973663,0.563564) (1.975278,0.563147) (1.976832,0.562745) (1.978327,0.562359) (1.979761,0.561988) (1.981138,0.561632) (1.982456,0.561291) (1.983718,0.560965) (1.984924,0.560653) (1.986074,0.560356) (1.987170,0.560073) (1.988213,0.559803) (1.989203,0.559547) (1.990141,0.559305) (1.991029,0.559075) (1.991867,0.558859) (1.992656,0.558655) (1.993397,0.558463) (1.994091,0.558284) (1.994740,0.558116) (1.995344,0.557960) (1.995904,0.557815) (1.996422,0.557681) (1.996899,0.557558) (1.997335,0.557445) (1.997732,0.557343) (1.998091,0.557250) (1.998414,0.557166) (1.998702,0.557092) (1.998956,0.557026) (1.999177,0.556969) (1.999368,0.556920) (1.999529,0.556878) (1.999663,0.556844) (1.999770,0.556816) (1.999855,0.556794) (1.999917,0.556778) (1.999959,0.556767) (1.999985,0.556760) (1.999997,0.556757) (2.000000,0.556756)};
-\addlegendentry{$\delta = 0.40$}
-\addplot[figPurple, thick, dashdotted] coordinates {(1.800000,0.576532) (1.805509,0.575738) (1.810927,0.574957) (1.816252,0.574190) (1.821487,0.573435) (1.826631,0.572694) (1.831685,0.571966) (1.836650,0.571250) (1.841526,0.570548) (1.846313,0.569858) (1.851013,0.569180) (1.855625,0.568516) (1.860151,0.567864) (1.864590,0.567224) (1.868944,0.566597) (1.873212,0.565982) (1.877396,0.565379) (1.881497,0.564788) (1.885513,0.564209) (1.889447,0.563642) (1.893299,0.563087) (1.897069,0.562544) (1.900758,0.562012) (1.904366,0.561492) (1.907895,0.560984) (1.911344,0.560487) (1.914715,0.560001) (1.918007,0.559527) (1.921222,0.559063) (1.924361,0.558611) (1.927423,0.558170) (1.930409,0.557739) (1.933320,0.557320) (1.936157,0.556911) (1.938921,0.556513) (1.941611,0.556125) (1.944229,0.555748) (1.946775,0.555381) (1.949250,0.555024) (1.951655,0.554678) (1.953990,0.554341) (1.956256,0.554015) (1.958454,0.553698) (1.960584,0.553391) (1.962648,0.553094) (1.964645,0.552806) (1.966576,0.552528) (1.968443,0.552259) (1.970246,0.551999) (1.971985,0.551748) (1.973663,0.551507) (1.975278,0.551274) (1.976832,0.551050) (1.978327,0.550834) (1.979761,0.550628) (1.981138,0.550429) (1.982456,0.550239) (1.983718,0.550058) (1.984924,0.549884) (1.986074,0.549718) (1.987170,0.549560) (1.988213,0.549410) (1.989203,0.549267) (1.990141,0.549132) (1.991029,0.549004) (1.991867,0.548883) (1.992656,0.548770) (1.993397,0.548663) (1.994091,0.548563) (1.994740,0.548469) (1.995344,0.548382) (1.995904,0.548301) (1.996422,0.548227) (1.996899,0.548158) (1.997335,0.548095) (1.997732,0.548038) (1.998091,0.547986) (1.998414,0.547940) (1.998702,0.547898) (1.998956,0.547862) (1.999177,0.547830) (1.999368,0.547802) (1.999529,0.547779) (1.999663,0.547760) (1.999770,0.547744) (1.999855,0.547732) (1.999917,0.547723) (1.999959,0.547717) (1.999985,0.547713) (1.999997,0.547712) (2.000000,0.547711)};
-\addlegendentry{$\delta = 0.60$}
-\addplot[figBlue!30, thin, dotted] coordinates {(1.795,0.564190) (2.0,0.564190)};
-\addplot[figPurple!30, thin, dotted] coordinates {(1.795,0.547711) (2.0,0.547711)};
-\addplot[only marks, mark=*, mark size=1.8pt, figBlue] coordinates {(2.0,0.564190)};
-\addplot[only marks, mark=*, mark size=1.8pt, figTeal] coordinates {(2.0,0.561265)};
-\addplot[only marks, mark=*, mark size=1.8pt, figOrange] coordinates {(2.0,0.556756)};
-\addplot[only marks, mark=*, mark size=1.8pt, figPurple] coordinates {(2.0,0.547711)};
-\addplot[only marks, mark=o, mark size=2.6pt, thick, figTeal] coordinates {(1.937500,0.585706)};
-\addplot[only marks, mark=o, mark size=2.6pt, thick, figOrange] coordinates {(1.840000,0.598113)};
-
-\nextgroupplot[
-  title={(b) Limit in \eqref{eq:joint-limit}},
-  xlabel={$\theta$},
-  ylabel={},
-  xmin=-0.05, xmax=1.12,
-  ymin=-0.014, ymax=0.184,
-  xtick={0,0.25,0.5,0.75,1.0},
-  ytick={0,0.070524,0.141047},
-  yticklabels={$0$, $\frac{1}{8\sqrt{\pi}}$, $\frac{1}{4\sqrt{\pi}}$},
-]
-\fill[figOrange!12] (axis cs:0,0) rectangle (axis cs:0.5,0.184);
-\fill[figBlue!8] (axis cs:0.5,0) rectangle (axis cs:1.12,0.184);
-\draw[figGray, dashed, semithick] (axis cs:0.5,-0.014) -- (axis cs:0.5,0.184);
-\addplot[figBlue, ultra thick] coordinates {(0,0) (0.5,0.141047) (1.12,0.141047)};
-\addplot[only marks, mark=*, mark size=2.4pt, figPurple] coordinates {(0,0)};
-\addplot[only marks, mark=*, mark size=2.4pt, figBlue] coordinates {(0.5,0.141047)};
-\node[font=\scriptsize, text=figOrange!75!black, align=center] at (axis cs:0.25,0.165) {mesh coarser\\[-2pt]than $\sqrt{\varepsilon}$};
-\node[font=\scriptsize, text=figBlue, align=center] at (axis cs:0.81,0.165) {mesh finer\\[-2pt]than $\sqrt{\varepsilon}$};
-
-\end{groupplot}
+\begin{axis}[width=11.5cm, height=6.6cm, xlabel={$\theta=\delta/\sqrt\varepsilon$}, ylabel={$\kappa(\theta)$}, xmin=0, xmax=6.3, ymin=-4.2, ymax=0.7, axis lines=left, axis line style={-}, grid=major, major grid style={black!10}, tick label style={font=\footnotesize}, label style={font=\small}, legend style={at={(0.03,0.05)}, anchor=south west, draw=none, fill=white, font=\footnotesize}, legend cell align=left]
+\addplot[black!60, dashed, thick, domain=0.35:6.2, samples=80] {-x^2/12-ln(x)/2};
+\addplot[only marks, mark=*, mark size=1.8pt, figBlue] coordinates {(0,0.292)(0.1,0.247)(0.2,0.203)(0.3,0.158)(0.4,0.113)(0.6,0.021)(0.8,-0.072)(1,-0.168)(1.5,-0.418)(2,-0.689)(3,-1.298)(4,-2.026)(5,-2.885)(6,-3.898)};
+\legend{{$-\frac{\theta^2}{12}-\frac12\log\theta$ (heuristic, for large $\theta$)}, simulated values}
+\end{axis}
 \end{tikzpicture}
-\caption{Effect of the lattice mesh. (a) The leading terms $\cH_2^\delta + \frac{1}{2\sqrt{\pi}}\varepsilon\log(1/\max(\delta, \sqrt{\varepsilon}))$ in Theorem~\ref{thm:pickands-uniform} as functions of $\alpha = 2 - \varepsilon$ (excluding the remainder); solid dots at $\alpha = 2$ denote the exact baselines $\cH_2^\delta$, and hollow circles mark the crossover $\alpha = 2 - \delta^2$, above which $\max(\delta, \sqrt{\varepsilon}) = \delta$ and the leading profile becomes linear. (b) The piecewise-linear limit $\min(2\theta, 1)/(4\sqrt{\pi})$ of Corollary~\ref{cor:joint} along a sequence of meshes $\delta = \varepsilon^{\theta + o(1)}$.}
-\label{fig:asymptotic-profiles}
+\caption{The constant $\kappa(\theta)$ of Theorem~\ref{thm:second-order}(i) for a grid of mesh $\delta=\theta\sqrt\varepsilon$. The dots are simulated values, with standard errors of at most $0.005$. The value at $\theta=0$ is $\kappa$, the constant of the continuous case. The dashed curve is the heuristic formula~\eqref{eq:kappa-large}.}
+\label{fig:kappa-theta}
 \end{figure}
 
 \subsection{Method and proof outline}\label{subsec:method}
 
-To turn the heuristic scaling above into rigorous estimates with uniform error control, we combine the spectral representation of fractional Brownian motion with a four-band frequency splitting and the Dieker--Yakir expectation formula; Figure~\ref{fig:proof-dependencies} summarizes the logical structure of the proofs.
+To prove these results, we combine the spectral representation of fractional Brownian motion with a four-band frequency splitting and the Dieker--Yakir expectation formula; Figure~\ref{fig:proof-dependencies} summarizes the logical structure of the proofs.
 
 \begin{figure}[!ht]
 \centering
@@ -574,16 +520,19 @@ To turn the heuristic scaling above into rigorous estimates with uniform error c
 \node[analytic] (rep) at (0.00,-1.55) {\textbf{Limit-free representation}\\
   Uniform moments\\
   Proposition~\ref*{prop:DY}};
-\node[analytic] (bands) at (4.80,0.00) {\textbf{Four independent bands}\\
-  Spectral form of $B_{2-\varepsilon}$\\
-  Lemmas~\ref*{lem:spectral} and~\ref*{lem:band-bounds}};
-\node[analytic] (loc) at (4.80,-1.55) {\textbf{Localization of the peak}\\
+\node[analytic] (spec) at (4.80,0.00) {\textbf{Spectral representation}\\
+  of $B_{2-\varepsilon}$\\
+  Lemma~\ref*{lem:spectral}};
+\node[analytic] (bands) at (4.80,-1.55) {\textbf{Four independent bands}\\
+  Variances and suprema\\
+  Lemma~\ref*{lem:band-bounds}};
+\node[analytic] (loc) at (4.80,-3.10) {\textbf{Localization of the peak}\\
   A good event\\
   Lemmas~\ref*{lem:drift-error} and~\ref*{lem:localization}};
-\node[analytic] (lift) at (9.60,-1.55) {\textbf{Local peak expansion}\\
+\node[analytic] (lift) at (9.60,-3.10) {\textbf{Local peak expansion}\\
   Completing the square\\
   Proposition~\ref*{prop:local-max}, Lemma~\ref*{lem:baseline}};
-\node[analytic] (pois) at (9.60,-3.10) {\textbf{Grids}\\
+\node[analytic] (pois) at (9.60,-4.65) {\textbf{Grids}\\
   Poisson summation\\
   Lemmas~\ref*{lem:poisson} and~\ref*{lem:denom}};
 \node[result] (piter) at (14.40,-1.55) {\textbf{Piterbarg constants}\\
@@ -603,19 +552,21 @@ To turn the heuristic scaling above into rigorous estimates with uniform error c
   Theorem~\ref*{thm:second-order}};
 \begin{scope}[on background layer]
   \node[panel, fit=(order)(piter)(unif)(cors)] {};
-  \draw[dependency] (bands) -- (two);
+  \draw[dependency] (spec) -- (two);
+  \draw[dependency] (spec) -- (bands);
   \draw[dependency] (two) -- (order);
   \draw[dependency] (rep.east) -- ++(0.2,0) |- (9.60,-0.775) -- (two.south);
+  \draw[dependency] ([yshift=-1.5mm]pois.east) -- ++(0.55,0) |- ([yshift=-2mm]order.west);
   \draw[dependency] (dy) -- (rep);
   \draw[dependency] (bands) -- (loc);
   \draw[dependency] (loc) -- (lift);
-  \draw[dependency] (lift) -- (piter);
-  \draw[dependency] (lift.east) -- ++(0.4,0) |- (unif.west);
+  \draw[dependency] ([yshift=1.5mm]lift.east) -- ++(0.2,0) |- (piter.west);
+  \draw[dependency] (lift) -- (unif);
   \draw[dependency] (rep.south) |- (pois.west);
-  \draw[dependency] (pois) -- (unif);
+  \draw[dependency] ([yshift=1.5mm]pois.east) -- ++(0.35,0) |- ([yshift=-2mm]unif.west);
   \draw[dependency] (unif) -- (cors);
 \end{scope}
-\begin{scope}[shift={(-1.90,-5.67)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+\begin{scope}[shift={(-1.90,-7.30)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
   \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
   \node at (0.4,1.69) {Result of the paper};
   \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
@@ -627,7 +578,7 @@ To turn the heuristic scaling above into rigorous estimates with uniform error c
 \end{scope}
 \end{tikzpicture}
 }
-\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it.}
+\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it. Lemma~\ref{lem:piterbarg-Lq}, used for the Piterbarg constants in both proofs, is not shown.}
 \label{fig:proof-dependencies}
 \end{figure}
 
@@ -661,7 +612,7 @@ The remainder of the paper is organized as follows. Section~\ref{sec:prelim} est
 
 \section{Limit-Free Representations and Uniform Bounds}\label{sec:prelim}
 
-Because Definition~\ref{def:constants} characterizes $\cH_\alpha^\delta$ as a long-horizon limit as $T \to \infty$, direct perturbation around $\alpha = 2$ inside \eqref{eq:H-delta-def} is obstructed by errors that accumulate with $T$. The Dieker--Yakir representation \cite{DiekerYakir2014, DebickiEngelkeHashorva2017} removes this horizon limit by expressing $\cH_\alpha^\delta$ as the expectation of a single self-normalized ratio $Q_\alpha^\delta$ on $\delta\Z$, whose numerator isolates the local peak lift while its denominator averages out macro-scale fluctuations. In order to restrict expectations safely to high-probability localization events in Sections~\ref{sec:piterbarg} and~\ref{sec:pickands}, we establish in this section a self-contained proof of the limit-free representation together with uniform stretched-exponential tail and moment bounds on $Q_\alpha^\delta$ and on the Piterbarg suprema over $\alpha \in [3/2, 2]$, as well as the exact $\alpha = 2$ baseline evaluations.
+Because Definition~\ref{def:constants} characterizes $\cH_\alpha^\delta$ as a long-horizon limit as $T \to \infty$, direct perturbation around $\alpha = 2$ inside \eqref{eq:H-delta-def} is obstructed by errors that accumulate with $T$. For $\alpha=2$, for instance, $\cH_2(T)=1+T/\sqrt\pi$ grows with $T$, whereas the ratio $Q_2^0$ below is equal to the constant $1/\sqrt\pi$. The Dieker--Yakir representation \cite{DiekerYakir2014, DebickiEngelkeHashorva2017} removes this horizon limit by expressing $\cH_\alpha^\delta$ as the expectation of a single self-normalized ratio $Q_\alpha^\delta$ on $\delta\Z$, whose numerator isolates the local peak lift while its denominator averages out macro-scale fluctuations. In order to restrict expectations safely to high-probability localization events in Sections~\ref{sec:piterbarg} and~\ref{sec:pickands}, we establish in this section a self-contained proof of the limit-free representation together with uniform stretched-exponential tail and moment bounds on $Q_\alpha^\delta$ and on the Piterbarg suprema over $\alpha \in [3/2, 2]$, as well as the exact $\alpha = 2$ baseline evaluations.
 
 Throughout the paper, $K, K_1, K_2, \dots$ and $\iota, \iota_1, \iota_2, \dots$ denote positive constants that do not depend on $\varepsilon$ or $\delta$ (dependencies on fixed parameters such as $b$, $c$, $p$, $T$, or $\delta$ are indicated by subscripts). We write $\log_+ x \triangleq \max(0, \log x)$ for $x > 0$. For $\delta \ge 0$, let $\lambda_\delta$ denote Lebesgue measure on $\R$ if $\delta = 0$, and the scaled counting measure on $\delta\Z$ defined by
 \[
@@ -685,6 +636,8 @@ In particular, $\sup_{\alpha \in [3/2, 2],\, \delta \ge 0} \EE[(Q_\alpha^\delta)
 \item At $\alpha = 2$, we have $\cH_2^0 = 1/\sqrt{\pi}$, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ for all $\delta > 0$, $\cH_2(T) = 1 + T/\sqrt{\pi}$ for all $T > 0$, and $\cP_2^{b,\R} = \sqrt{(1+b)/b}$, $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$ for all $b > 0$.
 \end{enumerate}
 \end{proposition}
+
+Part~(ii) is due to Dieker and Yakir~\cite{DiekerYakir2014}; see also~\cite{DebickiEngelkeHashorva2017}. For fixed $\alpha$, Bisewski and Jasnovidov~\cite{BisewskiJasnovidov2025} bound the tail of the ratio uniformly in $\delta\in[0,1]$. The estimate~\eqref{eq:Q-tail} is also uniform in $\alpha\in[3/2,2]$, which we need here.
 
 Before proving Proposition~\ref{prop:DY}, we state the standard Gaussian concentration and metric entropy bounds from Adler and Taylor \cite{AdlerTaylor2007} in the quantitative form used repeatedly below.
 
@@ -1503,7 +1456,7 @@ Using $(u_0^\delta)^2 \le S_\varepsilon^2 + \frac{1}{2}\delta^2$ and $|u_0^\delt
 so $|M_{\mathrm{disc}}^\delta| \le \frac{1}{2}$ on $\cG_\varepsilon$ and $\EE[(M_{\mathrm{disc}}^\delta)^2\mathbf{1}_{\cG_\varepsilon}] \le K(\varepsilon^2\log^2(1/\varepsilon) + \delta^4) = O(\varepsilon^2\log^2(1/\varepsilon))$, whence $|e^{M_{\mathrm{disc}}^\delta} - 1 - M_{\mathrm{disc}}^\delta| \le (M_{\mathrm{disc}}^\delta)^2$. By Lemma~\ref{lem:poisson}(i), $I_0^\delta(\tau) = \sqrt{\pi}(1 + O(e^{-\pi^2/\delta^2})) = \sqrt{\pi}(1 + O(\varepsilon^4))$. Expanding $e^{M_{\mathrm{disc}}^\delta}/(I_0^\delta(\tau)(1 + \Xi_\varepsilon^\delta))$ as in \eqref{eq:ratio-decomp} and applying Lemma~\ref{lem:denom} (with $U \triangleq 1/I_0^\delta(\tau) \in [0, 1]$ in part (iii)) yields the matching lower bound, proving \eqref{eq:pickands-uniform} in Step~2.
 
 \emph{Step 3: Mesoscopic-grid regime $\varepsilon^{1/2}(\log(1/\varepsilon))^{1/4} < \delta \le (\log(1/\varepsilon))^{-4}$.}
-In this regime, $\max(\delta, \sqrt{\varepsilon}) = \delta$ and $\log(1/\delta) \in [4\log\log(1/\varepsilon), \frac{1}{2}\log(1/\varepsilon)]$. We adapt the spectral cutoff to the grid scale by setting
+The proof has four parts: the main term, the error at the grid point nearest to the vertex, the possible change of the nearest grid point, and the denominator. In this regime, $\max(\delta, \sqrt{\varepsilon}) = \delta$ and $\log(1/\delta) \in [4\log\log(1/\varepsilon), \frac{1}{2}\log(1/\varepsilon)]$. We adapt the spectral cutoff to the grid scale by setting
 \[
 \widetilde{\Lambda}_1 \triangleq \delta^{-1}\bigl(\log(1/\varepsilon)\bigr)^{-3},
 \]
@@ -1755,13 +1708,13 @@ Combining these bounds with \eqref{eq:Q-off-G} proves $|\cH_{2-\varepsilon}^\del
 \end{proof}
 
 \begin{proof}[Proof of Corollaries~\ref{cor:continuous} and~\ref{cor:joint}]
-Setting $\delta = 0$ in \eqref{eq:pickands-uniform} gives \eqref{eq:H-alpha-2} and Corollary~\ref{cor:continuous}(i). For Corollary~\ref{cor:continuous}(ii), let $F_\Gamma(\alpha) \triangleq 1/\Gamma(1/\alpha)$. Since $\Gamma$ is smooth and nonvanishing on $\oointerval{0}{\infty}$, $F_\Gamma$ is $C^\infty$ at $\alpha = 2$ with $F_\Gamma(2) = 1/\Gamma(1/2) = 1/\sqrt{\pi}$ and
+Equation~\eqref{eq:H-alpha-2} follows from \eqref{eq:second-H} with $\theta=0$, which is proved in Section~\ref{sec:second-order} independently of this corollary. Setting $\delta = 0$ in \eqref{eq:pickands-uniform} gives the same expansion with a larger remainder. Corollary~\ref{cor:continuous}(i) follows. For Corollary~\ref{cor:continuous}(ii), let $F_\Gamma(\alpha) \triangleq 1/\Gamma(1/\alpha)$. Since $\Gamma$ is smooth and nonvanishing on $\oointerval{0}{\infty}$, $F_\Gamma$ is $C^\infty$ at $\alpha = 2$ with $F_\Gamma(2) = 1/\Gamma(1/2) = 1/\sqrt{\pi}$ and
 \[
 F_\Gamma'(2) = \left.\frac{\psi(1/\alpha)}{\alpha^2\,\Gamma(1/\alpha)}\right|_{\alpha=2} = -\frac{\gamma_{\mathrm{E}} + 2\log 2}{4\sqrt{\pi}},
 \]
 where $\psi \triangleq \Gamma'/\Gamma$ is the digamma function and $\psi(1/2) = -\gamma_{\mathrm{E}} - 2\log 2$. Hence $F_\Gamma(2 - \varepsilon) = \frac{1}{\sqrt{\pi}} + \frac{\gamma_{\mathrm{E}} + 2\log 2}{4\sqrt{\pi}}\varepsilon + O(\varepsilon^2)$. Comparing with \eqref{eq:H-alpha-2} yields
 \[
-\cH_{2-\varepsilon} - \frac{1}{\Gamma(1/(2-\varepsilon))} = \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O\!\left(\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon)\right) > 0
+\cH_{2-\varepsilon} - \frac{1}{\Gamma(1/(2-\varepsilon))} = \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + O(\varepsilon) > 0
 \]
 for all sufficiently small $\varepsilon > 0$, establishing Corollary~\ref{cor:continuous}(ii).
 
@@ -1786,7 +1739,7 @@ g_w(y)\le y^2\bigl(2+\log(1/w)+\log_+(1/|y|)\bigr),\qquad 0<w\le1,\ y\in\R .
 \end{equation}
 
 \begin{lemma}[Tail of the local supremum]\label{lem:local-tail}
-Let $\Lambda\ge1$, and let $Y$ be a centered Gaussian process on $\R$ with $Y(0)=0$ and $\EE[(Y(y)-Y(y'))^2]\le K_0(y-y')^2(\Lambda+\log_+(1/|y-y'|))$. Let $a>0$. There exist $K_a,\iota_a>0$, depending only on $K_0$ and $a$, such that for all $r\ge K_a\sqrt\Lambda$,
+Let $\Lambda\ge1$, and let $Y$ be a centered Gaussian process on $\R$ with $Y(0)=0$ and $\EE[(Y(y)-Y(y'))^2]\le K_0\Lambda|y-y'|^{3/2}$ if $|y-y'|\le1$, $\EE[(Y(y)-Y(y'))^2]\le K_0\Lambda(y-y')^2$ if $|y-y'|>1$. Let $a>0$. There exist $K_a,\iota_a>0$, depending only on $K_0$ and $a$, such that for all $r\ge K_a\sqrt\Lambda$,
 \begin{equation}\label{eq:local-tail}
 \PP\Bigl(\sup_{|y|\ge r}\bigl(\sqrt2\,Y(y)-ay^2\bigr)\ge-\tfrac a2r^2\Bigr)\le K_a\,e^{-\iota_ar^2/\Lambda}.
 \end{equation}
@@ -1794,7 +1747,7 @@ Moreover, if $\Gamma\subset\R$ is a closed set at distance at most $d_0$ from $0
 \end{lemma}
 
 \begin{proof}
-For $\rho\ge1$, the process $s\mapsto Y(\rho s)$ on $[-1,1]$ has increments of variance at most $K\rho^2\Lambda|s-s'|$. Lemma~\ref{lem:dudley} with $\beta=\frac12$ gives $\PP(\sup_{|y|\le\rho}|Y(y)|>x\rho\sqrt\Lambda)\le Ke^{-\iota x^2}$ for $x\ge K$. We apply this bound with $\rho=2^{n+1}r$ and $x$ proportional to $2^nr/\sqrt\Lambda$ on each shell $2^nr\le|y|\le2^{n+1}r$, $n\ge0$, and we sum over $n$. This proves \eqref{eq:local-tail}. The tail bound and the bound on $\sup_{|y|\le\rho}|Y(y)|$ for $\rho=x\sqrt\Lambda$ give the moment bound.
+For $\rho\ge1$, the process $s\mapsto Y(\rho s)$ on $[-1,1]$ has increments of variance at most $K\rho^2\Lambda|s-s'|$, because $|s-s'|\le2$. Lemma~\ref{lem:dudley} with $\beta=\frac12$ gives $\PP(\sup_{|y|\le\rho}|Y(y)|>x\rho\sqrt\Lambda)\le Ke^{-\iota x^2}$ for $x\ge K$. We apply this bound with $\rho=2^{n+1}r$ and $x$ proportional to $2^nr/\sqrt\Lambda$ on each shell $2^nr\le|y|\le2^{n+1}r$, $n\ge0$, and we sum over $n$. This proves \eqref{eq:local-tail}. The tail bound and the bound on $\sup_{|y|\le\rho}|Y(y)|$ for $\rho=x\sqrt\Lambda$ give the moment bound.
 \end{proof}
 
 \begin{lemma}[Existence of $\kappa(\theta)$]\label{lem:kappa}
@@ -1805,7 +1758,7 @@ Let $\theta\ge0$, and let $\Gamma_\theta$ be as in \eqref{eq:kappa-def}. Set $m_
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:local-tail}, $m_\theta(w)$ is finite. Let $0<w\le1$, $w'\in[w/e,w]$, and $\Lambda\triangleq1+\log(1/w')$. We compare $m_\theta(w')$ with $m_\theta(w)$. By \eqref{eq:G-spectral} we may write $G_{w'}=G_w+Sy+R(y)$, where
+By \eqref{eq:g-bound}, $G_w$ satisfies the assumption of Lemma~\ref{lem:local-tail} with $\Lambda=1+\log(1/w)$, since $y^2\log(1/|y|)\le|y|^{3/2}$ for $0<|y|\le1$. Hence $m_\theta(w)$ is finite. Let $0<w\le1$, $w'\in[w/e,w]$, and $\Lambda\triangleq1+\log(1/w')$. We compare $m_\theta(w')$ with $m_\theta(w)$. By \eqref{eq:G-spectral} we may write $G_{w'}=G_w+Sy+R(y)$, where
 \[
 S\triangleq\frac1{\sqrt2}\int_{w'<|\omega|\le w}\frac{i\omega}{|\omega|^{3/2}}\dd W(\omega),\qquad
 R(y)\triangleq\frac1{\sqrt2}\int_{w'<|\omega|\le w}\frac{e^{i\omega y}-1-i\omega y}{|\omega|^{3/2}}\dd W(\omega)
@@ -1903,7 +1856,11 @@ Set $W_\varepsilon(y)\triangleq\varepsilon^{-1}V(\sqrt\varepsilon y)$, so that $
 \[
 c_\varepsilon\int_{|\omega|>w\sqrt\varepsilon}\frac{e^{i\omega y}-1}{|\omega|^{(3-\varepsilon)/2}}\dd W(\omega),\qquad c_\varepsilon^2\triangleq\frac{C_\varepsilon}\varepsilon\,\varepsilon^{-\varepsilon/2}=\frac12+O(\varepsilon L).
 \]
-In particular, its variogram satisfies the assumption of Lemma~\ref{lem:local-tail} with $\Lambda=K_wL$.
+We split its variogram at the frequency $1/|y|$, as for~\eqref{eq:g-bound}. For $|y|\le1$, it is at most
+\[
+K\bigl(y^2|y|^{-\varepsilon}\log_+(1/(w\sqrt\varepsilon|y|))+|y|^{2-\varepsilon}\bigr),
+\]
+and for $|y|>1$, it is at most $K_wLy^2$. It therefore satisfies the assumption of Lemma~\ref{lem:local-tail} with $\Lambda=K_wL$.
 
 (i) By Lemma~\ref{lem:local-tail} with $r=L^2$ and $a=c$ or $a=c/2$, outside a negligible event, $\sqrt2V(u)-\frac c2u^2\le-\frac c8\varepsilon L^4$ for all $|u|\ge\sqrt\varepsilon L^2$. By Lemma~\ref{lem:low-band}(iii), $X(t^*+u)-X(t^*)\le\sqrt2V(u)-\frac c2u^2+\varepsilon^2$ for $|u|\le T$, and at the point of $\delta\Z-t^*$ nearest to $0$ this difference is at least $-\varepsilon L^3$. The maximizer of $X$ is therefore not in $\sqrt\varepsilon L^2\le|u|\le T$. For $|t|\ge T/2$, the self-similarity of $B_{2-\varepsilon}$, Lemma~\ref{lem:dudley}, and a sum over dyadic shells show that $X(t)\le-\frac c2|t|^{2-\varepsilon}$ outside a negligible event, whereas $X(t)\ge-1$ at the point of $\delta\Z$ nearest to $0$. For $|u|\le\sqrt\varepsilon L^2$, Lemma~\ref{lem:low-band}(iii) gives $X(t^*+u)-X(t^*)=\sqrt2V(u)-cu^2+O(\varepsilon^{3/2}L^k)$. This proves the identity. The moment bound is the one of Lemma~\ref{lem:local-tail}.
 
@@ -1936,11 +1893,11 @@ By Lemma~\ref{lem:local-lift}(i), outside a negligible event,
 \begin{equation}\label{eq:Q-second}
 \sqrt\pi\,Q_{2-\varepsilon}^\delta=1+\varepsilon\Lambda_\varepsilon-\nu(q)-\tfrac12\nu(q^2)+\nu(q)^2+O(\varepsilon^{3/2}L^k).
 \end{equation}
-By Proposition~\ref{prop:DY}(i), $Q_{2-\varepsilon}^\delta$ has bounded moments, and so have the variables on the right-hand side, up to powers of $L$. We may thus take expectations in \eqref{eq:Q-second} with an error $o(\varepsilon)$. Given the low band, $V$ is centered with variance function $v$, so
+By Proposition~\ref{prop:DY}(i), $Q_{2-\varepsilon}^\delta$ has bounded moments, and so have the variables on the right-hand side, up to powers of $L$. We take expectations in \eqref{eq:Q-second} outside the negligible event, and we use the moment bounds on this event. The error is $o(\varepsilon)$. Given the low band, $V$ is centered with variance function $v$, so
 \begin{equation}\label{eq:Q-second-mean}
 \sqrt\pi\,\cH_{2-\varepsilon}^\delta=1+\varepsilon\EE[\Lambda_\varepsilon]-\EE[\nu(\varrho)]-\EE[\nu(v)]+2\EE\bigl[\nu(V)^2\bigr]+O\bigl(\EE[\nu(\varrho^2)]\bigr)+o(\varepsilon).
 \end{equation}
-We compute the terms. Let $\eta$ be a standard Gaussian variable, and set
+We compute the terms. The cutoff $w$ is arbitrary and the left-hand side does not depend on it, so the terms with $\ell_w$ must cancel at the end. The constants $A$ and $B$ below come from $t^2\log|t|$, and they cancel because the drift $|t|^{2-\varepsilon}$ is also the variance of $B_{2-\varepsilon}$. Let $\eta$ be a standard Gaussian variable, and set
 \[
 A\triangleq\EE\Bigl[\tfrac{\eta^2}2\log\tfrac{|\eta|}{\sqrt2}\Bigr],\qquad B\triangleq\EE\bigl[\eta^2\log|\eta|\bigr].
 \]
@@ -1949,7 +1906,7 @@ A\triangleq\EE\Bigl[\tfrac{\eta^2}2\log\tfrac{|\eta|}{\sqrt2}\Bigr],\qquad B\tri
 \[
 \varrho(u)=\sqrt2\bigl(R_\varepsilon(t^*+u)-R_\varepsilon(t^*)-uR_\varepsilon'(t^*)\bigr)-\bigl(r(t^*+u)-r(t^*)-ur'(t^*)\bigr).
 \]
-In the first bracket we replace $t^*$ by $\tau$. By Lemma~\ref{lem:low-band}(i), the expected change is at most $K\varepsilon w^2(1+|u|^k)+o(\varepsilon)$, because $\EE[R_\varepsilon'(\tau)^2]$ and $\EE[R_\varepsilon'''(\tau+u)^2]$ are at most $K\varepsilon w^2(1+|u|^k)$, and because $R_\varepsilon'''$ varies by $O(\varepsilon L^k)$ over a distance $\sqrt\varepsilon L^8$. After this replacement, the expectation is $O(\varepsilon w^2(1+|u|^k))$ by the projection on $\widehat S_\varepsilon$ in Lemma~\ref{lem:two-bands}. In the second bracket, $t^*$ may be replaced by $\tau$ with an error $O(\varepsilon^{3/2}L^k)$, and the mean of $u$ under $\nu$ is $0$ for $\delta=0$ and $O(\varepsilon^m)$ for every $m$ otherwise. Since $r(t)=-\varepsilon t^2\log|t|+O(\varepsilon^2L^k)$, since $\tau$ converges in distribution to $\eta/\sqrt2$, and since $\nu$ converges to the Gaussian measure of variance $\frac12$ when $\delta\to0$, we get
+In the first bracket we replace $t^*$ by $\tau$. By Lemma~\ref{lem:low-band}(i), the expected change is at most $K\varepsilon w^2(1+|u|^k)+o(\varepsilon)$, because $\EE[R_\varepsilon'(\tau)^2]$ and $\EE[R_\varepsilon'''(\tau+u)^2]$ are at most $K\varepsilon w^2(1+|u|^k)$, and because $R_\varepsilon'''$ varies by $O(\varepsilon L^k)$ over a distance $\sqrt\varepsilon L^8$. For $\delta>0$, the measure $\nu$ also depends on $t^*$. We replace it by the Gaussian measure of variance $\frac12$. The integrand is the product of $e^{-u^2}$ and of a function of $u$ with frequencies at most $w$ plus an affine function, so Poisson summation gives an error $O(\varepsilon^m)$ for every $m$. After these replacements, the expectation is $O(\varepsilon w^2(1+|u|^k))$ by the projection on $\widehat S_\varepsilon$ in Lemma~\ref{lem:two-bands}. In the second bracket, $t^*$ may be replaced by $\tau$ with an error $O(\varepsilon^{3/2}L^k)$, and the mean of $u$ under $\nu$ is $0$ for $\delta=0$ and $O(\varepsilon^m)$ for every $m$ otherwise. Since $r(t)=-\varepsilon t^2\log|t|+O(\varepsilon^2L^k)$, since $\tau$ converges in distribution to $\eta/\sqrt2$, and since $\nu$ converges to the Gaussian measure of variance $\frac12$ when $\delta\to0$ (with an error $O(\varepsilon^{3/2}L^k)$ for the sum of $r$, whose derivative is $O(\varepsilon L^k)$), we get
 \[
 \EE[\nu(\varrho)]=\varepsilon(B-A)+O(\varepsilon w^2)+o(\varepsilon).
 \]
@@ -1979,7 +1936,7 @@ Let $I$ be an interval with endpoints $A<B$ in $[-\infty,\infty]$, and let $c\ge
 \end{equation}
 By Lemma~\ref{lem:piterbarg-Lq} for unbounded $I$, and by Lemma~\ref{lem:dudley} for bounded $I$, $\sup_Ie^X$ is bounded in $L^{q}$ for some $q>1$. Negligible events thus contribute $o(\varepsilon)$. If $t^*\in I$ is at distance at least $\sqrt\varepsilon L^{10}$ from the endpoints, then Lemma~\ref{lem:local-lift}(i) gives $\sup_IX=X(t^*)+\varepsilon\Lambda_\varepsilon+O(\varepsilon^{3/2}L^k)$.
 
-Let $t^*<A-\sqrt\varepsilon L^{10}$. By Lemma~\ref{lem:low-band}(iv), $b(A+u)-b(A)\le-c\sqrt\varepsilon L^{10}u$ for $0<u\le T$. By \eqref{eq:two-bands} and a union bound over dyadic values of $u$, outside a negligible event, $|B^{\mathrm h}(A+u)-B^{\mathrm h}(A)|\le\sqrt\varepsilon L^3u(1+\log_+(1/u))$ for $0<u\le T$. Hence $X(A+u)<X(A)$ for $\varepsilon^2\le u\le T$, and $X(A+u)-X(A)\le\varepsilon^2$ for $0<u\le\varepsilon^2$. For $u\ge T$ we use the bound $X(t)\le-\frac c2|t|^{2-\varepsilon}$ of the proof of Lemma~\ref{lem:local-lift}. Thus $\sup_IX=X(A)+O(\varepsilon^2)$. The case $t^*>B+\sqrt\varepsilon L^{10}$ is symmetric.
+Let $t^*<A-\sqrt\varepsilon L^{10}$. By Lemma~\ref{lem:low-band}(iv), $b(A+u)-b(A)\le-c\sqrt\varepsilon L^{10}u$ for $0<u\le T$. Splitting the spectral integral at the frequency $1/u$ gives $v(u)\le K_w\varepsilon Lu^2$ for $\varepsilon^2\le u\le2T$, and $v(u)\le K_w\varepsilon u^{3/2}$ for $0<u\le1$. We apply Lemma~\ref{lem:dudley} on each dyadic interval $[2^{-j-1}T,2^{-j}T]$ that meets $[\varepsilon^2,T]$. There are at most $K L$ of them. Outside a negligible event, $|B^{\mathrm h}(A+u)-B^{\mathrm h}(A)|\le\sqrt\varepsilon L^3u$ for $\varepsilon^2\le u\le T$. Hence $X(A+u)<X(A)$ for these $u$. Similarly, $|B^{\mathrm h}(A+u)-B^{\mathrm h}(A)|\le\varepsilon^{2}L^{k}$ for $0<u\le\varepsilon^2$, outside a negligible event. Hence $X(A+u)-X(A)\le\varepsilon^{2}L^{k}$ for these $u$. For $u\ge T$ we use the bound $X(t)\le-\frac c2|t|^{2-\varepsilon}$ of the proof of Lemma~\ref{lem:local-lift}. Thus $\sup_IX=X(A)+O(\varepsilon^2L^k)$. The case $t^*>B+\sqrt\varepsilon L^{10}$ is symmetric.
 
 It remains to consider the event that $t^*$ or $\tau$ is within $K\sqrt\varepsilon L^{10}$ of an endpoint, say $A$. Its probability is at most $K\sqrt\varepsilon L^{10}$. On this event, $X(A)\le\sup_IX\le\sup_{\R}X$, and $\sup_{\R}X-X(A)=O(\varepsilon L^k)$ by Lemmas~\ref{lem:low-band} and~\ref{lem:local-lift}. Exchanging $\sup_IX$, $X(A)$, and $X(t^*)$ there costs $O(\varepsilon^{3/2}L^k)$. Since $|t^*-\tau|\le K\sqrt\varepsilon L^8$, this proves \eqref{eq:window-reduction}.
 
@@ -2021,7 +1978,7 @@ because $\EE[\eta^2\log|\eta|]=1-\frac12(\gamma_{\mathrm{E}}+\log2)$. Adding $\f
 \section*{Declarations}
 
 \paragraph{Code and data availability.}
-The simulated values in Table~\ref{tab:values} and Figure~\ref{fig:values} are taken from \cite{DiekerYakir2014, Choi2015}. The values of $\kappa$, $\kappa(\theta)$, $\cP_\alpha^{3,\R}$, and the expected supremum in Section~\ref{subsec:kappa-numerics} come from the programs \texttt{kappa.py} and \texttt{direct\_simulation.py}. The proofs use no numerical computation. The manuscript source and the program \texttt{make\_figure.py} (in the folder \texttt{figure}) that draws Figure~\ref{fig:values} are available at \url{https://github.com/AdrienPortier/pickands-logarithmic-asymptotics}.
+The simulated values in Table~\ref{tab:values} and Figure~\ref{fig:values} are taken from \cite{DiekerYakir2014, Choi2015}. The values of $\kappa$, $\kappa(\theta)$, $\cP_\alpha^{3,\R}$, and the expected supremum in Section~\ref{subsec:kappa-numerics} come from the programs \texttt{kappa.py} and \texttt{direct\_simulation.py}. The values for $\theta\ge4$ and the values of $\cH_\alpha^{0.25}$ in Example~\ref{ex:mesh-crossover} come from the program \texttt{grids.py}. The proofs use no numerical computation. The manuscript source and the program \texttt{make\_figure.py} (in the folder \texttt{figure}) that draws Figure~\ref{fig:values} are available at \url{https://github.com/AdrienPortier/pickands-logarithmic-asymptotics}.
 
 \paragraph{Funding.}
 This work received no external funding.
@@ -2050,6 +2007,11 @@ Derivatives of sup-functionals of fractional Brownian motion evaluated at $H = 1
 Bisewski, K., D\k{e}bicki, K., and Rolski, T. (2022b).
 Derivative of the expected supremum of fractional Brownian motion at $H = 1$.
 \emph{Queueing Systems}, 102, 53--68.
+
+\bibitem{BisewskiJasnovidov2023}
+Bisewski, K. and Jasnovidov, G. (2023).
+On the speed of convergence of Piterbarg constants.
+\emph{Queueing Systems}, 105(1--2), 129--137.
 
 \bibitem{BisewskiJasnovidov2025}
 Bisewski, K. and Jasnovidov, G. (2025).
