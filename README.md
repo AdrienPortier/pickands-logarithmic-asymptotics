@@ -37,7 +37,7 @@ Here $\kappa$ is the renormalized expected maximum of a logarithmically correlat
 
 The proofs combine the Dieker–Yakir expectation representation with a spectral decomposition of fractional Brownian motion into four independent frequency bands. The term of order $\varepsilon$ uses only two bands, with a cutoff that does not depend on $\varepsilon$.
 
-![Structure of the proofs (Figure 3 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs](assets/proof-structure.png)
 
 ## Illustration
 
