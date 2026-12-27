@@ -66,11 +66,7 @@ This figure complements the manuscript. It compares the expansion with published
 | 1.90 | 0.59667 (−3.4 %) | 0.61308 (−0.7 %) | 0.61762 | [0.61608, 0.62227] |
 | 1.85 | 0.60433 (−5.3 %) | 0.62895 (−1.5 %) | 0.63843 | [0.63658, 0.64404] |
 
-In parentheses: relative difference from the estimate. The existence of the third term is proved; its coefficient $\kappa/\sqrt\pi\approx0.164$ is known only by simulation. Companion repositories treat the complementary regimes and structural questions:
-
-- [pickands-explicit-bounds](https://github.com/AdrienPortier/pickands-explicit-bounds): certified non-asymptotic two-sided bounds on $\mathcal{H}_\alpha$ for all $\alpha\in(0,2]$ and computer-assisted disproof of $\mathcal{H}_\alpha=1/\Gamma(1/\alpha)$ on $[1.76,2)$.
-- [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact rough-limit asymptotics and freezing transitions as $\alpha\downarrow 0$.
-- [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): structural nonexistence of closed-form formulas for Pickands and Piterbarg constants.
+In parentheses: relative difference from the estimate. The existence of the third term is proved; its coefficient $\kappa/\sqrt\pi\approx0.164$ is known only by simulation.
 
 ## Reproduce the figures and the simulations
 

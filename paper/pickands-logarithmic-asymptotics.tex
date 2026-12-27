@@ -172,7 +172,7 @@ Existing information on the Pickands constants falls into three categories: clos
 \item At $\alpha = 2$, $B_2(t) = t Z_0$ with $Z_0 \sim \mathcal{N}(0, 1)$, so $X_{2, c}(t) = \sqrt{2}\,Z_0 t - c t^2$ reduces to a random parabola. Direct integration yields $\cH_2 = 1/\sqrt{\pi}$ \cite{Piterbarg1996}, $\cH_2^\delta = \frac{2}{\delta}\bigl(\Phi(\delta/\sqrt{2}) - \frac{1}{2}\bigr)$ \cite{BisewskiJasnovidov2025}, $\cH_2(T) = 1 + T/\sqrt{\pi}$, $\cP_2^{b,\R} = \sqrt{(1+b)/b}$, and $\cP_2^b = \frac{1}{2}\bigl(1 + \sqrt{(1+b)/b}\bigr)$, as verified in Proposition~\ref{prop:DY}(iii).
 \end{itemize}
 
-\noindent\emph{Analytical bounds and local expansions.} Continuity of $\alpha \mapsto \cH_\alpha$ on $\ocinterval{0}{2}$ was established by D\k{e}bicki \cite{Debicki2006}. Upper bounds are due to Shao \cite{Shao1996}, to D\k{e}bicki and Kisowski \cite{DebickiKisowski2008} (whose bound is sharp at $\alpha = 2$), and to Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a}, while an explicit lower bound valid for all $\alpha \in \ocinterval{0}{2}$ was obtained by Michna \cite{Michna2017}; the companion paper \cite{PortierBounds2026} derives explicit non-asymptotic two-sided bounds with certified numerical evaluations. Near $\alpha = 1$, a perturbative calculation of Delorme, Rosso, and Wiese \cite{DelormeRossoWiese2017} yields $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha - 1)^2)$, where $\gamma_{\mathrm{E}}$ is the Euler--Mascheroni constant, and Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a} rigorously computed the derivatives at $\alpha = 1$ of $\cH_\alpha(T)$ and $\cP_\alpha^b$, recovering the same slope $-\gamma_{\mathrm{E}}$ as $T \to \infty$.
+\noindent\emph{Analytical bounds and local expansions.} Continuity of $\alpha \mapsto \cH_\alpha$ on $\ocinterval{0}{2}$ was established by D\k{e}bicki \cite{Debicki2006}. Upper bounds are due to Shao \cite{Shao1996}, to D\k{e}bicki and Kisowski \cite{DebickiKisowski2008} (whose bound is sharp at $\alpha = 2$), and to Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a}, while an explicit lower bound valid for all $\alpha \in \ocinterval{0}{2}$ was obtained by Michna \cite{Michna2017}. Near $\alpha = 1$, a perturbative calculation of Delorme, Rosso, and Wiese \cite{DelormeRossoWiese2017} yields $\cH_\alpha = 1 - \gamma_{\mathrm{E}}(\alpha - 1) + O((\alpha - 1)^2)$, where $\gamma_{\mathrm{E}}$ is the Euler--Mascheroni constant, and Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a} rigorously computed the derivatives at $\alpha = 1$ of $\cH_\alpha(T)$ and $\cP_\alpha^b$, recovering the same slope $-\gamma_{\mathrm{E}}$ as $T \to \infty$.
 
 \smallskip
 \noindent\emph{Monte Carlo estimates.} Dieker and Yakir \cite{DiekerYakir2014} expressed $\cH_\alpha$ as a limit-free expectation and used this representation to simulate $\cH_\alpha$ across $0.7 \le \alpha < 2$, noting that their error bounds become ineffective for $\alpha < 1$ and advising caution below $0.7$. A second set of numerical estimates was reported by Choi \cite{Choi2015}. Table~\ref{tab:values} compiles both sets of estimates, and Figure~\ref{fig:values} plots the Dieker--Yakir estimates alongside the two exact values. The two numerical series disagree by roughly $5\,\%$ at $\alpha = 0.8$ and by about $1\,\%$ at $\alpha = 1.9$ and $\alpha = 1.998$, and no reliable simulation appears to be available for $\alpha < 0.7$. These numerical values are included purely for orientation and are not used in any proof.
@@ -338,7 +338,7 @@ In particular, at the scale $\varepsilon\log(1/\varepsilon)$, the limits $\delta
 
 In part~(iv), $V_{\alpha, c}(A, B) \triangleq \EE[\sup_{A \le t \le B} \exp(\sqrt{2}\,B_\alpha(t) - c|t|^\alpha)]$. When $c = 1$, the leading logarithmic coefficient in \eqref{eq:second-V} equals $\frac{B - A}{4\sqrt{\pi}}$, reflecting the translation invariance of the unperturbed peak weight; for $c > 1$, it integrates a centered Gaussian weight over the observed window $[A, B]$. Note also that parts~(ii)--(iv) immediately supply the leading logarithmic expansions for $\cH_{2-\varepsilon}(T)$, $\cP_{2-\varepsilon}^{b,\R}$, $\cP_{2-\varepsilon}^b$, and $V_{2-\varepsilon, c}(A, B)$ with remainder $o(\varepsilon)$.
 
-Probabilistically, Theorems~\ref{thm:second-order} and~\ref{thm:pickands-uniform} determine the exact sensitivity of high-level excursion probabilities \eqref{eq:tail} as a stationary or non-stationary Gaussian process approaches the smooth quadratic limit $\alpha = 2$: the relative excess in the stationary tail prefactor $\cH_{2-\varepsilon}/\cH_2 - 1$ grows like $\frac{1}{4}\varepsilon\log(1/\varepsilon) + \kappa\varepsilon$, while discrete monitoring on a grid of rescaled mesh $\delta$ suppresses this logarithmic excess whenever $\delta \gtrsim \sqrt{\varepsilon}$. The opposite rough limit $\alpha \downarrow 0$ is determined in \cite{PortierSmall2026}, non-asymptotic certified two-sided bounds on $\ocinterval{0}{2}$ are proved in \cite{PortierBounds2026}, and class-wide nonexistence of closed-form formulas is established in \cite{PortierNonex2026}.
+Probabilistically, Theorems~\ref{thm:second-order} and~\ref{thm:pickands-uniform} determine the exact sensitivity of high-level excursion probabilities \eqref{eq:tail} as a stationary or non-stationary Gaussian process approaches the smooth quadratic limit $\alpha = 2$: the relative excess in the stationary tail prefactor $\cH_{2-\varepsilon}/\cH_2 - 1$ grows like $\frac{1}{4}\varepsilon\log(1/\varepsilon) + \kappa\varepsilon$, while discrete monitoring on a grid of rescaled mesh $\delta$ suppresses this logarithmic excess whenever $\delta \gtrsim \sqrt{\varepsilon}$.
 
 \subsection{Numerical value of \texorpdfstring{$\kappa$}{kappa} and accuracy of the expansion}\label{subsec:kappa-numerics}
 
@@ -1839,21 +1839,6 @@ Asymptotic properties of the maximum in a stationary Gaussian process.
 Piterbarg, V.~I. (1996).
 \emph{Asymptotic Methods in the Theory of Gaussian Processes and Fields}.
 Translations of Mathematical Monographs, Vol.~148, American Mathematical Society, Providence, RI.
-
-\bibitem{PortierBounds2026}
-Portier, A. (2026a).
-Explicit non-asymptotic two-sided bounds for Pickands' constants via Gaussian comparison, parabolic Airy suprema, and Hunter--Worsley inequalities.
-Companion manuscript.
-
-\bibitem{PortierSmall2026}
-Portier, A. (2026b).
-Exact small-$\alpha$ asymptotics and freezing transitions for Pickands and Piterbarg constants.
-Companion manuscript.
-
-\bibitem{PortierNonex2026}
-Portier, A. (2026c).
-Nonexistence of closed-form formulas for Pickands and Piterbarg constants.
-Companion manuscript.
 
 \bibitem{SamorodnitskyTaqqu1994}
 Samorodnitsky, G. and Taqqu, M.~S. (1994).
