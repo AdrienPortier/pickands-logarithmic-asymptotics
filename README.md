@@ -19,17 +19,21 @@ Here $`\kappa`$ is the renormalized expected maximum of a logarithmically correl
 
 ## Results
 
-| Constant | Asymptotic expansion as <i>ε</i> = 2 − <i>α</i> ↓ 0 | Reference |
+| Constant | Expansion as $`\varepsilon=2-\alpha\downarrow0`$ | Reference |
 | :--- | :--- | :--- |
-| Discrete ℋ<sub><i>α</i></sub><sup><i>δ</i></sup>, <i>δ</i> ≥ √<i>ε</i> | closed formula <i>J</i><sub><i>α</i></sub>(<i>δ</i>) = (2Φ(<i>δ</i><sup><i>α</i>/2</sup>/√2) − 1)/<i>δ</i>, with 0 ≤ <i>J</i><sub><i>α</i></sub>(<i>δ</i>) − ℋ<sub><i>α</i></sub><sup><i>δ</i></sup> ≤ <i>K</i> <i>ε</i> exp(−<i>δ</i><sup><i>α</i></sup>/(16<i>ε</i>)); the upper bound ℋ<sub><i>α</i></sub><sup><i>δ</i></sup> ≤ <i>J</i><sub><i>α</i></sub>(<i>δ</i>) holds for all <i>α</i> ∈ ]0, 2] and <i>δ</i> > 0 | Theorem&nbsp;1.4 |
-| Discrete ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup>, uniformly in <i>δ</i> ∈ [0, 1] (<i>δ</i> = 0 is the continuous constant) | ℋ<sub>2</sub><sup><i>δ</i></sup> + <i>ε</i> log(1/max(<i>δ</i>, √<i>ε</i>))/(2√π) + <i>O</i>(<i>ε</i>); at fixed <i>δ</i> > 0, ℋ<sub>2</sub><sup><i>δ</i></sup> + <i>ε</i> e<sup>−<i>δ</i>²/4</sup> log(1/<i>δ</i>)/(2√π) + <i>O</i><sub><i>δ</i></sub>(<i>ε</i>²) | Corollary&nbsp;1.5 |
-| Grid constant <i>κ</i>(<i>θ</i>) | <i>κ</i>(<i>θ</i>) ≤ −<i>θ</i>²/12 − (log <i>θ</i>)/2 for all <i>θ</i> > 0, with equality up to <i>O</i>(e<sup>−<i>θ</i>²/16</sup>) for <i>θ</i> ≥ 1 | Corollary&nbsp;1.6 |
-| Continuous ℋ<sub>2−<i>ε</i></sub> | the first two terms displayed above; infinite left slope at <i>α</i> = 2, and ℋ<sub><i>α</i></sub> > 1/Γ(1/<i>α</i>) for all <i>α</i> < 2 close enough to 2 | Corollary&nbsp;1.7 |
-| Discrete, with a mesh <i>δ</i>(<i>ε</i>) → 0 | (ℋ<sub>2−<i>ε</i></sub><sup><i>δ</i></sup> − ℋ<sub>2</sub><sup><i>δ</i></sup>)/(<i>ε</i> log(1/<i>ε</i>)) → min(2<i>p</i>, 1)/(4√π), where <i>p</i> = lim log(1/<i>δ</i>)/log(1/<i>ε</i>); the limits in <i>δ</i> and in <i>ε</i> do not commute | Corollary&nbsp;1.8 |
-| Finite horizon ℋ<sub>2−<i>ε</i></sub>(<i>T</i>), Piterbarg constants 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i>,ℝ</sup> and 𝒫<sub>2−<i>ε</i></sub><sup><i>b</i></sup> | expansion up to <i>o</i>(<i>ε</i>), with leading logarithmic terms <i>T</i>/(4√π), 1/(4√(<i>b</i>(1 + <i>b</i>))), and 1/(8√(<i>b</i>(1 + <i>b</i>))) times <i>ε</i> log(1/<i>ε</i>) | Theorem&nbsp;1.2(ii)–(iii) |
-| Supremum of exp(√2 <i>B</i><sub><i>α</i></sub>(<i>t</i>) − <i>c</i> &#124;<i>t</i>&#124;<sup><i>α</i></sup>) over [<i>A</i>, <i>B</i>], <i>c</i> ≥ 1, and expected supremum over ℝ | expansion up to <i>o</i>(<i>ε</i>), with leading logarithmic term <i>ε</i> log(1/<i>ε</i>)/(4√π) · ∫<sub><i>A</i></sub><sup><i>B</i></sup> e<sup>−<i>c</i>(<i>c</i>−1)<i>t</i><sup>2</sup></sup> d<i>t</i> | Theorem&nbsp;1.2(iv)–(v) |
-| All the constants above, including the discrete ones with the mesh <i>δ</i> = <i>θ</i>√<i>ε</i> | unified expansion up to <i>o</i>(<i>ε</i>); the only constant that is not explicit is <i>κ</i>, or <i>κ</i>(<i>θ</i>) on the grid | Theorem&nbsp;1.2 |
-| ℋ<sub><i>α</i></sub> − 1/Γ(1/<i>α</i>) | <i>ε</i>/√π · (log(1/<i>ε</i>)/4 + <i>κ</i> − (<i>γ</i><sub>E</sub> + 2 log 2)/4) + <i>o</i>(<i>ε</i>) | Corollary&nbsp;1.3 |
+| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\delta\ge\sqrt\varepsilon`$ | $`J_\alpha(\delta)+O\bigl(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\bigr)`$, where $`J_\alpha(\delta)=\dfrac{1}{\delta}\Bigl(2\Phi\Bigl(\dfrac{\delta^{\alpha/2}}{\sqrt2}\Bigr)-1\Bigr)`$. The bound $`\mathcal{H}_\alpha^\delta\le J_\alpha(\delta)`$ holds for all $`\alpha\le2`$ and $`\delta\gt0`$. | Theorem&nbsp;1.4 |
+| Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$, uniformly in $`0\le\delta\le1`$ | $`\mathcal{H}_2^\delta+\dfrac{\varepsilon}{2\sqrt\pi}\log\dfrac{1}{\max(\delta,\sqrt\varepsilon)}+O(\varepsilon)`$, where $`\delta=0`$ is the continuous constant | Corollary&nbsp;1.5 |
+| Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$ at fixed $`\delta\gt0`$ | $`\mathcal{H}_2^\delta+\dfrac{e^{-\delta^2/4}}{2\sqrt\pi}\,\varepsilon\log\dfrac1\delta+O_\delta(\varepsilon^2)`$ | Corollary&nbsp;1.5 |
+| Grid constant $`\kappa(\theta)`$ | $`-\dfrac{\theta^2}{12}-\dfrac12\log\theta+O(e^{-\theta^2/16})`$ for $`\theta\ge1`$. Without the error term, this is an upper bound for all $`\theta\gt0`$. | Corollary&nbsp;1.6 |
+| Continuous $`\mathcal{H}_{2-\varepsilon}`$ | $`\dfrac{1}{\sqrt\pi}+\dfrac{\varepsilon}{4\sqrt\pi}\log\dfrac1\varepsilon+O(\varepsilon)`$. The left slope at $`\alpha=2`$ is infinite, and $`\mathcal{H}_\alpha\gt1/\Gamma(1/\alpha)`$ for $`\alpha\lt2`$ close to $`2`$. | Corollary&nbsp;1.7 |
+| Discrete, with a mesh $`\delta(\varepsilon)\to0`$ | $`\dfrac{\mathcal{H}_{2-\varepsilon}^{\delta}-\mathcal{H}_2^{\delta}}{\varepsilon\log(1/\varepsilon)}\to\dfrac{\min(2p,1)}{4\sqrt\pi}`$, where $`p=\lim\dfrac{\log(1/\delta)}{\log(1/\varepsilon)}`$. The limits in $`\delta`$ and $`\varepsilon`$ do not commute. | Corollary&nbsp;1.8 |
+| Finite horizon $`\mathcal{H}_{2-\varepsilon}(T)`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{T}{4\sqrt\pi}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(ii) |
+| Piterbarg $`\mathcal{P}_{2-\varepsilon}^{b,\mathbb{R}}`$ and $`\mathcal{P}_{2-\varepsilon}^{b}`$ | expansions up to $`o(\varepsilon)`$, with logarithmic terms $`\dfrac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\dfrac1\varepsilon`$ and half of it | Theorem&nbsp;1.2(iii) |
+| $`\mathrm{E}\bigl[\sup_{A\le t\le B}e^{\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha}\bigr]`$, $`c\ge1`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{\varepsilon\log(1/\varepsilon)}{4\sqrt\pi}\displaystyle\int_A^B e^{-c(c-1)t^2}\,dt`$ | Theorem&nbsp;1.2(iv) |
+| $`\mathrm{E}\bigl[\sup_{t\in\mathbb{R}}(\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha)\bigr]`$, $`c\gt0`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{1}{4c}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(v) |
+| $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$ | $`\dfrac{\varepsilon}{\sqrt\pi}\Bigl(\dfrac14\log\dfrac1\varepsilon+\kappa-\dfrac{\gamma_{\mathrm{E}}+2\log2}{4}\Bigr)+o(\varepsilon)`$ | Corollary&nbsp;1.3 |
+
+In these expansions, the only constant that is not explicit is $`\kappa`$, or $`\kappa(\theta)`$ on the grid of mesh $`\delta=\theta\sqrt\varepsilon`$ (Theorem&nbsp;1.2).
 
 **Vertical tangent at $`\alpha=2`$ (Corollary 1.7).** The derivative of $`\varepsilon\log(1/\varepsilon)`$ is $`\log(1/\varepsilon)-1`$, which tends to infinity. The function $`\alpha\mapsto\mathcal{H}_\alpha`$ therefore has no finite derivative at $`\alpha=2`$: its graph reaches the point $`(2,1/\sqrt{\pi})`$ with a vertical tangent. Whether the left derivative at $`\alpha=2`$ is finite was an open question. The answer also rules out, near $`\alpha=2`$, every candidate formula with a finite slope there, such as the former conjecture $`1/\Gamma(1/\alpha)`$, whose slope at $`\alpha=2`$ is $`-0.277`$. The slope grows only like a logarithm: by the two-term formula it reaches $`1`$ at $`2-\alpha\approx3\times10^{-4}`$ and $`3.8`$ at $`2-\alpha=10^{-12}`$.
 
@@ -67,10 +71,10 @@ The simulated values in these figures are not used in the proofs.
 
 | *α* | Up to the logarithmic term | Up to the order *ε*, with *κ* = 0.291 | Dieker–Yakir estimate | Their bounds |
 | :---: | ---: | ---: | ---: | :---: |
-| 1.998 | 0.56594 (−0.07 %) | 0.56627 (−0.01 %) | 0.56635 | [0.56539, 0.56921] |
-| 1.95 | 0.58532 (−1.5 %) | 0.59353 (−0.2 %) | 0.59442 | [0.59318, 0.59814] |
-| 1.90 | 0.59667 (−3.4 %) | 0.61308 (−0.7 %) | 0.61762 | [0.61608, 0.62227] |
-| 1.85 | 0.60433 (−5.3 %) | 0.62895 (−1.5 %) | 0.63843 | [0.63658, 0.64404] |
+| 1.998 | 0.56594 (−0.07 %) | 0.56627 (−0.01 %) | 0.56635 | [0.56539,&nbsp;0.56921] |
+| 1.95 | 0.58532 (−1.5 %) | 0.59353 (−0.2 %) | 0.59442 | [0.59318,&nbsp;0.59814] |
+| 1.90 | 0.59667 (−3.4 %) | 0.61308 (−0.7 %) | 0.61762 | [0.61608,&nbsp;0.62227] |
+| 1.85 | 0.60433 (−5.3 %) | 0.62895 (−1.5 %) | 0.63843 | [0.63658,&nbsp;0.64404] |
 
 In parentheses: relative difference from the estimate. The existence of the third term is proved; its coefficient $`\kappa/\sqrt\pi\approx0.164`$ is known only by simulation.
 
