@@ -19,19 +19,28 @@ Here $`\kappa`$ is the renormalized expected maximum of a logarithmically correl
 
 ## Results
 
-| Constant | Expansion as $`\varepsilon=2-\alpha\downarrow0`$ | Reference |
+| Constant | Expansion as $`\varepsilon=2-\alpha\downarrow0`$ | Result |
 | :--- | :--- | :--- |
-| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\delta\ge\sqrt\varepsilon`$ | $`J_\alpha(\delta)+O\left(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\right)`$, where $`J_\alpha(\delta)=\dfrac{1}{\delta}\left(2\Phi\left(\dfrac{\delta^{\alpha/2}}{\sqrt2}\right)-1\right)`$. The bound $`\mathcal{H}_\alpha^\delta\le J_\alpha(\delta)`$ holds for all $`\alpha\le2`$ and $`\delta\gt0`$. | Theorem&nbsp;1.4 |
-| Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$, uniformly in $`0\le\delta\le1`$ | $`\mathcal{H}_2^\delta+\dfrac{\varepsilon}{2\sqrt\pi}\log\dfrac{1}{\max(\delta,\sqrt\varepsilon)}+O(\varepsilon)`$, where $`\delta=0`$ is the continuous constant | Corollary&nbsp;1.5 |
-| Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$ at fixed $`\delta\gt0`$ | $`\mathcal{H}_2^\delta+\dfrac{e^{-\delta^2/4}}{2\sqrt\pi}\,\varepsilon\log\dfrac1\delta+O_\delta(\varepsilon^2)`$ | Corollary&nbsp;1.5 |
-| Grid constant $`\kappa(\theta)`$ | $`-\dfrac{\theta^2}{12}-\dfrac12\log\theta+O(e^{-\theta^2/16})`$ for $`\theta\ge1`$. Without the error term, this is an upper bound for all $`\theta\gt0`$. | Corollary&nbsp;1.6 |
-| Continuous $`\mathcal{H}_{2-\varepsilon}`$ | $`\dfrac{1}{\sqrt\pi}+\dfrac{\varepsilon}{4\sqrt\pi}\log\dfrac1\varepsilon+O(\varepsilon)`$. The left slope at $`\alpha=2`$ is infinite, and $`\mathcal{H}_\alpha\gt1/\Gamma(1/\alpha)`$ for $`\alpha\lt2`$ close to $`2`$. | Corollary&nbsp;1.7 |
-| Discrete, with a mesh $`\delta(\varepsilon)\to0`$ | $`\dfrac{\mathcal{H}_{2-\varepsilon}^{\delta}-\mathcal{H}_2^{\delta}}{\varepsilon\log(1/\varepsilon)}\to\dfrac{\min(2p,1)}{4\sqrt\pi}`$, where $`p=\lim\dfrac{\log(1/\delta)}{\log(1/\varepsilon)}`$. The limits in $`\delta`$ and $`\varepsilon`$ do not commute. | Corollary&nbsp;1.8 |
-| Finite horizon $`\mathcal{H}_{2-\varepsilon}(T)`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{T}{4\sqrt\pi}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(ii) |
-| Piterbarg $`\mathcal{P}_{2-\varepsilon}^{b,\mathbb{R}}`$ and $`\mathcal{P}_{2-\varepsilon}^{b}`$ | expansions up to $`o(\varepsilon)`$, with logarithmic terms $`\dfrac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\dfrac1\varepsilon`$ and half of it | Theorem&nbsp;1.2(iii) |
-| $`\mathrm{E}\left[\sup_{A\le t\le B}e^{\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha}\right]`$, $`c\ge1`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{\varepsilon\log(1/\varepsilon)}{4\sqrt\pi}\int_A^B e^{-c(c-1)t^2}\,dt`$ | Theorem&nbsp;1.2(iv) |
-| $`\mathrm{E}\left[\sup_{t\in\mathbb{R}}(\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha)\right]`$, $`c\gt0`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{1}{4c}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(v) |
+| $`\mathcal{H}_\alpha^\delta`$, $`\delta\ge\sqrt\varepsilon`$ | $`J_\alpha(\delta)+O(\varepsilon e^{-\delta^\alpha/(16\varepsilon)})`$ <sup>a</sup> | Theorem&nbsp;1.4 |
+| $`\mathcal{H}_\alpha^\delta`$, uniformly in $`0\le\delta\le1`$ | $`\mathcal{H}_2^\delta+\dfrac{\varepsilon}{2\sqrt\pi}\log\dfrac{1}{\max(\delta,\sqrt\varepsilon)}+O(\varepsilon)`$ <sup>b</sup> | Corollary&nbsp;1.5 |
+| $`\mathcal{H}_\alpha^\delta`$, fixed $`\delta\gt0`$ | $`\mathcal{H}_2^\delta+\dfrac{e^{-\delta^2/4}}{2\sqrt\pi}\,\varepsilon\log\dfrac1\delta+O_\delta(\varepsilon^2)`$ | Corollary&nbsp;1.5 |
+| $`\kappa(\theta)`$, $`\theta\ge1`$ | $`-\dfrac{\theta^2}{12}-\dfrac12\log\theta+O(e^{-\theta^2/16})`$ <sup>c</sup> | Corollary&nbsp;1.6 |
+| $`\mathcal{H}_\alpha`$ | $`\dfrac{1}{\sqrt\pi}+\dfrac{\varepsilon}{4\sqrt\pi}\log\dfrac1\varepsilon+O(\varepsilon)`$ <sup>d</sup> | Corollary&nbsp;1.7 |
+| $`\mathcal{H}_\alpha^\delta`$, mesh $`\delta(\varepsilon)\to0`$ | $`\mathcal{H}_2^\delta+\left(\dfrac{\min(2p,1)}{4\sqrt\pi}+o(1)\right)\varepsilon\log\dfrac1\varepsilon`$ <sup>e</sup> | Corollary&nbsp;1.8 |
+| $`\mathcal{H}_\alpha(T)`$ | logarithmic term $`\dfrac{T}{4\sqrt\pi}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(ii) |
+| $`\mathcal{P}_\alpha^{b,\mathbb{R}}`$ and $`\mathcal{P}_\alpha^b`$ | logarithmic terms $`\dfrac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\dfrac1\varepsilon`$ and half of it | Theorem&nbsp;1.2(iii) |
+| $`G_\alpha(A,B)`$, $`c\ge1`$ <sup>f</sup> | logarithmic term $`\dfrac{\varepsilon\log(1/\varepsilon)}{4\sqrt\pi}\int_A^B e^{-c(c-1)t^2}\,dt`$ | Theorem&nbsp;1.2(iv) |
+| $`M_\alpha(c)`$, $`c\gt0`$ <sup>f</sup> | logarithmic term $`\dfrac{1}{4c}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(v) |
 | $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$ | $`\dfrac{\varepsilon}{\sqrt\pi}\left(\dfrac14\log\dfrac1\varepsilon+\kappa-\dfrac{\gamma_{\mathrm{E}}+2\log2}{4}\right)+o(\varepsilon)`$ | Corollary&nbsp;1.3 |
+
+For the rows of Theorem 1.2, the paper gives the full expansion up to $`o(\varepsilon)`$; the table shows its logarithmic term.
+
+- <sup>a</sup> Here $`J_\alpha(\delta)=\dfrac{1}{\delta}\left(2\Phi\left(\dfrac{\delta^{\alpha/2}}{\sqrt2}\right)-1\right)`$. The bound $`\mathcal{H}_\alpha^\delta\le J_\alpha(\delta)`$ holds for all $`\alpha\le2`$ and $`\delta\gt0`$.
+- <sup>b</sup> The case $`\delta=0`$ is the continuous constant.
+- <sup>c</sup> Without the error term, this is an upper bound for all $`\theta\gt0`$.
+- <sup>d</sup> The left slope at $`\alpha=2`$ is infinite, and $`\mathcal{H}_\alpha\gt1/\Gamma(1/\alpha)`$ for $`\alpha\lt2`$ close to $`2`$.
+- <sup>e</sup> Here $`p=\lim\dfrac{\log(1/\delta)}{\log(1/\varepsilon)}`$. The limits in $`\delta`$ and $`\varepsilon`$ do not commute.
+- <sup>f</sup> Here $`G_\alpha(A,B)=\mathrm{E}\left[\sup_{A\le t\le B}e^{\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha}\right]`$ and $`M_\alpha(c)=\mathrm{E}\left[\sup_{t\in\mathbb{R}}(\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha)\right]`$.
 
 In these expansions, the only constant that is not explicit is $`\kappa`$, or $`\kappa(\theta)`$ on the grid of mesh $`\delta=\theta\sqrt\varepsilon`$ (Theorem&nbsp;1.2).
 
