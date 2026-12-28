@@ -12,8 +12,6 @@
 \usepackage{framed}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \usepackage{hyperref}
 
 \definecolor{figBlue}{HTML}{004488}
@@ -95,7 +93,7 @@ The Pickands constants $\cH_\alpha$, $0<\alpha\le2$, give the exact leading coef
 \]
 where $\kappa$ is the renormalized expected maximum of a logarithmically correlated Gaussian perturbation of a parabola (simulated value $0.291\pm0.002$). Thus $\alpha \mapsto \cH_\alpha$ has an infinite left derivative at $\alpha=2$, and $\cH_\alpha > 1/\Gamma(1/\alpha)$ for all $\alpha<2$ close enough to $2$, refuting the former conjecture $\cH_\alpha = 1/\Gamma(1/\alpha)$ near the smooth boundary.
 
-We obtain the corresponding expansions up to $o(\varepsilon)$ for the finite-horizon constants $\cH_\alpha(T)$, fixed-window suprema $V_{\alpha, c}(A, B)$, two-sided and one-sided Piterbarg constants, expected suprema $\EE[\sup_{t\in\R}(\sqrt2 B_\alpha(t)-c|t|^\alpha)]$, and discrete constants $\cH_{2-\varepsilon}^{\theta\sqrt\varepsilon}$ at the critical mesh scale $\delta=\theta\sqrt\varepsilon$; in all of them, $\kappa$ (or $\kappa(\theta)$ on the grid) is the only non-explicit constant. Uniformly over all meshes $\delta\in[0,1]$, we prove that $\cH_{2-\varepsilon}^\delta-\cH_2^\delta$ equals $\frac1{2\sqrt\pi}\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$ up to $O(\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon))$, showing that discrete monitoring loses a macroscopic share of the excursion excess unless $\delta \ll \sqrt{2-\alpha}$.
+We obtain the corresponding expansions up to $o(\varepsilon)$ for the finite-horizon constants $\cH_\alpha(T)$, fixed-window suprema $V_{\alpha, c}(A, B)$, two-sided and one-sided Piterbarg constants, expected suprema $\EE[\sup_{t\in\R}(\sqrt2 B_\alpha(t)-c|t|^\alpha)]$, and discrete constants $\cH_{2-\varepsilon}^{\theta\sqrt\varepsilon}$ at the critical mesh scale $\delta=\theta\sqrt\varepsilon$; in all of them, $\kappa$ (or $\kappa(\theta)$ on the grid) is the only non-explicit constant. For meshes $\delta\ge\sqrt\varepsilon$ we prove the closed formula $\cH_{2-\varepsilon}^\delta=\delta^{-1}\bigl(2\Phi(\delta^{1-\varepsilon/2}/\sqrt2)-1\bigr)$ up to an error $O(\varepsilon e^{-\delta^{2-\varepsilon}/(16\varepsilon)})$. It follows that $\cH_{2-\varepsilon}^\delta-\cH_2^\delta$ equals $\frac1{2\sqrt\pi}\varepsilon\log(1/\max(\delta,\sqrt{\varepsilon}))$ up to $O(\varepsilon)$, uniformly over $\delta\in[0,1]$, and that $\kappa(\theta)=-\frac{\theta^2}{12}-\frac12\log\theta+O(e^{-\theta^2/16})$ for $\theta\ge1$.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Pickands constant, discrete Pickands constant, Piterbarg constant, fractional Brownian motion, extremes of Gaussian processes, spectral decomposition.
@@ -219,17 +217,37 @@ As $\alpha = 2 - \varepsilon \uparrow 2$,
 \]
 \end{corollary}
 
-While Theorem~\ref{thm:second-order}(i) treats meshes at the critical scale $\delta = \theta\sqrt\varepsilon$, the next theorem holds uniformly over all $\delta \in [0, 1]$.
+Theorem~\ref{thm:second-order}(i) treats meshes at the critical scale $\delta = \theta\sqrt\varepsilon$. For $\delta\ge\sqrt\varepsilon$, the discrete constant is given by a closed formula up to an error $O\bigl(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\bigr)$. For $\alpha\in\ocinterval02$ and $\delta>0$, put
+\begin{equation}\label{eq:J-def}
+J_\alpha(\delta) \triangleq \frac1\delta\Bigl(2\Phi\Bigl(\frac{\delta^{\alpha/2}}{\sqrt2}\Bigr)-1\Bigr), \qquad\text{so that } J_2(\delta)=\cH_2^\delta .
+\end{equation}
 
 \begin{mainresult}
-\begin{theorem}[Uniform grid expansion]\label{thm:pickands-uniform}
-There exist universal constants $\varepsilon_0 \in \oointerval{0}{e^{-10}}$ and $K > 0$ such that, for all $\varepsilon \in \oointerval{0}{\varepsilon_0}$ and all $\delta \in [0, 1]$,
-\begin{equation}\label{eq:pickands-uniform}
-\left| \cH_{2-\varepsilon}^\delta - \cH_2^\delta - \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\max(\delta, \sqrt{\varepsilon})}\right) \right| \le K\,\varepsilon\sqrt{\log(1/\varepsilon)}\,\log\log(1/\varepsilon).
+\begin{theorem}[Lattice formula near $\alpha=2$]\label{thm:lattice}
+For all $\alpha\in\ocinterval02$ and $\delta>0$, $\cH_\alpha^\delta\le J_\alpha(\delta)$. Conversely, there is a universal constant $K>0$ such that, for all $\varepsilon\in\ocinterval{0}{1/2}$ and all $\delta\ge\sqrt\varepsilon$,
+\begin{equation}\label{eq:lattice}
+0\le J_{2-\varepsilon}(\delta)-\cH_{2-\varepsilon}^\delta\le K\,\varepsilon\,\exp\Bigl(-\frac{\delta^{2-\varepsilon}}{16\,\varepsilon}\Bigr).
 \end{equation}
-Moreover, for every fixed $\delta > 0$, there exist $\varepsilon_0(\delta) > 0$ and $K_\delta > 0$ such that $\bigl|\cH_{2-\varepsilon}^\delta - \cH_2^\delta\bigr| \le K_\delta\,\varepsilon$ for all $\varepsilon \in \oointerval{0}{\varepsilon_0(\delta)}$.
 \end{theorem}
 \end{mainresult}
+
+\begin{corollary}[Uniform grid expansion]\label{thm:pickands-uniform}
+There is a universal constant $K>0$ such that, for all $\varepsilon\in\ocinterval{0}{1/2}$ and all $\delta\in[0,1]$,
+\begin{equation}\label{eq:pickands-uniform}
+\left| \cH_{2-\varepsilon}^\delta - \cH_2^\delta - \frac{1}{2\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\max(\delta, \sqrt{\varepsilon})}\right) \right| \le K\,\varepsilon.
+\end{equation}
+Moreover, for every fixed $\delta>0$,
+\begin{equation}\label{eq:fixed-mesh}
+\cH_{2-\varepsilon}^\delta=\cH_2^\delta+\frac{e^{-\delta^2/4}}{2\sqrt\pi}\,\varepsilon\log\frac1\delta+O_\delta(\varepsilon^2)\qquad(\varepsilon\downarrow0).
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[The function $\kappa(\theta)$]\label{cor:kappa-theta}
+For every $\theta>0$, $\kappa(\theta)\le-\frac{\theta^2}{12}-\frac12\log\theta$. For every $\theta\ge1$, with the constant $K$ of Theorem~\ref{thm:lattice},
+\begin{equation}\label{eq:kappa-theta}
+-\sqrt\pi\,K\,e^{-\theta^2/16}\le\kappa(\theta)+\frac{\theta^2}{12}+\frac12\log\theta\le0 .
+\end{equation}
+\end{corollary}
 
 \begin{corollary}[Behavior of $\cH_\alpha$ at $\alpha = 2$]\label{cor:continuous}
 As $\alpha \uparrow 2$, $\cH_\alpha = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}(2-\alpha)\log\frac{1}{2-\alpha} + O(2-\alpha)$. Consequently:
@@ -240,14 +258,21 @@ As $\alpha \uparrow 2$, $\cH_\alpha = \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi
 \end{corollary}
 
 \begin{corollary}[Joint limit]\label{cor:joint}
-If $\delta(\varepsilon) \in \ocinterval{0}{1}$ satisfies $\delta(\varepsilon) \to 0$ and $\frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} \to \theta \in [0, \infty]$ as $\varepsilon \downarrow 0$, then
+If $\delta(\varepsilon) \in \ocinterval{0}{1}$ satisfies $\delta(\varepsilon) \to 0$ and $\frac{\log(1/\delta(\varepsilon))}{\log(1/\varepsilon)} \to p \in [0, \infty]$ as $\varepsilon \downarrow 0$, then
 \begin{equation}\label{eq:joint-limit}
-\lim_{\varepsilon \downarrow 0} \frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{\min(2\theta, 1)}{4\sqrt{\pi}}.
+\lim_{\varepsilon \downarrow 0} \frac{\cH_{2-\varepsilon}^{\delta(\varepsilon)} - \cH_2^{\delta(\varepsilon)}}{\varepsilon\log(1/\varepsilon)} = \frac{\min(2p, 1)}{4\sqrt{\pi}}.
 \end{equation}
 In particular, the limits $\delta \downarrow 0$ and $\varepsilon \downarrow 0$ do not commute at scale $\varepsilon\log(1/\varepsilon)$: taking $\varepsilon \downarrow 0$ first gives $0$, whereas taking $\delta \downarrow 0$ first gives $\frac{1}{4\sqrt{\pi}}$.
 \end{corollary}
 
-Probabilistically, Theorems~\ref{thm:second-order} and~\ref{thm:pickands-uniform} quantify the exact sensitivity of high-level Gaussian excursion tails \eqref{eq:tail} near the smooth quadratic limit $\alpha = 2$: the relative excess $\cH_{2-\varepsilon}/\cH_2 - 1$ grows like $\frac{1}{4}\varepsilon\log(1/\varepsilon) + \kappa\varepsilon$ (already roughly $+5\,\%$ at $\alpha = 1.95$), while discrete monitoring on a grid of rescaled mesh $\delta$ suppresses a macroscopic fraction of this logarithmic excess unless $\delta \ll \sqrt{2-\alpha}$.
+In terms of the excursion probability \eqref{eq:tail}, the relative excess $\cH_{2-\varepsilon}/\cH_2 - 1$ is $\frac{1}{4}\varepsilon\log(1/\varepsilon) + \kappa\varepsilon+o(\varepsilon)$, and a grid of rescaled mesh $\delta=\varepsilon^{p}$ with $0<p<\frac12$ retains only the fraction $2p$ of its leading term (Corollary~\ref{cor:joint} and Figure~\ref{fig:lattice}(a)).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/lattice-constants.pdf}
+\caption{(a) The function $J_\alpha$ of \eqref{eq:J-def} for $\alpha=1.9$ (solid), $1.95$ (dashed), and $1.99$ (dash-dotted) on $\delta\ge\sqrt\varepsilon$, where Theorem~\ref{thm:lattice} applies; vertical ticks mark $\delta=\sqrt\varepsilon$, and the dotted continuation for $\delta<\sqrt\varepsilon$ is only an upper bound. Markers: simulated values of $\cH_\alpha^\delta$ (standard errors at most $3\times10^{-4}$). (b) The upper bound of Corollary~\ref{cor:kappa-theta}, which is also the asymptotic form of $\kappa(\theta)$ for large $\theta$, and simulated values of $\kappa(\theta)$.}
+\label{fig:lattice}
+\end{figure}
 
 \begin{remark}[Consistency across regimes]\label{rem:consistency}
 Dividing \eqref{eq:second-HT} by $T$ recovers \eqref{eq:second-H}. Multiplying \eqref{eq:second-P} by $b^{1/\alpha} = b^{1/2}(1 + \frac{\varepsilon}{4}\log b) + O(\varepsilon^2)$ matches both the logarithmic and order-$\varepsilon$ terms of $\frac{2}{\alpha}\Gamma(1/\alpha)\cH_{2-\varepsilon}$ as $b \downarrow 0$, and the one-sided correction is half the two-sided one because $\tau_0 > 0$ with probability $\frac{1}{2}$. The logarithmic singularity in \eqref{eq:second-M} contrasts with the finite left derivative of $\EE[\sup_{[0,T]}(B_H(t) - at)]$ at $H = 1$ \cite{BisewskiDebickiRolski2022b}: a linear drift peaks at an endpoint rather than an interior parabolic vertex.
@@ -255,7 +280,7 @@ Dividing \eqref{eq:second-HT} by $T$ recovers \eqref{eq:second-H}. Multiplying \
 
 \subsection{Numerical value of \texorpdfstring{$\kappa(\theta)$}{kappa(theta)} and accuracy}\label{subsec:kappa-numerics}
 
-The simulations below are purely illustrative and enter no proof. Simulating $G_w$ on $[-5, 5]$ ($w \in \{0.1, 0.03\}$, nested meshes $0.01, 0.02, 0.04$, $1.28\times 10^6$ paths, using half the squared mean slope on $[-1, 1]$ as a control variate) and extrapolating linearly to mesh $0$ gives $\kappa = 0.2917 \pm 0.0012$ ($w = 0.1$) and $0.2912 \pm 0.0017$ ($w = 0.03$); Table~\ref{tab:kappa} and Figure~\ref{fig:kappa-theta} show $\kappa(\theta)$, which agrees closely for large $\theta$ with the two-point heuristic $\kappa(\theta) = -\frac{\theta^2}{12} - \frac{1}{2}\log\theta + o(1)$ linking Theorem~\ref{thm:second-order}(i) and Theorem~\ref{thm:pickands-uniform}. Table~\ref{tab:second-order} compares the expansions (with $\kappa = 0.291$) against simulations from \cite{DiekerYakir2014} and our exact fBm simulations ($6.4\times 10^5$ paths): the order-$\varepsilon$ term reduces the error on $\cH_\alpha$ from $3.4\,\%$ to $0.7\,\%$ at $\alpha = 1.9$.
+The simulations below are purely illustrative and enter no proof. Simulating $G_w$ on $[-5, 5]$ ($w \in \{0.1, 0.03\}$, nested meshes $0.01, 0.02, 0.04$, $1.28\times 10^6$ paths, using half the squared mean slope on $[-1, 1]$ as a control variate) and extrapolating linearly to mesh $0$ gives $\kappa = 0.2917 \pm 0.0012$ ($w = 0.1$) and $0.2912 \pm 0.0017$ ($w = 0.03$); Table~\ref{tab:kappa} and Figure~\ref{fig:lattice}(b) show $\kappa(\theta)$. Table~\ref{tab:second-order} compares the expansions (with $\kappa = 0.291$) against simulations from \cite{DiekerYakir2014} and our exact fBm simulations ($6.4\times 10^5$ paths): the order-$\varepsilon$ term reduces the error on $\cH_\alpha$ from $3.4\,\%$ to $0.7\,\%$ at $\alpha = 1.9$.
 
 \begin{table}[!ht]
 \centering\small
@@ -288,24 +313,8 @@ $1.998$ & $0.5663$ & $0.5659$ & $0.5663$ & & & & & & & & \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=10.5cm, height=5.4cm, xlabel={$\theta=\delta/\sqrt\varepsilon$}, ylabel={$\kappa(\theta)$}, xmin=0, xmax=6.3, ymin=-4.2, ymax=0.7, axis lines=left, axis line style={-}, grid=major, major grid style={black!10}, tick label style={font=\footnotesize}, label style={font=\small}, legend style={at={(0.03,0.05)}, anchor=south west, draw=none, fill=white, font=\footnotesize}, legend cell align=left]
-\addplot[black!60, dashed, thick, domain=0.35:6.2, samples=80] {-x^2/12-ln(x)/2};
-\addplot[only marks, mark=*, mark size=1.8pt, figBlue] coordinates {(0,0.292)(0.1,0.247)(0.2,0.203)(0.3,0.158)(0.4,0.113)(0.6,0.021)(0.8,-0.072)(1,-0.168)(1.5,-0.418)(2,-0.689)(3,-1.298)(4,-2.026)(5,-2.885)(6,-3.898)};
-\legend{{$-\frac{\theta^2}{12}-\frac12\log\theta$ (heuristic, large $\theta$)}, simulated values}
-\end{axis}
-\end{tikzpicture}
-\caption{Simulated values of $\kappa(\theta)$ and the large-$\theta$ heuristic.}
-\label{fig:kappa-theta}
-\end{figure}
 
-\begin{example}[Mesh resolution near $\alpha = 2$]\label{ex:mesh-crossover}
-For $\delta = 0.25$ ($\cH_2^{0.25} \approx 0.56126$), simulating Proposition~\ref{prop:DY} ($2\times 10^6$ paths, s.e.\ $\le 5\times 10^{-5}$) gives $\cH_{1.95}^{0.25} \approx 0.5789$ ($\theta \approx 1.12$, capturing $60\,\%$ of the continuous increase) and $\cH_{1.998}^{0.25} \approx 0.56203$ ($\theta \approx 5.6$, capturing only $37\,\%$ and staying below $\cH_2 \approx 0.56419$). By contrast, the mesh $2^{-18}$ used in \cite{DiekerYakir2014} satisfies $\theta \le 10^{-4}$, keeping grid loss negligible.
-\end{example}
-
-\noindent\emph{Organization.} Section~\ref{sec:prelim} establishes the shared preliminaries: the Dieker--Yakir representation with uniform stretched-exponential tails (Proposition~\ref{prop:DY}), standard Gaussian supremum bounds (Lemmas~\ref{lem:dudley}--\ref{lem:piterbarg-Lq}), the spectral representation of $B_{2-\varepsilon}$ (Lemma~\ref{lem:spectral}), and Poisson summation on $\delta\Z$ (Lemma~\ref{lem:poisson}). Section~\ref{sec:second-order} proves Theorem~\ref{thm:second-order} and Corollaries~\ref{cor:gamma-second} and~\ref{cor:continuous} via a two-band splitting at a fixed cutoff $w$. Section~\ref{sec:pickands} establishes the four-band localization at $c = 1$ and proves Theorem~\ref{thm:pickands-uniform} and Corollary~\ref{cor:joint}.
+\noindent\emph{Organization.} Section~\ref{sec:prelim} establishes the shared preliminaries: the Dieker--Yakir representation with uniform stretched-exponential tails (Proposition~\ref{prop:DY}), standard Gaussian supremum bounds (Lemmas~\ref{lem:dudley}--\ref{lem:piterbarg-Lq}), the spectral representation of $B_{2-\varepsilon}$ (Lemma~\ref{lem:spectral}), and Poisson summation on $\delta\Z$ (Lemma~\ref{lem:poisson}). Section~\ref{sec:second-order} proves Theorem~\ref{thm:second-order} and Corollaries~\ref{cor:gamma-second} and~\ref{cor:continuous} via a two-band splitting at a fixed cutoff $w$. Section~\ref{sec:pickands} proves Theorem~\ref{thm:lattice} from a telescoping identity and an estimate of the record increments on the grid, and deduces Corollaries~\ref{thm:pickands-uniform}, \ref{cor:kappa-theta}, and~\ref{cor:joint}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -440,7 +449,7 @@ Because $y^*$ is independent of $(G_w, \Gamma_\theta)$, given $y^*$ the process 
 &= b(y^*) + \sqrt2\,G_w(y^*) \\
 &\quad + \sup_{u\in\Gamma_\theta - y^*}\bigl(\sqrt2\,V(u) - u^2\bigr) + O(\eta\Lambda^2).
 \end{align*}
-Taking expectations using $\EE[G_w(y^*)] = 0$, $\EE[y_0^2] = \frac12(\ell_{w'} - \ell_w)$, and $\EE[R(y_0)] = s^{-1}\EE[\Cov(S, R(y))|_{y=y_0}S] = O(w^2)$ yields
+Taking expectations using $\EE[G_w(y^*)] = 0$, $\EE[y_0^2] = \frac12(\ell_{w'} - \ell_w)$, and the Gaussian regression identity $\EE[R(y_0)] = s^{-1}\EE[S\Cov(S, R(y))|_{y=y_0}] = O(w^2)$ yields
 \[
 \bigl|(m_\theta(w') - \tfrac12\ell_{w'}) - (m_\theta(w) - \tfrac12\ell_w)\bigr| \le K_\theta w^{\iota'}
 \]
@@ -534,9 +543,9 @@ Let $I$ have endpoints $A < B$ in $[-\infty, \infty]$ and $c \ge 1$ ($c > 1$ if 
 \EE\bigl[\sup_{t\in I} e^{X(t)}\bigr] = \EE\bigl[e^{X(t^*)}(1 + \varepsilon\Lambda_\varepsilon)\,;\, \tau \in I\bigr] + \EE\bigl[e^{X(A)}\,;\, \tau < A\bigr] + \EE\bigl[e^{X(B)}\,;\, \tau > B\bigr] + o(\varepsilon).
 \end{equation}
 
-\emph{Step 2: Interior and endpoint terms.} Given the low band, $\EE[e^{\sqrt2 B^{\mathrm h}(t^*)}] = e^{v(t^*)}$ and $\EE[e^{\sqrt2 B^{\mathrm h}(t^*)}\varepsilon\Lambda_\varepsilon] = \varepsilon\EE[\Lambda_\varepsilon \mid \widehat S_\varepsilon, R_\varepsilon] + O(\varepsilon^{3/2} L^k)$. Combining Lemma~\ref{lem:low-band}(ii), Lemma~\ref{lem:two-bands} (so $R_\varepsilon(\tau)$ contributes $O(\varepsilon w^2)$), and the density of $\tau \sim \mathcal{N}(0, \sigma^2/(2c^2))$ times $e^{c\tau^2}$, namely $\frac{c}{\sqrt\pi} e^{-c(c-1)t^2}(1 + \varepsilon\ell_w(\frac12 - c^2 t^2) + o(\varepsilon)(1 + t^4))$, yields that the interior term equals $\frac{c}{\sqrt\pi}\int_I e^{-c(c-1)t^2}\dd t + \varepsilon J + O(\varepsilon w^2) + o(\varepsilon)$, where
+\emph{Step 2: Interior and endpoint terms.} Given the low band, $\EE[e^{\sqrt2 B^{\mathrm h}(t^*)}] = e^{v(t^*)}$ and $\EE[e^{\sqrt2 B^{\mathrm h}(t^*)}\varepsilon\Lambda_\varepsilon] = \varepsilon\EE[\Lambda_\varepsilon \mid \widehat S_\varepsilon,\allowbreak R_\varepsilon] + O(\varepsilon^{3/2} L^k)$. Combining Lemma~\ref{lem:low-band}(ii), Lemma~\ref{lem:two-bands} (so $R_\varepsilon(\tau)$ contributes $O(\varepsilon w^2)$), and the density of $\tau \sim \mathcal{N}(0, \sigma^2/(2c^2))$ times $e^{c\tau^2}$, namely $\frac{c}{\sqrt\pi} e^{-c(c-1)t^2}(1 + \varepsilon\ell_w(\frac12 - c^2 t^2) + o(\varepsilon)(1 + t^4))$, yields that the interior term equals $\frac{c}{\sqrt\pi}\int_I e^{-c(c-1)t^2}\dd t + \varepsilon J + O(\varepsilon w^2) + o(\varepsilon)$, where
 \[
-J = \frac{\frac14 L + \kappa(0) + \frac12\log c}{\sqrt\pi}\int_I e^{-c(c-1)t^2}\dd t + \frac{c(c-1)}{\sqrt\pi}\int_I t^2\log|t|\,e^{-c(c-1)t^2}\dd t + \frac{(c+1)\ell_w}{2\sqrt\pi}\bigl[t e^{-c(c-1)t^2}\bigr]_A^B,
+J = \frac{\frac14 L + \kappa(0) + \frac12\log c}{\sqrt\pi}\int_I e^{-c(c-1)t^2}\dd t + \frac{c(c-1)}{\sqrt\pi}\int_I t^2\log|t|\,e^{-c(c-1)t^2}\dd t\! + \!\frac{(c+1)\ell_w}{2\sqrt\pi}\bigl[t e^{-c(c-1)t^2}\bigr]_A^B,
 \]
 using $\frac{\dd}{\dd t}(t e^{-c(c-1)t^2}) = (1 - 2c(c-1)t^2)e^{-c(c-1)t^2}$. For the endpoint $A$, tilting by $e^{X(A)}/\EE[e^{X(A)}]$ shifts the mean of $\widehat S_\varepsilon$ to $\sqrt2\sigma^2(A + \rho(A))$ with variance $\sigma^2$, giving
 \[
@@ -551,155 +560,102 @@ whose order-$\varepsilon$ coefficient is $(c-1)\beta_c(A) + \frac{(c+1)\ell_w}{2
 Since $F_\Gamma(\alpha) \triangleq 1/\Gamma(1/\alpha)$ satisfies $F_\Gamma(2) = 1/\sqrt\pi$ and $F_\Gamma'(2) = \frac{\psi(1/2)}{4\sqrt\pi} = -\frac{\gamma_{\mathrm{E}} + 2\log 2}{4\sqrt\pi}$, subtracting $F_\Gamma(2-\varepsilon) = \frac1{\sqrt\pi}(1 + \frac{\gamma_{\mathrm{E}}+2\log 2}{4}\varepsilon) + O(\varepsilon^2)$ from \eqref{eq:second-H} ($\theta = 0$) yields both corollaries immediately.
 \end{proof}
 
-\section{Uniform Grid Expansion: Proof of Theorem~\ref{thm:pickands-uniform} and Corollary~\ref{cor:joint}}\label{sec:pickands}
+\section{Discrete Constants: Proof of Theorem~\ref{thm:lattice} and Its Corollaries}\label{sec:pickands}
 
-To prove Theorem~\ref{thm:pickands-uniform} uniformly over $\delta \in [0, 1]$ (and for fixed $\delta > 0$), we work at $c = 1$ using a four-band spectral decomposition of $B_{2-\varepsilon}$ with $\varepsilon$-dependent cutoffs and the Dieker--Yakir representation \eqref{eq:Q-def}.
+\subsection{A telescoping identity and the upper bound}
 
-\subsection{Four-band localization and denominator control}
+Fix $\alpha\in\ocinterval02$ and $\delta>0$, and put $a\triangleq\delta^{\alpha/2}/\sqrt2$, so that $\delta^\alpha=2a^2$. Tilting $\PP$ by $e^{X_\alpha(s)}$ makes $(X_\alpha(s+h)-X_\alpha(s))_{h\in\R}$ a copy of $X_\alpha$, as in the proof of Proposition~\ref{prop:DY}(ii).
 
-Fix $\varepsilon \in \oointerval{0}{\varepsilon_0}$ ($\varepsilon_0 < e^{-10}$ small so $\sigma_{Z,\varepsilon}^2 \in [1/2, 2]$) and set
-\begin{equation}\label{eq:scales}
-\begin{aligned}
-\Lambda_1 &\triangleq \varepsilon^{-1/2}(\log\tfrac1\varepsilon)^{-3}, &
-\Lambda_2 &\triangleq \varepsilon^{-1/2}(\log\tfrac1\varepsilon)^3, &
-\varrho_\varepsilon &\triangleq \varepsilon^{1/2}(\log\tfrac1\varepsilon)^{3/2}, \\
-L_\varepsilon &\triangleq K_0\sqrt{\log\tfrac1\varepsilon}, &
-R_{\mathrm{far}} &\triangleq 100 K_0^2\log\tfrac1\varepsilon,
-\end{aligned}
-\end{equation}
-with $K_0 \ge 10$ chosen so $K_0^2/4 \ge 8$. Partitioning $\R$ into $\mathcal{F}_{\mathrm{IR}} = \{|\omega| \le 1\}$, $\mathcal{F}_{\mathrm{mid}} = \{1 < |\omega| \le \Lambda_1\}$, $\mathcal{F}_{\mathrm{buf}} = \{\Lambda_1 < |\omega| \le \Lambda_2\}$, and $\mathcal{F}_{\mathrm{UV}} = \{|\omega| > \Lambda_2\}$ splits \eqref{eq:fbm-spectral} into four mutually independent centered Gaussian processes
-\begin{equation}\label{eq:four-band}
-B_{2-\varepsilon}(t) = \bigl(t\,Z_\varepsilon + \cR_{\mathrm{IR}}(t)\bigr) + B_{\mathrm{mid}}(t) + B_{\mathrm{buf}}(t) + B_{\mathrm{UV}}(t),
-\end{equation}
-where $Z_\varepsilon \triangleq \sqrt{C_\varepsilon}\int_{|\omega|\le 1} i\omega|\omega|^{-(3-\varepsilon)/2}\dd W(\omega)$ ($\Var(Z_\varepsilon) = \sigma_{Z,\varepsilon}^2$) and $B_{\mathrm{j}}(t) = Y_{\mathrm{j}}(t) - Y_{\mathrm{j}}(0)$ for stationary $Y_{\mathrm{j}}(t) \triangleq \sqrt{C_\varepsilon}\int_{\mathcal{F}_{\mathrm{j}}} e^{i\omega t}|\omega|^{-(3-\varepsilon)/2}\dd W(\omega)$ ($\mathrm{j} \in \{\mathrm{mid}, \mathrm{buf}, \mathrm{UV}\}$). Set $\tau \triangleq Z_\varepsilon/\sqrt2$, $\tilde{B}(t) \triangleq B_{2-\varepsilon}(t) - t Z_\varepsilon$, $\Delta_\varepsilon(t) \triangleq \sqrt2\,\tilde{B}(t) + (t^2 - |t|^{2-\varepsilon})$, $\Upsilon_\varepsilon(u) \triangleq \Delta_\varepsilon(\tau + u) - \Delta_\varepsilon(\tau)$, and $D_\varepsilon(u) \triangleq ((\tau+u)^2 - |\tau+u|^{2-\varepsilon}) - (\tau^2 - |\tau|^{2-\varepsilon})$, so that
-\begin{equation}\label{eq:X-shifted}
-X_{2-\varepsilon}(\tau + u) - X_{2-\varepsilon}(\tau) = -u^2 + \Upsilon_\varepsilon(u).
-\end{equation}
-
-\begin{lemma}[Four-band and drift estimates]\label{lem:band-bounds}
-There exist $\varepsilon_0 \in \oointerval{0}{e^{-10}}$, universal $K, K_{\mathrm{dr}} > 0$, and $K_p > 0$ such that for all $\varepsilon \in \oointerval{0}{\varepsilon_0}$ and $x, y \in \R$ ($R \triangleq \max(|x|, |y|)$):
-\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
-\item \emph{Drift:} $|(x^2 - |x|^{2-\varepsilon}) - (y^2 - |y|^{2-\varepsilon})| \le K_{\mathrm{dr}}\,\varepsilon\,|x - y|(1 + R\log(2 + R))$.
-\item \emph{Infrared:} Writing $\cR_{\mathrm{IR}}(t) = \vartheta_\varepsilon(t) Z_\varepsilon + \cR_{\mathrm{IR}}^\perp(t)$ ($\cR_{\mathrm{IR}}^\perp \perp Z_\varepsilon$), we have $|\vartheta_\varepsilon(t) - \vartheta_\varepsilon(s)| \le \varepsilon|t-s|(1 + 2\log_+\max(|s|, |t|))$, $\Var(\cR_{\mathrm{IR}}^\perp(t) - \cR_{\mathrm{IR}}^\perp(s)) \le 4\varepsilon(t-s)^2(1 + 2\log_+\max(|s|, |t|))$, and $M_{\mathrm{IR}} \triangleq \sup_{|t|\le 2R_{\mathrm{far}}} |\cR_{\mathrm{IR}}'(t)|$ satisfies $\|M_{\mathrm{IR}}\|_{L^p} \le K_p\sqrt\varepsilon\log\log(1/\varepsilon)$.
-\item \emph{Mesoscopic:} $\sigma_{\mathrm{mid},\varepsilon}^2 \triangleq \Var(B_{\mathrm{mid}}'(0)) = \frac{2C_\varepsilon}{\varepsilon}(\Lambda_1^\varepsilon - 1) = \frac12\varepsilon\log\frac1\varepsilon - 3\varepsilon\log\log\frac1\varepsilon + O(\varepsilon^2\log^2\frac1\varepsilon)$, $\Var(Y_{\mathrm{mid}}(0)) \le 2\varepsilon$, $\Var(B_{\mathrm{mid}}''(0)) \le 2(\log\frac1\varepsilon)^{-6}$, $\EE[\sup_{|t|\le 2R_{\mathrm{far}}}|Y_{\mathrm{mid}}(t)|] \le K\sqrt{\varepsilon\log\log\frac1\varepsilon}$, $\EE[\sup_{|t|\le 2R_{\mathrm{far}}}|B_{\mathrm{mid}}'(t)|] \le K\sqrt\varepsilon\log\frac1\varepsilon$, and $\|\sup_{|s|\le\varrho_\varepsilon}|B_{\mathrm{mid}}''(x+s)|\|_{L^p} \le K_p(\log\frac1\varepsilon)^{-3}$.
-\item \emph{Buffer:} $\Var(Y_{\mathrm{buf}}(0)) \le 2\varepsilon^2(\log\frac1\varepsilon)^6$, $\Var(B_{\mathrm{buf}}'(0)) \le 7\varepsilon\log\log\frac1\varepsilon$, $\|\sup_{|s|\le\varrho_\varepsilon}|B_{\mathrm{buf}}'(x+s)|\|_{L^p} \le K_p\sqrt\varepsilon\log\log\frac1\varepsilon$, $\EE[\sup_{|t|\le 2R_{\mathrm{far}}}|B_{\mathrm{buf}}'(t)|] \le K\sqrt{\varepsilon\log\frac1\varepsilon\log\log\frac1\varepsilon}$, and $\EE[\sup_{|t|\le 2R_{\mathrm{far}}}|Y_{\mathrm{buf}}(t)|] \le K\varepsilon(\log\frac1\varepsilon)^{7/2}$.
-\item \emph{Ultraviolet:} $\Var(Y_{\mathrm{UV}}(0)) \le 2\varepsilon^2(\log\frac1\varepsilon)^{-6}$, and $M_{\mathrm{UV}} \triangleq \sup_{|t|\le 2R_{\mathrm{far}}}|Y_{\mathrm{UV}}(t)|$ satisfies $\|M_{\mathrm{UV}}\|_{L^p} \le K_p\varepsilon(\log\frac1\varepsilon)^{-5/2}$.
-\end{enumerate}
+\begin{lemma}[Telescoping identity]\label{lem:telescoping}
+Let $A_k\triangleq\min(1,e^{X_\alpha(k\delta)})$ for $k\ge1$. Then $\delta\,\cH_\alpha^\delta=1-\EE[\sup_{k\ge1}A_k]$ and $1-\EE[A_1]=2\Phi(a)-1$.
 \end{lemma}
 
 \begin{proof}
-\emph{(i)} Differentiating $\varphi_\varepsilon(r) = r^2 - |r|^{2-\varepsilon}$ gives $|\varphi_\varepsilon'(r)| \le K_{\mathrm{dr}}\varepsilon(1 + |r|\log(2 + |r|))$ on $\R$, and integrating from $y$ to $x$ yields (i).
-
-\emph{(ii)--(v)} Direct spectral integration gives $\vartheta_\varepsilon'(t) = -\varepsilon\int_0^1 (1-\cos(\omega t))\omega^{\varepsilon-1}\dd\omega$ (splitting at $1/|t|$ for $|t|>1$ gives $|\vartheta_\varepsilon'(t)| \le \varepsilon(1+2\log_+|t|)$ and $\Var(\cR_{\mathrm{IR}}'(t)) \le 4\varepsilon(1+2\log_+|t|)$, $\Var(\cR_{\mathrm{IR}}''(t)) \le \varepsilon$), $\Var(B_{\mathrm{mid}}^{(j)}(0)) = 2C_\varepsilon\int_1^{\Lambda_1}\omega^{2j-3+\varepsilon}\dd\omega$, $\Var(B_{\mathrm{buf}}^{(j)}(0)) = 2C_\varepsilon\int_{\Lambda_1}^{\Lambda_2}\omega^{2j-3+\varepsilon}\dd\omega$ (using $(\Lambda_2/\Lambda_1)^\varepsilon - 1 \le \frac{63}{10}\varepsilon\log\log\frac1\varepsilon$), and $\Var(Y_{\mathrm{UV}}(0)) = \frac{2C_\varepsilon}{2-\varepsilon}\Lambda_2^{\varepsilon-2}$. Applying Lemma~\ref{lem:dudley} (with $\beta = 1$ for smooth bands and $\beta = 1/2$, $C_{\mathrm{H}} = 1$ for $Y_{\mathrm{UV}}$, since $\EE[(Y_{\mathrm{UV}}(t)-Y_{\mathrm{UV}}(s))^2] \le \min(|t-s|^{2-\varepsilon}, 4\Var(Y_{\mathrm{UV}}(0))) \le |t-s|$) yields every supremum and $L^p$ bound.
+Put $M_n\triangleq\max_{0\le k\le n}e^{X_\alpha(k\delta)}$ and $\widetilde M_n\triangleq\max_{1\le k\le n}e^{X_\alpha(k\delta)}$. Since $X_\alpha(0)=0$, $M_n=\widetilde M_n+(1-\widetilde M_n)_+$. Tilting by $e^{X_\alpha(\delta)}$ gives $\EE[\widetilde M_n]=\EE[M_{n-1}]$, hence $\EE[M_N]=1+\sum_{n=1}^N\EE[(1-\widetilde M_n)_+]$. The summands decrease to $\EE[(1-\sup_{k\ge1}e^{X_\alpha(k\delta)})_+]=1-\EE[\sup_{k\ge1}A_k]$, and dividing by $N$ gives the identity. Since $X_\alpha(\delta)\sim\mathcal N(-2a^2,4a^2)$, tilting once more gives $\EE[A_1]=\PP(X_\alpha(\delta)\ge0)+\EE[e^{X_\alpha(\delta)}\ind{X_\alpha(\delta)<0}]=2\bar\Phi(a)$.
 \end{proof}
 
-Put $S_\varepsilon \triangleq B_{\mathrm{mid}}'(\tau)$ (independent of $B_{\mathrm{IR}}$, distributed as $\mathcal{N}(0, \sigma_{\mathrm{mid},\varepsilon}^2)$), $M_2 \triangleq \sup_{|s|\le\varrho_\varepsilon}|B_{\mathrm{mid}}''(\tau+s)|$, and $M_{\mathrm{buf}} \triangleq \sup_{|s|\le\varrho_\varepsilon}|B_{\mathrm{buf}}'(\tau+s)|$. Define the good event $\cG_\varepsilon$ as the intersection of:
-(a) $|\tau| \le L_\varepsilon$;
-(b) $\sqrt2 B_{2-\varepsilon}(t) \le \frac12|t|^{2-\varepsilon}$ for all $|t| > R_{\mathrm{far}}$;
-(c) $\sup_{|t|\le 2R_{\mathrm{far}}}(|\cR_{\mathrm{IR}}'(t)| + |B_{\mathrm{mid}}'(t)| + |B_{\mathrm{buf}}'(t)|) \le \frac{1}{16}\varrho_\varepsilon$;
-(d) $M_{\mathrm{UV}} \le \varepsilon(\log\frac1\varepsilon)^{-2}$;
-(e) $|S_\varepsilon| \le \frac12\varrho_\varepsilon$, $M_2 \le (\log\frac1\varepsilon)^{-1}$, and $M_{\mathrm{buf}} \le \varepsilon^{1/2}\log\frac1\varepsilon$;
-(f) $\sup_{|t|\le 2R_{\mathrm{far}}}(|Y_{\mathrm{mid}}(t)| + |Y_{\mathrm{buf}}(t)|) \le \frac{1}{24}$ and $(K_0+2)\sqrt{\log(1/\varepsilon)}\,M_{\mathrm{IR}} \le \frac{1}{24}$.
+Since $\sup_{k\ge1}A_k\ge A_1$, Lemma~\ref{lem:telescoping} yields $\cH_\alpha^\delta\le J_\alpha(\delta)$, the first assertion of Theorem~\ref{thm:lattice}. At $\alpha=2$ the paths of $X_2$ are concave parabolas, so $A_k\le A_1$ for all $k\ge1$ and equality holds. For $\alpha$ near $2$, it remains to bound the probability that a later grid point exceeds all earlier ones.
 
-\begin{lemma}[Localization and denominator control]\label{lem:loc-denom}
-Let $R_\varepsilon \triangleq 2\sqrt{\log(1/\varepsilon)}$ and define the relative denominator perturbation $\Xi_\varepsilon^\delta \triangleq (I_\varepsilon^\delta - I_0^\delta(\tau))/I_0^\delta(\tau)$, where $I_\varepsilon^\delta \triangleq \int_{\delta\Z} e^{-(t-\tau)^2 + \Upsilon_\varepsilon(t-\tau)}\lambda_\delta(\dd t)$. There exist $\varepsilon_1 \in \oointerval{0}{\varepsilon_0}$ and universal $K > 0$ such that for all $\varepsilon \in \oointerval{0}{\varepsilon_1}$ and $\delta \in [0, 1]$:
-\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em]
-\item $\PP(\cG_\varepsilon^c) \le K\varepsilon^8$.
-\item On $\cG_\varepsilon$, $X_{2-\varepsilon}(t) \le -\frac12|t|^{2-\varepsilon} < 0$ for $|t| > R_{\mathrm{far}}$,
-\begin{equation}\label{eq:outside-window}
-X_{2-\varepsilon}(\tau + u) - X_{2-\varepsilon}(\tau) \le -\tfrac12 u^2 \qquad \text{whenever } |u| \ge \varrho_\varepsilon \text{ and } |\tau + u| \le R_{\mathrm{far}},
+\subsection{Record increments and the lower bound}
+
+\begin{lemma}[Record increments]\label{lem:records}
+Let $\alpha=2-\varepsilon$ with $\varepsilon\in\ocinterval0{1/2}$, and let $\ell_k\triangleq1+\log(k+1)$. For all $\delta>0$ and $k\ge1$,
+\begin{equation}\label{eq:record-increment}
+\EE[(A_{k+1}-A_k)_+]\le 8\,a\,\varepsilon\,\ell_k\sqrt k\,\exp\Bigl(-\frac{k\,\delta^\alpha}{16\,\varepsilon}\Bigr).
 \end{equation}
-$\sup_{|u|\le R_\varepsilon}|\Upsilon_\varepsilon(u)| \le \frac13$, and $|X_{2-\varepsilon}(\tau) - \tau^2| \le \frac12$.
-\item On $\cG_\varepsilon$, $|\Xi_\varepsilon^\delta| \le \frac12$; moreover $\EE[(\Xi_\varepsilon^\delta)^2 \mathbf{1}_{\cG_\varepsilon}] \le K\varepsilon$, and $|\EE[U\,\Xi_\varepsilon^\delta\,\mathbf{1}_{\cG_\varepsilon}]| \le K\varepsilon$ for every $\sigma(Z_\varepsilon)$-measurable $U$ with $|U| \le 1$.
-\end{enumerate}
-For any fixed $\delta > 1$, \textup{(iii)} holds for $\varepsilon \in \oointerval{0}{\varepsilon_1(\delta)}$ with $K$ replaced by $K_\delta$.
 \end{lemma}
 
 \begin{proof}
-\emph{(i)} Event (a) fails with probability $\le 2 e^{-K_0^2\log(1/\varepsilon)/2} \le 2\varepsilon^{16}$. For (b), applying \eqref{eq:borell-tis} on dyadic shells $\{2^n R_{\mathrm{far}} \le |t| \le 2^{n+1} R_{\mathrm{far}}\}$ yields $\le 4 e^{-\iota(\log(1/\varepsilon))^{3/2}} \ll \varepsilon^8$. Events (c)--(f) each fail with probability $\le K e^{-\iota(\log(1/\varepsilon))^2/\log\log(1/\varepsilon)} \ll \varepsilon^8$ by Lemma~\ref{lem:band-bounds} and \eqref{eq:borell-tis} (conditioning on $B_{\mathrm{IR}}$ for (e)).
+The increment vanishes unless $X_\alpha(k\delta)<0$, so $(A_{k+1}-A_k)_+\le(e^{X_\alpha((k+1)\delta)}-e^{X_\alpha(k\delta)})_+\ind{X_\alpha(k\delta)<0}$, and tilting by $e^{X_\alpha(k\delta)}$ gives
+\[
+\EE[(A_{k+1}-A_k)_+]\le\EE\bigl[(e^{X_\alpha(\delta)}-1)_+\ind{X_\alpha(-k\delta)>0}\bigr].
+\]
+Write $X_\alpha(\delta)=2aG-2a^2$ and $X_\alpha(-k\delta)=2ak^{\alpha/2}G'-2a^2k^\alpha$ with $G,G'\sim\mathcal N(0,1)$. By \eqref{eq:fbm-cov}, their correlation is $-\rho_k$, where
+\[
+\rho_k\triangleq\frac{(k+1)^\alpha-k^\alpha-1}{2k^{\alpha/2}}.
+\]
 
-\emph{(ii)} On (b), $X_{2-\varepsilon}(t) \le -\frac12|t|^{2-\varepsilon}$ for $|t| > R_{\mathrm{far}}$. For $|\tau+u| \le R_{\mathrm{far}}$ and $|u| \ge \varrho_\varepsilon$, the mean value theorem with (c), (d), and Lemma~\ref{lem:band-bounds}(i) gives $|\Upsilon_\varepsilon(u)| \le \frac{\sqrt2}{16}\varrho_\varepsilon|u| + 2\sqrt2 M_{\mathrm{UV}} + K_{\mathrm{dr}}\varepsilon|u|(1 + R_{\mathrm{far}}\log(2+R_{\mathrm{far}})) \le \frac12 u^2$, proving \eqref{eq:outside-window}. The bounds on $|\Upsilon_\varepsilon(u)|$ ($|u| \le R_\varepsilon$) and $|X_{2-\varepsilon}(\tau) - \tau^2|$ follow immediately from (d), (f), and Lemma~\ref{lem:band-bounds}(i).
+\emph{Bounds on $\rho_k$.} With $t\triangleq\alpha/2=1-\varepsilon/2\in[\frac34,1]$,
+\[
+2k^t(1-\rho_k)=(1+k^t)^2-(1+k)^{2t}=\bigl(1+k^t-(1+k)^t\bigr)\bigl(1+k^t+(1+k)^t\bigr)\le4k^t\bigl(1+k^t-(1+k)^t\bigr),
+\]
+and the first factor is nonnegative by subadditivity. It vanishes at $t=1$ and, since $\frac{\dd}{\dd x}(x^s\log x)=x^{s-1}(1+s\log x)\le1+\log x$ for $x\ge1$ and $s\le1$, its derivative in $t$ is at least $-\ell_k$. Hence $0\le1-\rho_k\le\varepsilon\ell_k$ and $1-\rho_k^2\le2\varepsilon\ell_k$. Moreover $(k+1)^\alpha-k^\alpha-1\ge\alpha k^{\alpha-1}-1\ge\frac12k^{\alpha-1}$ because $\alpha\ge\frac32$, so $\rho_k\ge\frac14k^{-\varepsilon/2}\ge\frac14k^{-1/4}>0$.
 
-\emph{(iii)} Split $\Xi_\varepsilon^\delta = \Xi_{\varepsilon,\mathrm{bulk}}^\delta + \Xi_{\varepsilon,\mathrm{tail}}^\delta$ at $|t-\tau| = R_\varepsilon$. By (ii) and Lemma~\ref{lem:poisson}(i) ($I_0^\delta(\tau) \ge 1$ for $\delta \le 1$, and $\ge \delta e^{-\delta^2/4}$ for $\delta > 1$), $|\Xi_{\varepsilon,\mathrm{tail}}^\delta| \le K\varepsilon^2$ and $|\Xi_{\varepsilon,\mathrm{bulk}}^\delta| \le e^{1/3} - 1 < \frac25$ on $\cG_\varepsilon$, so $|\Xi_\varepsilon^\delta| \le \frac12$. Next, split $\Upsilon_\varepsilon(u) = \mu_\varepsilon(\tau, u) + G_\varepsilon^\perp(\tau, u)$ where $\mu_\varepsilon(\tau, u) \triangleq \sqrt2(\vartheta_\varepsilon(\tau+u) - \vartheta_\varepsilon(\tau))Z_\varepsilon + D_\varepsilon(u)$ is $\sigma(Z_\varepsilon)$-measurable and $G_\varepsilon^\perp(\tau, u) \triangleq \sqrt2(\cR_{\mathrm{IR}}^\perp(\tau+u) - \cR_{\mathrm{IR}}^\perp(\tau) + B_{>1}(\tau+u) - B_{>1}(\tau))$ ($B_{>1} = B_{\mathrm{mid}} + B_{\mathrm{buf}} + B_{\mathrm{UV}}$) is centered Gaussian conditioned on $Z_\varepsilon$. By Lemma~\ref{lem:band-bounds},
-\begin{equation}\label{eq:h-Gperp}
-\begin{aligned}
-|\mu_\varepsilon(\tau, u)| &\le K\varepsilon(1 + |\tau| + |u|)^2\log(2 + |\tau| + |u|), \\
-\Var\bigl(G_\varepsilon^\perp(\tau, u) \mid Z_\varepsilon\bigr) &\le K\varepsilon\bigl(1 + u^2(1 + \log_+(|\tau| + |u|))\bigr).
-\end{aligned}
-\end{equation}
-With $\nu_{\delta,\tau}(\dd t) \triangleq I_0^\delta(\tau)^{-1} e^{-(t-\tau)^2}\lambda_\delta(\dd t)$ and $|e^w - 1| \le 2|w|$ ($|w| \le \frac13$), Jensen's inequality yields $\EE[(\Xi_{\varepsilon,\mathrm{bulk}}^\delta)^2\mathbf{1}_{\cG_\varepsilon}] \le 4\EE[\int_{|t-\tau|\le R_\varepsilon}\Upsilon_\varepsilon(t-\tau)^2\nu_{\delta,\tau}(\dd t)] \le K\varepsilon$. Finally, writing $e^{\Upsilon_\varepsilon} - 1 = \mu_\varepsilon + G_\varepsilon^\perp + O(\Upsilon_\varepsilon^2)$, the quadratic and $\mu_\varepsilon$ parts contribute $O(\varepsilon)$, while $\EE[U\int_{|t-\tau|\le R_\varepsilon} G_\varepsilon^\perp\,\nu_{\delta,\tau}(\dd t)] = 0$ (Fubini) so restricting to $\cG_\varepsilon$ leaves at most $K\sqrt\varepsilon\,\PP(\cG_\varepsilon^c)^{1/2} = O(\varepsilon^4)$ by Cauchy--Schwarz.
+\emph{Gaussian integration.} Suppose $\rho_k<1$ (otherwise $G'=-G$ and the expectation vanishes). Write $G'=-\rho_kG+\sqrt{1-\rho_k^2}\,N$ with $N$ independent of $G$, and $G=a+y$ with $y\ge0$. Since
+\[
+(e^{2ay}-1)\phi(a+y)=\phi(a-y)-\phi(a+y),
+\]
+which is at most $2ay\,\phi(a)\le ay$ if $a\le1$ (as $\sinh x\le xe^{x^2/6}$) and at most $2y\,\phi(1)\le ay$ if $a>1$ (as $|\phi'|\le\phi(1)$), we obtain, with $c_k\triangleq a(k^{\alpha/2}+\rho_k)/\sqrt{1-\rho_k^2}$ and the bound $\bar\Phi(c+z)\le e^{-c^2/2}\bar\Phi(z)$ for $c,z\ge0$,
+\[
+\EE[(A_{k+1}-A_k)_+]\le a\int_0^\infty y\,\bar\Phi\Bigl(c_k+\frac{\rho_ky}{\sqrt{1-\rho_k^2}}\Bigr)\dd y
+\le a\,\frac{1-\rho_k^2}{\rho_k^2}\,e^{-c_k^2/2}\int_0^\infty z\,\bar\Phi(z)\dd z
+=\frac a4\,\frac{1-\rho_k^2}{\rho_k^2}\,e^{-c_k^2/2}.
+\]
+Here $(1-\rho_k^2)/\rho_k^2\le32\,\varepsilon\,\ell_k\sqrt k$. Finally $\ell_k\le2\sqrt k$ and $k^\alpha\ge k^{3/2}$ give $c_k^2\ge a^2k^{3/2}/(2\varepsilon\ell_k)\ge k\delta^\alpha/(8\varepsilon)$, which proves \eqref{eq:record-increment}.
 \end{proof}
 
-\subsection{Proof of Theorem~\ref{thm:pickands-uniform} and Corollary~\ref{cor:joint}}
-
-\begin{proof}[Proof of Theorem~\ref{thm:pickands-uniform}]
-By Proposition~\ref{prop:DY}(i) and Lemma~\ref{lem:loc-denom}(i), $\EE[Q_{2-\varepsilon}^\delta\mathbf{1}_{\cG_\varepsilon^c}] \le \|Q_{2-\varepsilon}^\delta\|_{L^2}\PP(\cG_\varepsilon^c)^{1/2} = O(\varepsilon^4)$ uniformly in $\delta \ge 0$. Set $M_{\mathrm{disc}}^\delta \triangleq \sup_{t \in \delta\Z}(X_{2-\varepsilon}(t) - X_{2-\varepsilon}(\tau))$, so $Q_{2-\varepsilon}^\delta = e^{M_{\mathrm{disc}}^\delta}/(I_0^\delta(\tau)(1 + \Xi_\varepsilon^\delta))$. The case $\delta = 0$ is already contained in Theorem~\ref{thm:second-order}(i) (with sharper remainder $o(\varepsilon)$). We treat three regimes for $\delta > 0$.
-
-\medskip
-\noindent\emph{Step 1: Fine grid $0 < \delta \le \varepsilon^{1/2}(\log(1/\varepsilon))^{1/4}$.}
-Here $\log(1/\max(\delta, \sqrt\varepsilon)) = \frac12\log(1/\varepsilon) + O(\log\log(1/\varepsilon))$ and $0 \le \cH_2 - \cH_2^\delta \le \frac{\delta^2}{12\sqrt\pi} = O(\varepsilon\sqrt{\log(1/\varepsilon)})$. The upper bound follows immediately from $\cH_{2-\varepsilon}^\delta \le \cH_{2-\varepsilon}$ and Theorem~\ref{thm:second-order}(i). For the lower bound, on $\cG_\varepsilon$, pick $k_0\delta \in \delta\Z$ nearest to $\tau + u_0$ ($u_0 \triangleq S_\varepsilon/\sqrt2$), so $u_0^\delta \triangleq k_0\delta - \tau$ satisfies $|u_0^\delta - u_0| \le \delta/2$ and $|u_0^\delta| < \varrho_\varepsilon$. By Taylor's theorem on $B_{\mathrm{mid}}$ at $\tau$ and Lemma~\ref{lem:band-bounds},
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+The upper bound was proved after Lemma~\ref{lem:telescoping}. For the lower bound, $\sup_{k\ge1}A_k\le A_1+\sum_{k\ge1}(A_{k+1}-A_k)_+$, so Lemmas~\ref{lem:telescoping} and~\ref{lem:records} and $\ell_k\sqrt k\le2k$ give, with $q\triangleq\delta^\alpha/(16\varepsilon)$,
 \[
-M_{\mathrm{disc}}^\delta \ge X_{2-\varepsilon}(k_0\delta) - X_{2-\varepsilon}(\tau) \ge \frac{S_\varepsilon^2}{2} - \frac{\delta^2}{4} - \eta_\varepsilon(u_0^\delta)^2 - A_\varepsilon|u_0^\delta| - \zeta_\varepsilon,
+J_\alpha(\delta)-\cH_\alpha^\delta\le\frac{16a\varepsilon}\delta\sum_{k\ge1}k\,e^{-kq}=\frac{16a\varepsilon}{\delta}\,\frac{e^{-q}}{(1-e^{-q})^2}.
 \]
-where $\eta_\varepsilon \triangleq \frac1{\sqrt2}(\log\frac1\varepsilon)^{-1}$, $A_\varepsilon \triangleq \sqrt2(M_{\mathrm{IR}} + M_{\mathrm{buf}}) + K_{\mathrm{dr}}\varepsilon(1 + 2L_\varepsilon\log(2+2L_\varepsilon))$ ($\|A_\varepsilon\|_{L^2} \le K\sqrt\varepsilon\log\log\frac1\varepsilon$), and $\zeta_\varepsilon \triangleq 2\sqrt2 M_{\mathrm{UV}}$ ($\|\zeta_\varepsilon\|_{L^2} \le K\varepsilon(\log\frac1\varepsilon)^{-5/2}$). Taking expectations gives $\EE[M_{\mathrm{disc}}^\delta\mathbf{1}_{\cG_\varepsilon}] \ge \frac14\varepsilon\log\frac1\varepsilon - K\varepsilon\sqrt{\log(1/\varepsilon)}\log\log(1/\varepsilon)$. Moreover, since $M_{\mathrm{disc}}^\delta \le \sup_{|u|\le\varrho_\varepsilon}(-u^2 + \sqrt2 S_\varepsilon u + \eta_\varepsilon u^2 + A_\varepsilon|u| + \zeta_\varepsilon) \le \frac{(\sqrt2|S_\varepsilon|+A_\varepsilon)^2}{4(1-\eta_\varepsilon)} + \zeta_\varepsilon$ on $\cG_\varepsilon$, we have $|M_{\mathrm{disc}}^\delta| \le \frac12$ and $\EE[(M_{\mathrm{disc}}^\delta)^2\mathbf{1}_{\cG_\varepsilon}] = O(\varepsilon^2\log^2(1/\varepsilon))$. Since $I_0^\delta(\tau) = \sqrt\pi(1 + O(\varepsilon^4))$ (Lemma~\ref{lem:poisson}(i)), expanding $(1 + \Xi_\varepsilon^\delta)^{-1} = 1 - \Xi_\varepsilon^\delta + (\Xi_\varepsilon^\delta)^2/(1 + \Xi_\varepsilon^\delta)$ and applying Lemma~\ref{lem:loc-denom}(iii) yields the matching lower bound.
+If $\delta\ge\sqrt\varepsilon$, then $\delta^\alpha/\varepsilon\ge\varepsilon^{-\varepsilon/2}\ge1$, so $q\ge\frac1{16}$, and $a/\delta=\delta^{-\varepsilon/2}/\sqrt2\le\varepsilon^{-\varepsilon/4}/\sqrt2\le1$. This proves \eqref{eq:lattice}.
+\end{proof}
 
-\medskip
-\noindent\emph{Step 2: Mesoscopic grid $\varepsilon^{1/2}(\log(1/\varepsilon))^{1/4} < \delta \le (\log(1/\varepsilon))^{-4}$.}
-Set $\widetilde{\Lambda}_1 \triangleq \delta^{-1}(\log\frac1\varepsilon)^{-3} \in \oointerval{1}{\Lambda_1}$ and $\widetilde{\varrho}_\varepsilon \triangleq \delta(\log\frac1\varepsilon)^{3/2} \ge \varrho_\varepsilon$, and re-split $B_{2-\varepsilon} = t Z_\varepsilon + \cR_{\mathrm{IR}} + \widetilde{B}_{\mathrm{mid}} + B_{>\widetilde{\Lambda}_1}$ at frequency $\widetilde{\Lambda}_1$. Then $\widetilde{S}_\varepsilon \triangleq \widetilde{B}_{\mathrm{mid}}'(\tau) \sim \mathcal{N}(0, \widetilde{\sigma}_{\mathrm{mid}}^2)$ is independent of $B_{\mathrm{IR}}$, with
-\[
-\widetilde{\sigma}_{\mathrm{mid}}^2 = \frac{2C_\varepsilon}{\varepsilon}(\widetilde{\Lambda}_1^\varepsilon - 1) = \varepsilon\log\frac1\delta - 3\varepsilon\log\log\frac1\varepsilon + O(\varepsilon^2\log^2\tfrac1\delta),
-\]
-and $\widetilde{M}_2 \triangleq \sup_{|s|\le\widetilde{\varrho}_\varepsilon}|\widetilde{B}_{\mathrm{mid}}''(\tau+s)|$ has expectation $\le K\frac{\sqrt\varepsilon}{\delta}(\log\frac1\varepsilon)^{-3}$ by Lemma~\ref{lem:dudley}. Intersecting $\cG_\varepsilon$ with $\{|\widetilde{S}_\varepsilon| \le \frac12\varrho_\varepsilon,\; \widetilde{M}_2 \le \frac{\sqrt\varepsilon}{\delta}(\log\frac1\varepsilon)^{-2},\; \sup_{|t|\le 2R_{\mathrm{far}}}|\widetilde{B}_{\mathrm{mid}}'(t)| \le \frac1{16}\varrho_\varepsilon\}$ defines $\widetilde{\cG}_\varepsilon$ with $\PP(\widetilde{\cG}_\varepsilon^c) = O(\varepsilon^8)$.
+\subsection{Proofs of the corollaries}
 
-Put $\hat{\tau} \triangleq \tau + \hat{u}$ ($\hat{u} \triangleq \widetilde{S}_\varepsilon/\sqrt2$), let $k_0 \in \Z$ minimize $|k\delta - \hat{\tau}|$, and write $y \triangleq \hat{\tau} - k_0\delta \in [-\delta/2, \delta/2]$, $u_0^\delta \triangleq k_0\delta - \tau = \hat{u} - y$. Writing $\mathfrak{q}(k) \triangleq \frac12\widetilde{S}_\varepsilon^2 - (k\delta - \hat{\tau})^2$ and $X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(\tau) = \mathfrak{q}(k) + \cE_{\mathrm{disc}}(k)$ (where $\cE_{\mathrm{disc}}(k) = \widetilde{\cE}_{\mathrm{mid}}(k\delta - \tau) + \sqrt2(\cR_{\mathrm{IR}}(k\delta) - \cR_{\mathrm{IR}}(\tau)) + \sqrt2(B_{>\widetilde{\Lambda}_1}(k\delta) - B_{>\widetilde{\Lambda}_1}(\tau)) + D_\varepsilon(k\delta - \tau)$ with $\widetilde{\cE}_{\mathrm{mid}}(u) = \sqrt2(\widetilde{B}_{\mathrm{mid}}(\tau+u) - \widetilde{B}_{\mathrm{mid}}(\tau) - u\widetilde{S}_\varepsilon)$), we have
-\[
-M_{\mathrm{disc}}^\delta = \mathfrak{q}(k_0) + \cE_{\mathrm{disc}}(k_0) + \cE_{\mathrm{flip}}, \qquad \cE_{\mathrm{flip}} \triangleq \max_{k\in\Z}\bigl(X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(k_0\delta)\bigr) \ge 0.
-\]
-On $\widetilde{\cG}_\varepsilon$, $|u_0^\delta| \le \delta(\log\frac1\varepsilon)^{5/4} < \widetilde{\varrho}_\varepsilon$, $|\cE_{\mathrm{disc}}(k)| \le (\log\frac1\varepsilon)^{-2}$ for $|k\delta - \tau| \le \widetilde{\varrho}_\varepsilon$, and \eqref{eq:outside-window} implies that no point $|k\delta - \tau| \ge \widetilde{\varrho}_\varepsilon$ can beat $k_0\delta$, so $0 \le \cE_{\mathrm{flip}} \le 2(\log\frac1\varepsilon)^{-2}$ on $\widetilde{\cG}_\varepsilon$. We evaluate the four contributions to $\EE[Q_{2-\varepsilon}^\delta\mathbf{1}_{\widetilde{\cG}_\varepsilon}]$:
-\begin{enumerate}[label=(\arabic*), leftmargin=2em]
-\item \emph{Main term:} Since $I_0^\delta(\tau) = \sqrt\pi(1 + O(\varepsilon^8))$ and $\tau \perp \widetilde{S}_\varepsilon$, Lemma~\ref{lem:poisson}(ii) gives
-\[
-\EE\!\left[\frac{e^{\mathfrak{q}(k_0)}}{I_0^\delta(\tau)}\mathbf{1}_{\widetilde{\cG}_\varepsilon}\right]
-= \cH_2^\delta\,\EE\bigl[e^{\widetilde{S}_\varepsilon^2/2}\ind{|\widetilde{S}_\varepsilon| \le \varrho_\varepsilon/2}\bigr] + O(\varepsilon^8)
-= \cH_2^\delta + \frac{1}{2\sqrt\pi}\,\varepsilon\log\frac1\delta + O\bigl(\varepsilon\log\log\tfrac1\varepsilon\bigr).
-\]
-\item \emph{Residual $\cE_{\mathrm{disc}}(k_0)$:} On $\widetilde{\cG}_\varepsilon$, each of the four pieces of $\cE_{\mathrm{disc}}(k_0)$ has second moment $O(\varepsilon(\log\frac1\varepsilon)^{-2})$ (using Taylor's bound $\frac1{\sqrt2}(u_0^\delta)^2\widetilde{M}_2$ for $\widetilde{\cE}_{\mathrm{mid}}$, $\Var(Y_{>\widetilde{\Lambda}_1}(0)) \le 2\varepsilon\widetilde{\Lambda}_1^{-2}$, and Lemma~\ref{lem:band-bounds}), so the quadratic Taylor error in $e^{\cE_{\mathrm{disc}}(k_0)} - 1$ is $o(\varepsilon)$. All terms except $\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)$ contribute $O(\varepsilon)$ to $\EE[e^{\mathfrak{q}(k_0)}\cE_{\mathrm{disc}}(k_0)\mathbf{1}_{\widetilde{\cG}_\varepsilon}]$ (the zero-mean independent increments vanish up to $O(\varepsilon^4)$ from $\widetilde{\cG}_\varepsilon^c$). For $\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta)$, conditioning on $(\tau, \widetilde{S}_\varepsilon)$ gives $\EE[\widetilde{\cE}_{\mathrm{mid}}(u_0^\delta) \mid \tau, \widetilde{S}_\varepsilon] = \chi_\varepsilon(\hat{u} - y)\widetilde{S}_\varepsilon$, where $\chi_\varepsilon(u) \triangleq \frac{2\sqrt2 C_\varepsilon}{\widetilde{\sigma}_{\mathrm{mid}}^2}\int_1^{\widetilde{\Lambda}_1}(\sin(\omega u) - \omega u)\omega^{\varepsilon-2}\dd\omega$ is odd with $|\chi_\varepsilon(u)| \le K|u|^3\widetilde{\Lambda}_1^2/\log(1/\delta)$ and $|\chi_\varepsilon'''(u)| \le K\widetilde{\Lambda}_1^2/\log(1/\delta)$. Pairing $y$ with $-y$ via the near-evenness of $\phi_{\delta,\hat{u}}(y)$ (Lemma~\ref{lem:poisson}(ii)) uses $|\chi_\varepsilon(\hat{u}-y) + \chi_\varepsilon(\hat{u}+y)| \le 2|\chi_\varepsilon(\hat{u})| + y^2|\hat{u}|\sup|\chi_\varepsilon'''|$ and yields $O(\varepsilon(\log\frac1\varepsilon)^{-9/2})$.
-\item \emph{Grid-flipping excess $\cE_{\mathrm{flip}}$:} Writing $k = k_0 + m$ ($0 < |m| \le 2\widetilde{\varrho}_\varepsilon/\delta$), $\mathfrak{d}_m \triangleq m^2\delta^2 - 2m\delta y$, and decomposing $\cE_{\mathrm{disc}}(k_0+m) - \cE_{\mathrm{disc}}(k_0) = \sum_{j=1}^4 \cJ_m^{(j)}$ (increments of $\sqrt2 B_{>\widetilde{\Lambda}_1}$, $\sqrt2\cR_{\mathrm{IR}}^\perp$, $\widetilde{\cE}_{\mathrm{mid}}$, and the drift/projection $\mu$), we bound $\cE_{\mathrm{flip}} \le \sum_{m, j}(\cJ_m^{(j)} - \mathfrak{d}_m/4)_+$:
-\begin{itemize}[leftmargin=1.4em]
-\item For $j = 1$ ($\sqrt2 B_{>\widetilde{\Lambda}_1}$), splitting the spectral integral at $1/\delta$ gives conditional variance $\sigma_{1,m}^2 \le K_6\varepsilon m^2\delta^2\log\log\frac1\varepsilon$. For $m = \pm 1$, integrating against $\phi_{\delta,\hat{u}}(y) \le 2/\delta$ via $v = \frac14\delta(\delta \mp 2y)$ gives $\le \sigma_{1,1}^2/\delta^2 \le K_6\varepsilon\log\log\frac1\varepsilon$. For $|m| \ge 2$, $\mathfrak{d}_m/4 \ge \frac18 m^2\delta^2$, and the elementary Gaussian excess bound
-\begin{equation}\label{eq:gauss-excess}
-\EE\bigl[(G - v)_+\bigr] = \sigma\bigl(\phi(v/\sigma) - (v/\sigma)\bar{\Phi}(v/\sigma)\bigr) \le \frac{\sigma^2}{v}\,\phi(v/\sigma) \qquad (G \sim \mathcal{N}(0, \sigma^2),\; v > 0)
-\end{equation}
-gives $\le 8 K_6\varepsilon(\log\log\frac1\varepsilon)\exp(-\iota m^2\sqrt{\log(1/\varepsilon)}/\log\log\frac1\varepsilon)$, summing to $o(\varepsilon)$.
-\item For $j = 2$ ($\sqrt2\cR_{\mathrm{IR}}^\perp$), the conditional variance is likewise $\le K\varepsilon m^2\delta^2\log\log\frac1\varepsilon$ on $\{|\tau|\le L_\varepsilon, |u_0^\delta + m\delta| < \widetilde{\varrho}_\varepsilon\}$, giving the same $O(\varepsilon\log\log\frac1\varepsilon)$ bound.
-\item For $j = 3, 4$, Taylor's bound $|\cJ_m^{(3)}| \le \sqrt2|m|\delta(|u_0^\delta| + |m|\delta)\widetilde{M}_2$ and Lemma~\ref{lem:band-bounds}(i)--(ii) ($|\cJ_m^{(4)}| \le K\varepsilon|m|\delta\log\frac1\varepsilon$) are both strictly less than $\mathfrak{d}_m/4$ for $|m| \ge 2$ on $\widetilde{\cG}_\varepsilon$, and integrate to $o(\varepsilon)$ for $m = \pm 1$.
-\end{itemize}
-Thus $\EE[\cE_{\mathrm{flip}}\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = O(\varepsilon\log\log\frac1\varepsilon)$ and $\EE[\cE_{\mathrm{flip}}^2\mathbf{1}_{\widetilde{\cG}_\varepsilon}] = o(\varepsilon)$.
-\item \emph{Denominator:} Expanding $(1 + \Xi_\varepsilon^\delta)^{-1}$ as in Step~1 and splitting $e^{M_{\mathrm{disc}}^\delta} = e^{-d_\delta(\tau)^2} + (e^{-d_\delta(\hat{\tau})^2} - e^{-d_\delta(\tau)^2}) + e^{-d_\delta(\hat{\tau})^2}(e^{\widetilde{S}_\varepsilon^2/2 + \cE_{\mathrm{disc}}(k_0) + \cE_{\mathrm{flip}}} - 1)$: the first term gives $O(\varepsilon)$ by Lemma~\ref{lem:loc-denom}(iii), the second satisfies $|e^{-d_\delta(\hat{\tau})^2} - e^{-d_\delta(\tau)^2}| \le \delta|\widetilde{S}_\varepsilon|/\sqrt2$ and gives $o(\varepsilon)$ by Cauchy--Schwarz, and the third has $L^2$ norm $O(\sqrt\varepsilon(\log\frac1\varepsilon)^{-1}\sqrt{\log\log\frac1\varepsilon})$ giving $o(\varepsilon)$.
-\end{enumerate}
-Summing (1)--(4) proves \eqref{eq:pickands-uniform} throughout Step~2 (with remainder $O(\varepsilon\log\log\frac1\varepsilon)$).
+\begin{proof}[Proof of Corollary~\ref{thm:pickands-uniform}]
+The left-hand side is bounded (Proposition~\ref{prop:DY}(i)), so it suffices to take $\varepsilon\le\varepsilon_0$ for a universal $\varepsilon_0\le\frac14$.
 
-\medskip
-\noindent\emph{Step 3: Coarse regime $(\log(1/\varepsilon))^{-4} < \delta \le 1$ and fixed $\delta > 0$.}
-Here we omit the mesoscopic band ($B_{2-\varepsilon} = t Z_\varepsilon + \cR_{\mathrm{IR}} + B_{>1}$). Let $k_0$ minimize $|k\delta - \tau|$, $y_0 \triangleq \tau - k_0\delta \in [-\delta/2, \delta/2]$, and $\bar{Q}_2^\delta(\tau) \triangleq e^{-d_\delta(\tau)^2}/I_0^\delta(\tau) \in [0, 1]$. Since $\tau \sim \mathcal{N}(0, \sigma_{Z,\varepsilon}^2/2)$ has total variation distance $O(\varepsilon)$ from $\tau_0 \sim \mathcal{N}(0, 1/2)$, $|\EE[\bar{Q}_2^\delta(\tau)] - \cH_2^\delta| = O(\varepsilon)$. Set $\mathcal{A}_\varepsilon^\delta \triangleq \Upsilon_\varepsilon(-y_0) + \cE_{\mathrm{flip}}^{(0)}$ where $\cE_{\mathrm{flip}}^{(0)} \triangleq \max_{k\in\Z}(X_{2-\varepsilon}(k\delta) - X_{2-\varepsilon}(k_0\delta)) \ge 0$; by Lemma~\ref{lem:loc-denom}(ii), only $|k\delta - \tau| \le R_\varepsilon$ can attain $\cE_{\mathrm{flip}}^{(0)}$ on $\cG_\varepsilon$, so $\cE_{\mathrm{flip}}^{(0)} \le \frac23$. Writing $\Upsilon_\varepsilon = \mu_\varepsilon + G_\varepsilon^\perp$ as in \eqref{eq:h-Gperp}:
-\begin{itemize}[leftmargin=2em]
-\item By Lemma~\ref{lem:loc-denom}(iii) and \eqref{eq:h-Gperp}, $\bar{Q}_2^\delta(\tau)\Xi_\varepsilon^\delta$, $\bar{Q}_2^\delta(\tau)(\Xi_\varepsilon^\delta)^2/(1+\Xi_\varepsilon^\delta)$, and $\bar{Q}_2^\delta(\tau)(e^{\Upsilon_\varepsilon(-y_0)} - 1)$ all have expectation $O(\varepsilon)$ (or $O_\delta(\varepsilon)$ for fixed $\delta > 1$), with $\|\Upsilon_\varepsilon(-y_0)\mathbf{1}_{\cG_\varepsilon}\|_{L^2} = O(\sqrt\varepsilon)$.
-\item For $\cE_{\mathrm{flip}}^{(0)}$, write $X_{2-\varepsilon}((k_0+m)\delta) - X_{2-\varepsilon}(k_0\delta) = -\mathfrak{d}_m^{(0)} + \mu_m + G_m$ ($\mathfrak{d}_m^{(0)} = m^2\delta^2 - 2m\delta y_0$). Putting $\bar{\delta} \triangleq \max(1, \delta)$ and $\ell \triangleq \log(1/\varepsilon)$, \eqref{eq:h-Gperp} and splitting the high-frequency spectral integral at $1/\delta$ (when $\delta < 1$) give $|\mu_m| \le K_{\bar\delta}\varepsilon|m|\delta(1 + |\tau| + |m|\delta)\log(2 + |\tau| + |m|\delta)$ and $\Var(G_m \mid \tau) \le K_{\bar\delta}\varepsilon m^2\delta^2(1 + \log_+(1/\delta) + \log(2 + |\tau| + |m|\delta))$. For $|m| \ge 2$, $|\mu_m| \le \mathfrak{d}_m^{(0)}/2$ on $\cG_\varepsilon$, and \eqref{eq:gauss-excess} sums to $o(\varepsilon)$ since $\delta^2 \ge \ell^{-8}$. For $m = \pm 1$, integrating cell by cell over $\tau = j\delta + y_0$ (density $\le K_{\bar\delta} e^{-\iota(j\delta)^2}$) via $v = \frac12\delta(\delta \mp 2y_0)$ gives $\EE[\cE_{\mathrm{flip}}^{(0)}\mathbf{1}_{\cG_\varepsilon}] \le K_{\bar\delta}\varepsilon(1 + \log_+(1/\delta))$, and the same bound holds for $\EE[(\cE_{\mathrm{flip}}^{(0)})^2\mathbf{1}_{\cG_\varepsilon}]$.
-\end{itemize}
-Combining these with Cauchy--Schwarz on $(e^{\mathcal{A}_\varepsilon^\delta} - 1)\Xi_\varepsilon^\delta$ yields $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| \le K\varepsilon(1 + \log(1/\delta)) = O(\varepsilon\log\log(1/\varepsilon))$ throughout $(\log\frac1\varepsilon)^{-4} < \delta \le 1$, and $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| \le K_\delta\varepsilon$ for every fixed $\delta > 0$.
+\emph{Case $\sqrt\varepsilon\le\delta\le1$.} Put $x\triangleq\delta^{-\varepsilon/2}-1\ge0$. By the mean value theorem, $J_{2-\varepsilon}(\delta)-J_2(\delta)=\frac{x}{\sqrt\pi}e^{-\xi^2/4}$ for some $\xi\in[\delta,(1+x)\delta]$. Since $\varepsilon\log(1/\delta)$ is bounded, $x=\frac\varepsilon2\log\frac1\delta+O(\varepsilon^2\log^2\frac1\delta)$ and $x\,\xi^2=O(\varepsilon\,\delta^2\log\frac1\delta)=O(\varepsilon)$. With $\log\frac1\delta\le\frac12\log\frac1\varepsilon$, this gives $J_{2-\varepsilon}(\delta)-\cH_2^\delta=\frac1{2\sqrt\pi}\varepsilon\log\frac1\delta+O(\varepsilon)$, and Theorem~\ref{thm:lattice} yields \eqref{eq:pickands-uniform}.
+
+\emph{Case $0\le\delta<\sqrt\varepsilon$.} Here $0\le\cH_2-\cH_2^\delta\le\frac{\delta^2}{12\sqrt\pi}=O(\varepsilon)$. For the upper bound, $\cH_{2-\varepsilon}^\delta\le\cH_{2-\varepsilon}$ and Theorem~\ref{thm:second-order}(i) with $\theta=0$ suffice. For the lower bound, if $\delta>0$ choose an integer $m\ge1$ with $m\delta\in[\sqrt\varepsilon,2\sqrt\varepsilon]$, and if $\delta=0$ replace $m\delta$ by $\sqrt\varepsilon$. A supremum over a subset is smaller, so $\cH_{2-\varepsilon}^\delta\ge\cH_{2-\varepsilon}^{m\delta}$, and the first case gives $\cH_{2-\varepsilon}^{m\delta}\ge\cH_2+\frac1{4\sqrt\pi}\varepsilon\log\frac1\varepsilon-O(\varepsilon)$.
+
+\emph{Fixed $\delta$.} The function $\varepsilon\mapsto J_{2-\varepsilon}(\delta)$ is smooth with derivative $\frac{1}{2\sqrt\pi}e^{-\delta^2/4}\log\frac1\delta$ at $\varepsilon=0$, and the error in \eqref{eq:lattice} is $o(\varepsilon^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:kappa-theta}]
+Let $\delta=\theta\sqrt\varepsilon$ with $\theta>0$ fixed. Then $\delta^{-\varepsilon/2}=1+\frac\varepsilon4\log\frac1\varepsilon-\frac\varepsilon2\log\theta+o(\varepsilon)$ and $2\Phi(a)-1=\frac{2a}{\sqrt{2\pi}}(1-\frac{a^2}6+O(a^4))$ with $a^2=\frac12\delta^{2-\varepsilon}=\frac12\theta^2\varepsilon(1+o(1))$, so
+\[
+\sqrt\pi\,J_{2-\varepsilon}(\theta\sqrt\varepsilon)=1+\frac\varepsilon4\log\frac1\varepsilon-\Bigl(\frac{\theta^2}{12}+\frac12\log\theta\Bigr)\varepsilon+o(\varepsilon).
+\]
+Subtracting \eqref{eq:second-H}, dividing by $\varepsilon$, and letting $\varepsilon\downarrow0$ in Theorem~\ref{thm:lattice}, where $\delta^{2-\varepsilon}/\varepsilon\to\theta^2$, gives both assertions.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:joint}]
-Dividing \eqref{eq:pickands-uniform} by $\varepsilon\log(1/\varepsilon)$ yields \eqref{eq:joint-limit}. Non-commutativity follows from $|\cH_{2-\varepsilon}^\delta - \cH_2^\delta| \le K_\delta\varepsilon$ at fixed $\delta > 0$ versus $\lim_{\delta\downarrow 0}\cH_\alpha^\delta = \cH_\alpha$ \cite{DebickiHashorvaMichna2022} and Corollary~\ref{cor:continuous}(i).
+Dividing \eqref{eq:pickands-uniform} by $\varepsilon\log(1/\varepsilon)$ yields \eqref{eq:joint-limit}. For the iterated limits, use \eqref{eq:fixed-mesh} at fixed $\delta > 0$, and $\lim_{\delta\downarrow 0}\cH_\alpha^\delta = \cH_\alpha$ \cite{DebickiHashorvaMichna2022} with Corollary~\ref{cor:continuous}.
 \end{proof}
 
 \section*{Declarations}
 
 \paragraph{Code and data availability.}
-The proofs use no numerical computation. The simulated values in Figure~\ref{fig:values} and Table~\ref{tab:second-order} (for $\cH_\alpha$) come from \cite{DiekerYakir2014}, while the remaining simulations in Section~\ref{subsec:kappa-numerics} come from \texttt{kappa.py}, \texttt{direct\_simulation.py}, and \texttt{grids.py} in \url{https://github.com/AdrienPortier/pickands-logarithmic-asymptotics}.
+The proofs use no numerical computation. The simulated values in Figure~\ref{fig:values} and Table~\ref{tab:second-order} (for $\cH_\alpha$) come from \cite{DiekerYakir2014}, while the remaining simulated values come from \texttt{kappa.py}, \texttt{direct\_simulation.py}, and \texttt{lattice\_constants.py} in \url{https://github.com/AdrienPortier/pickands-logarithmic-asymptotics}.
 
 \paragraph{Funding.}
 This work received no external funding.
+
+\paragraph{Use of AI tools.}
+Claude Opus~5.6 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
 
 \begin{thebibliography}{99}
 

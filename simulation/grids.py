@@ -1,5 +1,5 @@
 """Checks on grids.
-python grids.py H 1       discrete constants with mesh 1/4, by the ratio of Dieker and Yakir (Example 1.1)
+python grids.py H 1       discrete constants with mesh 1/4, by the ratio of Dieker and Yakir
 python grids.py kappa 1   kappa(theta) for theta = 2, ..., 6, and the heuristic formula for large theta
 The last argument is the seed."""
 import numpy as np, sys
