@@ -21,7 +21,7 @@ Here $`\kappa`$ is the renormalized expected maximum of a logarithmically correl
 
 | Constant | Expansion as $`\varepsilon=2-\alpha\downarrow0`$ | Reference |
 | :--- | :--- | :--- |
-| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\delta\ge\sqrt\varepsilon`$ | $`J_\alpha(\delta)+O\bigl(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\bigr)`$, where $`J_\alpha(\delta)=\dfrac{1}{\delta}\Bigl(2\Phi\Bigl(\dfrac{\delta^{\alpha/2}}{\sqrt2}\Bigr)-1\Bigr)`$. The bound $`\mathcal{H}_\alpha^\delta\le J_\alpha(\delta)`$ holds for all $`\alpha\le2`$ and $`\delta\gt0`$. | Theorem&nbsp;1.4 |
+| Discrete $`\mathcal{H}_\alpha^\delta`$ with $`\delta\ge\sqrt\varepsilon`$ | $`J_\alpha(\delta)+O\left(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\right)`$, where $`J_\alpha(\delta)=\dfrac{1}{\delta}\left(2\Phi\left(\dfrac{\delta^{\alpha/2}}{\sqrt2}\right)-1\right)`$. The bound $`\mathcal{H}_\alpha^\delta\le J_\alpha(\delta)`$ holds for all $`\alpha\le2`$ and $`\delta\gt0`$. | Theorem&nbsp;1.4 |
 | Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$, uniformly in $`0\le\delta\le1`$ | $`\mathcal{H}_2^\delta+\dfrac{\varepsilon}{2\sqrt\pi}\log\dfrac{1}{\max(\delta,\sqrt\varepsilon)}+O(\varepsilon)`$, where $`\delta=0`$ is the continuous constant | Corollary&nbsp;1.5 |
 | Discrete $`\mathcal{H}_{2-\varepsilon}^\delta`$ at fixed $`\delta\gt0`$ | $`\mathcal{H}_2^\delta+\dfrac{e^{-\delta^2/4}}{2\sqrt\pi}\,\varepsilon\log\dfrac1\delta+O_\delta(\varepsilon^2)`$ | Corollary&nbsp;1.5 |
 | Grid constant $`\kappa(\theta)`$ | $`-\dfrac{\theta^2}{12}-\dfrac12\log\theta+O(e^{-\theta^2/16})`$ for $`\theta\ge1`$. Without the error term, this is an upper bound for all $`\theta\gt0`$. | Corollary&nbsp;1.6 |
@@ -29,9 +29,9 @@ Here $`\kappa`$ is the renormalized expected maximum of a logarithmically correl
 | Discrete, with a mesh $`\delta(\varepsilon)\to0`$ | $`\dfrac{\mathcal{H}_{2-\varepsilon}^{\delta}-\mathcal{H}_2^{\delta}}{\varepsilon\log(1/\varepsilon)}\to\dfrac{\min(2p,1)}{4\sqrt\pi}`$, where $`p=\lim\dfrac{\log(1/\delta)}{\log(1/\varepsilon)}`$. The limits in $`\delta`$ and $`\varepsilon`$ do not commute. | Corollary&nbsp;1.8 |
 | Finite horizon $`\mathcal{H}_{2-\varepsilon}(T)`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{T}{4\sqrt\pi}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(ii) |
 | Piterbarg $`\mathcal{P}_{2-\varepsilon}^{b,\mathbb{R}}`$ and $`\mathcal{P}_{2-\varepsilon}^{b}`$ | expansions up to $`o(\varepsilon)`$, with logarithmic terms $`\dfrac{1}{4\sqrt{b(1+b)}}\,\varepsilon\log\dfrac1\varepsilon`$ and half of it | Theorem&nbsp;1.2(iii) |
-| $`\mathrm{E}\bigl[\sup_{A\le t\le B}e^{\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha}\bigr]`$, $`c\ge1`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{\varepsilon\log(1/\varepsilon)}{4\sqrt\pi}\displaystyle\int_A^B e^{-c(c-1)t^2}\,dt`$ | Theorem&nbsp;1.2(iv) |
-| $`\mathrm{E}\bigl[\sup_{t\in\mathbb{R}}(\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha)\bigr]`$, $`c\gt0`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{1}{4c}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(v) |
-| $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$ | $`\dfrac{\varepsilon}{\sqrt\pi}\Bigl(\dfrac14\log\dfrac1\varepsilon+\kappa-\dfrac{\gamma_{\mathrm{E}}+2\log2}{4}\Bigr)+o(\varepsilon)`$ | Corollary&nbsp;1.3 |
+| $`\mathrm{E}\left[\sup_{A\le t\le B}e^{\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha}\right]`$, $`c\ge1`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{\varepsilon\log(1/\varepsilon)}{4\sqrt\pi}\int_A^B e^{-c(c-1)t^2}\,dt`$ | Theorem&nbsp;1.2(iv) |
+| $`\mathrm{E}\left[\sup_{t\in\mathbb{R}}(\sqrt2B_\alpha(t)-c\lvert t\rvert^\alpha)\right]`$, $`c\gt0`$ | expansion up to $`o(\varepsilon)`$, with logarithmic term $`\dfrac{1}{4c}\,\varepsilon\log\dfrac1\varepsilon`$ | Theorem&nbsp;1.2(v) |
+| $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$ | $`\dfrac{\varepsilon}{\sqrt\pi}\left(\dfrac14\log\dfrac1\varepsilon+\kappa-\dfrac{\gamma_{\mathrm{E}}+2\log2}{4}\right)+o(\varepsilon)`$ | Corollary&nbsp;1.3 |
 
 In these expansions, the only constant that is not explicit is $`\kappa`$, or $`\kappa(\theta)`$ on the grid of mesh $`\delta=\theta\sqrt\varepsilon`$ (Theorem&nbsp;1.2).
 
