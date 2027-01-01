@@ -1,10 +1,12 @@
 # Exact Logarithmic Asymptotics of Pickands and Piterbarg Constants as $\alpha \uparrow 2$
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/pickands-logarithmic-asymptotics.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09830-4b2e83.svg)](https://hexagonmath.org/2612.09830v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09830v1-0d7a72.svg)](https://hexagonmath.org/2612.09830v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The Pickands constants $`\mathcal{H}_\alpha`$, $`0\lt \alpha\le2`$, give the exact leading coefficient in the high-level excursion tail $`\mathrm{P}(\sup_{t\in[0,T]} G(t)\gt u) \sim \mathcal{H}_\alpha T u^{2/\alpha}\bar\Phi(u)`$ of a stationary Gaussian process whose correlation behaves like $`1-|t|^\alpha`$ near the origin, and the Piterbarg constants $`\mathcal{P}_\alpha^{b,\mathbb{R}},\mathcal{P}_\alpha^b`$ govern the analogous tails for non-stationary Gaussian processes with a unique variance maximum. Their exact value is known only at $`\alpha=1`$ ($`\mathcal{H}_1=1`$) and $`\alpha=2`$ ($`\mathcal{H}_2=1/\sqrt{\pi}`$). The [manuscript](paper/pickands-logarithmic-asymptotics.pdf) determines the exact asymptotic behavior of the continuous, discrete, and finite-horizon Pickands constants and of the Piterbarg constants as $`\alpha\uparrow2`$, and gives a closed formula for the discrete constants when the mesh $`\delta`$ is at least $`\sqrt{2-\alpha}`$. It shows that a grid must satisfy $`\delta\ll\sqrt{2-\alpha}`$ to approximate the continuous constant to this order. With $`\varepsilon=2-\alpha`$,
 
@@ -88,7 +90,7 @@ The simulated values in these figures are not used in the proofs.
 
 In parentheses: relative difference from the estimate. The existence of the third term is proved; its coefficient $`\kappa/\sqrt\pi\approx0.164`$ is known only by simulation.
 
-## Reproduce the figures and the simulations
+## Reproduce the results
 
 | Script | What it does |
 | :--- | :--- |
@@ -119,12 +121,16 @@ python grids.py kappa 1
 
 The simulations take several minutes. The proofs use no numerical computation.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf pickands-logarithmic-asymptotics.tex
 ```
+
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood all parts of the paper. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
 
 ## Citation
 
@@ -133,7 +139,11 @@ latexmk -pdf pickands-logarithmic-asymptotics.tex
   title  = {Exact Logarithmic Asymptotics of {P}ickands and {P}iterbarg Constants as $\alpha \uparrow 2$},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint, Hexagon 2612.09830},
+  note   = {Preprint, Hexagon 2612.09830v1},
   url    = {https://hexagonmath.org/2612.09830v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
